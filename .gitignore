@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Built from the code (see README.md and improvement/build_zip.py)
+*.zip
+
+# Large run logs. Answers, settings and scores are kept
+reason_rft_out/logs/
+improvement/improvement_out/logs/
+
+# Secrets and local settings
+.env
+kaggle.json
+.claude/settings.local.json
+
+# Temporary
+*.tmp

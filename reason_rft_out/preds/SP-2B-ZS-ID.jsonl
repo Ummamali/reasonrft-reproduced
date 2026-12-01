@@ -1,0 +1,820 @@
+{"i": 0, "id": "geomath-7313", "pred": "A", "finish": "stop"}
+{"i": 1, "id": "geomath-5087", "pred": "C", "finish": "stop"}
+{"i": 2, "id": "geomath-1888", "pred": "1", "finish": "stop"}
+{"i": 3, "id": "geomath-6050", "pred": "D", "finish": "stop"}
+{"i": 4, "id": "geomath-5649", "pred": "2", "finish": "stop"}
+{"i": 5, "id": "geomath-6763", "pred": "10", "finish": "stop"}
+{"i": 6, "id": "geomath-5171", "pred": "2", "finish": "stop"}
+{"i": 7, "id": "geomath-4257", "pred": "10", "finish": "stop"}
+{"i": 8, "id": "geomath-1583", "pred": "2", "finish": "stop"}
+{"i": 9, "id": "geomath-5395", "pred": "A", "finish": "stop"}
+{"i": 10, "id": "geomath-4856", "pred": "3", "finish": "stop"}
+{"i": 11, "id": "geomath-7060", "pred": "A", "finish": "stop"}
+{"i": 12, "id": "geomath-4748", "pred": "5", "finish": "stop"}
+{"i": 13, "id": "geomath-1914", "pred": "10.0", "finish": "stop"}
+{"i": 14, "id": "geomath-3411", "pred": "B", "finish": "stop"}
+{"i": 15, "id": "geomath-7476", "pred": "B", "finish": "stop"}
+{"i": 16, "id": "geomath-1780", "pred": "B", "finish": "stop"}
+{"i": 17, "id": "geomath-3448", "pred": "A", "finish": "stop"}
+{"i": 18, "id": "geomath-5731", "pred": "10", "finish": "stop"}
+{"i": 19, "id": "geomath-4875", "pred": "A", "finish": "stop"}
+{"i": 20, "id": "geomath-569", "pred": "44", "finish": "stop"}
+{"i": 21, "id": "geomath-3241", "pred": "3", "finish": "stop"}
+{"i": 22, "id": "geomath-2675", "pred": "To determine the x-axis value at which the Green data point reaches a y-axis value of 80, we need to look at the graph and identify the point where the line intersects the y-axis at 80.\n\nFrom the graph, we can see that the y-axis value of 80 is reached at the point where the line intersects the y-axis. This point is located at approximately (0, 80).\n\nTherefore, the x-axis value at which the Green data point reaches a y-axis value of 80 is 0.", "finish": "stop"}
+{"i": 23, "id": "geomath-7239", "pred": "3", "finish": "stop"}
+{"i": 24, "id": "geomath-1208", "pred": "228", "finish": "stop"}
+{"i": 25, "id": "geomath-6008", "pred": "A", "finish": "stop"}
+{"i": 26, "id": "geomath-5439", "pred": "A", "finish": "stop"}
+{"i": 27, "id": "geomath-4351", "pred": "To find the measure of \\( \\angle ABB' \\), we need to understand the properties of rotations and the angles formed in a triangle.\n\nGiven:\n- \\( \\angle C = 90^\\circ \\)\n- \\( \\angle BAC = 70^\\circ \\)\n- The triangle is rotated clockwise by \\( 70^\\circ \\) around point \\( A \\)\n\nWhen a triangle is rotated around a point, the angles formed are related to the original angles by the formula:\n\\[ \\angle ABB' = \\angle BAC + \\angle C \\]\n\nSubstituting the given values:\n\\[ \\angle ABB' = 70^\\circ + 90^\\circ = 160^\\circ \\]\n\nHowever, this is the measure of \\( \\angle BAC \\) after the rotation. To find \\( \\angle ABB' \\), we need to subtract the rotation angle from \\( 160^\\circ \\):\n\\[ \\angle ABB' = 160^\\circ - 70^\\circ = 90^\\circ \\]\n\nTherefore, the measure of \\( \\angle ABB' \\) is \\( 90^\\circ \\).\n\nThe correct answer is:\n(D) 55°", "finish": "stop"}
+{"i": 28, "id": "geomath-6274", "pred": "2", "finish": "stop"}
+{"i": 29, "id": "geomath-2259", "pred": "3", "finish": "stop"}
+{"i": 30, "id": "geomath-1242", "pred": "3", "finish": "stop"}
+{"i": 31, "id": "geomath-2532", "pred": "To determine which number of kilometers Josiah walked most frequently, we need to count the number of times each number appears in the table.\n\nFrom the table:\n- Monday: 4 kilometers\n- Tuesday: 3 kilometers\n- Wednesday: 7 kilometers\n- Thursday: 4 kilometers\n- Friday: 7 kilometers\n- Saturday: 3 kilometers\n- Sunday: 7 kilometers\n\nThe numbers that appear in the table are 3, 4, 7, and 7. The number 7 appears three times, which is more than any other number.\n\nTherefore, the number of kilometers Josiah walked most frequently is 7 kilometers. The correct answer is D.", "finish": "stop"}
+{"i": 32, "id": "geomath-387", "pred": "B", "finish": "stop"}
+{"i": 33, "id": "geomath-681", "pred": "D", "finish": "stop"}
+{"i": 34, "id": "geomath-3390", "pred": "2", "finish": "stop"}
+{"i": 35, "id": "geomath-6235", "pred": "To determine how many sticks of the same length can be cut from a 1-meter long stick, we need to consider the length of the stick itself. \n\n1. First, we need to convert the length of the stick from meters to centimeters because the ruler is in centimeters. \n2. 1 meter = 100 centimeters.\n\nNow, let's calculate the length of the stick in centimeters:\n- 1 meter = 100 centimeters\n- Therefore, 1 stick = 100 centimeters\n\nSince the stick is 1 meter long, it can be cut into 100 sticks of the same length.", "finish": "stop"}
+{"i": 36, "id": "geomath-6315", "pred": "3", "finish": "stop"}
+{"i": 37, "id": "geomath-7492", "pred": "B", "finish": "stop"}
+{"i": 38, "id": "geomath-1218", "pred": "2", "finish": "stop"}
+{"i": 39, "id": "geomath-7032", "pred": "A", "finish": "stop"}
+{"i": 40, "id": "geomath-3221", "pred": "10.0", "finish": "stop"}
+{"i": 41, "id": "geomath-420", "pred": "A", "finish": "stop"}
+{"i": 42, "id": "geomath-6347", "pred": "B", "finish": "stop"}
+{"i": 43, "id": "geomath-2275", "pred": "3", "finish": "stop"}
+{"i": 44, "id": "geomath-5760", "pred": "1", "finish": "stop"}
+{"i": 45, "id": "geomath-1541", "pred": "3", "finish": "stop"}
+{"i": 46, "id": "geomath-348", "pred": "A", "finish": "stop"}
+{"i": 47, "id": "geomath-3713", "pred": "To solve this problem, we need to determine the total number of spins that result in a number between 1 and 6. \n\nFrom the graph, we can see that the numbers 1, 2, 3, 4, 5, and 6 are represented by the bars. \n\n- The bar for 1 has 4 green crosses, which represents 4 spins.\n- The bar for 2 has 3 green crosses, which represents 3 spins.\n- The bar for 3 has 2 green crosses, which represents 2 spins.\n- The bar for 4 has 1 green cross, which represents 1 spin.\n- The bar for 5 has 0 green crosses, which represents 0 spins.\n- The bar for 6 has 1 green cross, which represents 1 spin.\n\nTo find the total number of spins, we add up the number of spins for each number: \n\n4 (1) + 3 (2) + 2 (3) + 1 (4) + 0 (5) + 1 (6) = 11 spins\n\nTherefore, the pair of numbers that together have a total of six spins is 5 and 6. \n\nThe correct answer is D.", "finish": "stop"}
+{"i": 48, "id": "geomath-3816", "pred": "B", "finish": "stop"}
+{"i": 49, "id": "geomath-2998", "pred": "A", "finish": "stop"}
+{"i": 50, "id": "geomath-981", "pred": "1", "finish": "stop"}
+{"i": 51, "id": "geomath-6584", "pred": "There are two people interacting with the elephant in the scene. One person is standing on the left side of the elephant, and the other person is standing on the right side of the elephant.", "finish": "stop"}
+{"i": 52, "id": "geomath-977", "pred": "B", "finish": "stop"}
+{"i": 53, "id": "geomath-4802", "pred": "3", "finish": "stop"}
+{"i": 54, "id": "geomath-7590", "pred": "To find the area of triangle FEG, we can use the formula for the area of a triangle, which is 1/2 * base * height.\n\nIn the given figure, we can see that the base of the triangle is the distance from point E to point G, which is 100 units. The height of the triangle is the distance from point E to the line segment AD, which is 120 units.\n\nUsing the formula, the area of triangle FEG is:\n\nArea = 1/2 * base * height\nArea = 1/2 * 100 * 120\nArea = 6000 square units\n\nTherefore, the area of the triangle FEG is 6000 square units. The correct answer is:\n\nA", "finish": "stop"}
+{"i": 55, "id": "geomath-5492", "pred": "1", "finish": "stop"}
+{"i": 56, "id": "geomath-6701", "pred": "3", "finish": "stop"}
+{"i": 57, "id": "geomath-6043", "pred": "99.8", "finish": "stop"}
+{"i": 58, "id": "geomath-6250", "pred": "A", "finish": "stop"}
+{"i": 59, "id": "geomath-6625", "pred": "3", "finish": "stop"}
+{"i": 60, "id": "geomath-6914", "pred": "B", "finish": "stop"}
+{"i": 61, "id": "geomath-4402", "pred": "1.0", "finish": "stop"}
+{"i": 62, "id": "geomath-2536", "pred": "2", "finish": "stop"}
+{"i": 63, "id": "geomath-5234", "pred": "1. Calculate the length of the rectangle GH.\n2. Determine the length of the segment EF.\n3. Find the length of the segment FG.\n4. Calculate the length of the segment HI.\n5. Determine the length of the segment GH.\n6. Find the length of the segment EF.\n7. Calculate the length of the segment FG.\n8. Determine the length of the segment HI.\n9. Find the length of the segment GH.\n10. Calculate the length of the segment EF.\n11. Determine the length of the segment FG.\n12. Find the length of the segment HI.\n13. Calculate the length of the segment GH.\n14. Determine the length of the segment EF.\n15. Calculate the length of the segment FG.\n16. Find the length of the segment HI.\n17. Calculate the length of the segment GH.\n18. Determine the length of the segment EF.\n19. Calculate the length of the segment FG.\n20. Find the length of the segment HI.\n21. Calculate the length of the segment GH.\n22. Determine the length of the segment EF.\n23. Calculate the length of the segment FG.\n24. Find the length of the segment HI.\n25. Calculate the length of the segment GH.\n26. Determine the length of the segment EF.\n27. Calculate the length of the segment FG.\n28. Find the length of the segment HI.\n29. Calculate the length of the segment GH.\n30. Determine the length of the segment EF.\n31. Calculate the length of the segment FG.\n32. Find the length of the segment HI.\n33. Calculate the length of the segment GH.\n34. Determine the length of the segment EF.\n35. Calculate the length of the segment FG.\n36. Find the length of the segment HI.\n37. Calculate the length of the segment GH.\n38. Determine the length of the segment EF.\n39. Calculate the length of the segment FG.\n40. Find the length of the segment HI.\n41. Calculate the length of the segment GH.\n42. Determine the length of the segment EF.\n43. Calculate the length of the segment FG.\n44. Find the length of the segment HI.\n45. Calculate the length of the segment GH.\n46. Determine the length of the segment EF.\n47. Calculate the length of the segment FG.\n48. Find the length of the segment HI.\n49. Calculate the length of the segment GH.\n50. Determine the length of the segment EF.\n51. Calculate the length of the segment FG.\n52. Find the length of the segment HI.\n53. Calculate the length of the segment GH.\n54. Determine the length of the segment EF.\n55. Calculate the length of the segment FG.\n56. Find the length of the segment HI.\n57. Calculate the length of the segment GH.\n58. Determine the length of the segment EF.\n59. Calculate the length of the segment FG.\n60. Find the length of the segment HI.\n61. Calculate the length of the segment GH.\n62. Determine the length of the segment EF.\n63. Calculate the length of the segment FG.\n64. Find the length of the segment HI.\n65. Calculate the length of the segment GH.\n66. Determine the length of the segment EF.\n67. Calculate the length of the segment FG.\n68. Find the length of the segment HI.\n69. Calculate the length of the segment GH.\n70. Determine the length of the segment EF.\n71. Calculate the length of", "finish": "length"}
+{"i": 64, "id": "geomath-128", "pred": "A", "finish": "stop"}
+{"i": 65, "id": "geomath-1065", "pred": "B", "finish": "stop"}
+{"i": 66, "id": "geomath-4681", "pred": "A", "finish": "stop"}
+{"i": 67, "id": "geomath-2055", "pred": "14", "finish": "stop"}
+{"i": 68, "id": "geomath-4221", "pred": "2", "finish": "stop"}
+{"i": 69, "id": "geomath-6730", "pred": "C", "finish": "stop"}
+{"i": 70, "id": "geomath-3419", "pred": "A", "finish": "stop"}
+{"i": 71, "id": "geomath-4685", "pred": "5", "finish": "stop"}
+{"i": 72, "id": "geomath-3470", "pred": "14", "finish": "stop"}
+{"i": 73, "id": "geomath-4626", "pred": "1", "finish": "stop"}
+{"i": 74, "id": "geomath-3313", "pred": "To solve this problem, we need to calculate the hydrostatic force acting on the triangular section of the water surface. The hydrostatic force is given by the formula:\n\n\\[ F = \\rho g h A \\]\n\nwhere:\n- \\( F \\) is the hydrostatic force\n- \\( \\rho \\) is the density of water (approximately 1000 kg/m³)\n- \\( g \\) is the acceleration due to gravity (approximately 9.81 m/s²)\n- \\( h \\) is the height of the water column (6 m in this case)\n- \\( A \\) is the area of the triangular section (4 m x 6 m = 24 m²)\n\nPlugging in the values:\n\n\\[ F = 1000 \\times 9.81 \\times 6 \\times 24 \\]\n\n\\[ F = 1000 \\times 9.81 \\times 6 \\times 24 \\]\n\n\\[ F = 1000 \\times 588.64 \\]\n\n\\[ F = 588640 \\, \\text{N} \\]\n\nTherefore, the physical unit used for measuring the final calculated hydrostatic force is Newtons (N).\n\nThe correct answer is B.", "finish": "stop"}
+{"i": 75, "id": "geomath-4502", "pred": "A", "finish": "stop"}
+{"i": 76, "id": "geomath-5476", "pred": "To find the perimeter of the shape DGHI, we need to calculate the lengths of all its sides and add them together.\n\n1. **Length of DI**: Given as 9.0\n2. **Length of DG**: Since DG is a part of the circle, we can use the Pythagorean theorem to find its length. The radius of the circle is half of DI, so the radius is 4.5. The length of DG is the hypotenuse of a right triangle with legs of length 4.5 and 9.0. Using the Pythagorean theorem: \\(DG = \\sqrt{4.5^2 + 9.0^2} = \\sqrt{20.25 + 81} = \\sqrt{101.25} = 10.0\\).\n\n3. **Length of DH**: Since DH is a part of the circle, we can use the Pythagorean theorem to find its length. The radius of the circle is half of DI, so the radius is 4.5. The length of DH is the hypotenuse of a right triangle with legs of length 4.5 and 9.0. Using the Pythagorean theorem: \\(DH = \\sqrt{4.5^2 + 9.0^2} = \\sqrt{20.25 + 81} = \\sqrt{101.25} = 10.0\\).\n\n4. **Length of HI**: Since HI is a part of the circle, we can use the Pythagorean theorem to find its length. The radius of the circle is half of DI, so the radius is 4.5. The length of HI is the hypotenuse of a right triangle with legs of length 4.5 and 9.0. Using the Pythagorean theorem: \\(HI = \\sqrt{4.5^2 + 9.0^2} = \\sqrt{20.25 + 81} = \\sqrt{101.25} = 10.0\\).\n\n5. **Length of GI**: Since GI is a part of the circle, we can use the Pythagorean theorem to find its length. The radius of the circle is half of DI, so the radius is 4.5. The length of GI is the hypotenuse of a right triangle with legs of length 4.5 and 9.0. Using the Pythagorean theorem: \\(GI = \\sqrt{4.5^2 + 9.0^2} = \\sqrt{20.25 + 81} = \\sqrt{101.25} = 10.0\\).\n\n6. **Length of HI**: Since HI is a part of the circle, we can use the Pythagorean theorem to find its length. The radius of the circle is half of DI, so the radius is 4.5. The length of HI is the hypotenuse of a right triangle with legs of length 4.5 and 9.0. Using the Pythagorean theorem: \\(HI = \\sqrt{4.5^2 + 9.0^2} = \\sqrt{20.25 + 81} = \\sqrt{101.25} = 10.0\\).\n\n7. **Length of DI**: Given as 9.0\n\n8. **Length of DG**: Given as 10.0\n\n9. **Length of DH**: Given as 10.0\n\n10. **Length of HI**: Given as 10.0", "finish": "length"}
+{"i": 77, "id": "geomath-7623", "pred": "10.6", "finish": "stop"}
+{"i": 78, "id": "geomath-3974", "pred": "A", "finish": "stop"}
+{"i": 79, "id": "geomath-6047", "pred": "B", "finish": "stop"}
+{"i": 80, "id": "geomath-96", "pred": "C", "finish": "stop"}
+{"i": 81, "id": "geomath-1545", "pred": "C", "finish": "stop"}
+{"i": 82, "id": "geomath-3539", "pred": "A", "finish": "stop"}
+{"i": 83, "id": "geomath-1027", "pred": "There are 10 individuals visible under the black tent. They are standing and talking.", "finish": "stop"}
+{"i": 84, "id": "geomath-3900", "pred": "2", "finish": "stop"}
+{"i": 85, "id": "geomath-2388", "pred": "To determine the presence of appendicitis using specific indicators in the CT image, we need to look for the following:\n\n1. **Perforation**: The presence of a hole or tear in the wall of the appendix, which can be seen as a dark area in the CT image.\n2. **Perforation**: The presence of a hole or tear in the wall of the appendix, which can be seen as a dark area in the CT image.\n3. **Perforation**: The presence of a hole or tear in the wall of the appendix, which can be seen as a dark area in the CT image.\n4. **Perforation**: The presence of a hole or tear in the wall of the appendix, which can be seen as a dark area in the CT image.\n5. **Perforation**: The presence of a hole or tear in the wall of the appendix, which can be seen as a dark area in the CT image.\n6. **Perforation**: The presence of a hole or tear in the wall of the appendix, which can be seen as a dark area in the CT image.\n7. **Perforation**: The presence of a hole or tear in the wall of the appendix, which can be seen as a dark area in the CT image.\n8. **Perforation**: The presence of a hole or tear in the wall of the appendix, which can be seen as a dark area in the CT image.\n9. **Perforation**: The presence of a hole or tear in the wall of the appendix, which can be seen as a dark area in the CT image.\n10. **Perforation**: The presence of a hole or tear in the wall of the appendix, which can be seen as a dark area in the CT image.\n11. **Perforation**: The presence of a hole or tear in the wall of the appendix, which can be seen as a dark area in the CT image.\n12. **Perforation**: The presence of a hole or tear in the wall of the appendix, which can be seen as a dark area in the CT image.\n13. **Perforation**: The presence of a hole or tear in the wall of the appendix, which can be seen as a dark area in the CT image.\n14. **Perforation**: The presence of a hole or tear in the wall of the appendix, which can be seen as a dark area in the CT image.\n15. **Perforation**: The presence of a hole or tear in the wall of the appendix, which can be seen as a dark area in the CT image.\n16. **Perforation**: The presence of a hole or tear in the wall of the appendix, which can be seen as a dark area in the CT image.\n17. **Perforation**: The presence of a hole or tear in the wall of the appendix, which can be seen as a dark area in the CT image.\n18. **Perforation**: The presence of a hole or tear in the wall of the appendix, which can be seen as a dark area in the CT image.\n19. **Perforation**: The presence of a hole or tear in the wall of the appendix, which can be seen as a dark area in the CT image.\n20. **Perforation**: The presence of a hole or tear in the wall of the appendix, which can be seen as a dark area in the CT image.\n21. **Perforation**: The presence of a hole or tear in the wall of the appendix, which can be seen as a dark area in the CT image.\n22. **Perforation**: The presence of a hole or tear in the wall", "finish": "length"}
+{"i": 86, "id": "geomath-1141", "pred": "A", "finish": "stop"}
+{"i": 87, "id": "geomath-5068", "pred": "A", "finish": "stop"}
+{"i": 88, "id": "geomath-2389", "pred": "B", "finish": "stop"}
+{"i": 89, "id": "geomath-7254", "pred": "9", "finish": "stop"}
+{"i": 90, "id": "geomath-6095", "pred": "3", "finish": "stop"}
+{"i": 91, "id": "geomath-4858", "pred": "2", "finish": "stop"}
+{"i": 92, "id": "geomath-2312", "pred": "C", "finish": "stop"}
+{"i": 93, "id": "geomath-1546", "pred": "1", "finish": "stop"}
+{"i": 94, "id": "geomath-1099", "pred": "D", "finish": "stop"}
+{"i": 95, "id": "geomath-2060", "pred": "1", "finish": "stop"}
+{"i": 96, "id": "geomath-4705", "pred": "B", "finish": "stop"}
+{"i": 97, "id": "geomath-4118", "pred": "To find the total number of emails Gabrielle should aim to receive in the entire week, first determine the total number of emails she received in the first 5 days and then calculate how many she needs to receive on the remaining 2 days to achieve an average of 4 emails per day for the entire week.\n\nFrom the table, the total number of emails received in the first 5 days is:\n5 (Monday) + 3 (Tuesday) + 1 (Wednesday) + 10 (Thursday) + 2 (Friday) = 21 emails\n\nTo have an average of 4 emails per day over a 7-day period, Gabrielle needs to receive:\n4 emails/day × 7 days = 28 emails\n\nNow, subtract the emails she already received from the total emails she needs to receive to find out how many she needs to receive on the remaining 2 days:\n28 emails (total needed) - 21 emails (already received) = 7 emails\n\nTherefore, Gabrielle should aim to receive 7 emails in total for the entire week.", "finish": "stop"}
+{"i": 98, "id": "geomath-234", "pred": "C", "finish": "stop"}
+{"i": 99, "id": "geomath-3938", "pred": "B", "finish": "stop"}
+{"i": 100, "id": "geomath-1068", "pred": "There are three Oscar statuettes being held by the individuals in the image. The significance of their attire is that they are wearing formal black suits, which is typical attire for attending the Academy Awards ceremony.", "finish": "stop"}
+{"i": 101, "id": "geomath-4762", "pred": "1", "finish": "stop"}
+{"i": 102, "id": "geomath-683", "pred": "B", "finish": "stop"}
+{"i": 103, "id": "geomath-5624", "pred": "2", "finish": "stop"}
+{"i": 104, "id": "geomath-1891", "pred": "2, tennis rackets", "finish": "stop"}
+{"i": 105, "id": "geomath-3725", "pred": "10.0", "finish": "stop"}
+{"i": 106, "id": "geomath-5365", "pred": "1.1", "finish": "stop"}
+{"i": 107, "id": "geomath-3775", "pred": "1.5", "finish": "stop"}
+{"i": 108, "id": "geomath-1177", "pred": "11.0", "finish": "stop"}
+{"i": 109, "id": "geomath-5690", "pred": "A", "finish": "stop"}
+{"i": 110, "id": "geomath-6009", "pred": "A", "finish": "stop"}
+{"i": 111, "id": "geomath-5176", "pred": "3", "finish": "stop"}
+{"i": 112, "id": "geomath-5162", "pred": "C", "finish": "stop"}
+{"i": 113, "id": "geomath-6601", "pred": "A", "finish": "stop"}
+{"i": 114, "id": "geomath-7423", "pred": "There are two logos visible on the motorcycle in the image.", "finish": "stop"}
+{"i": 115, "id": "geomath-647", "pred": "B", "finish": "stop"}
+{"i": 116, "id": "geomath-3471", "pred": "A", "finish": "stop"}
+{"i": 117, "id": "geomath-1825", "pred": "3", "finish": "stop"}
+{"i": 118, "id": "geomath-4763", "pred": "A", "finish": "stop"}
+{"i": 119, "id": "geomath-84", "pred": "B", "finish": "stop"}
+{"i": 120, "id": "geomath-1454", "pred": "1", "finish": "stop"}
+{"i": 121, "id": "geomath-4495", "pred": "3", "finish": "stop"}
+{"i": 122, "id": "geomath-164", "pred": "A", "finish": "stop"}
+{"i": 123, "id": "geomath-7505", "pred": "To find the perimeter of the pentagon EDFGH, we need to calculate the lengths of its sides and then sum them up.\n\n1. Calculate the length of side EF:\n   - EF = 9.0 units\n   - EF = 9.0 units\n\n2. Calculate the length of side FG:\n   - FG = 10.0 units\n   - FG = 10.0 units\n\n3. Calculate the length of side GH:\n   - GH = 10.0 units\n   - GH = 10.0 units\n\n4. Calculate the length of side HD:\n   - HD = 9.0 units\n   - HD = 9.0 units\n\n5. Calculate the length of side IA:\n   - IA = 10.0 units\n   - IA = 10.0 units\n\n6. Calculate the length of side IB:\n   - IB = 9.0 units\n   - IB = 9.0 units\n\n7. Calculate the length of side IC:\n   - IC = 9.0 units\n   - IC = 9.0 units\n\n8. Calculate the length of side ID:\n   - ID = 9.0 units\n   - ID = 9.0 units\n\nNow, sum up the lengths of all sides to find the perimeter:\nPerimeter = EF + FG + GH + HD + IA + IB + IC + ID\nPerimeter = 9.0 + 10.0 + 10.0 + 9.0 + 10.0 + 9.0 + 9.0 + 9.0\nPerimeter = 69.0 units\n\nTherefore, the correct answer is:\nD", "finish": "stop"}
+{"i": 124, "id": "geomath-6758", "pred": "D", "finish": "stop"}
+{"i": 125, "id": "geomath-2402", "pred": "A", "finish": "stop"}
+{"i": 126, "id": "geomath-5659", "pred": "D", "finish": "stop"}
+{"i": 127, "id": "geomath-3414", "pred": "To find the measure of angle ACB, we can use the properties of a circle and the given angle OBA. \n\nStep 1: Identify the given angle OBA.\nGiven: angle OBA = 50 degrees.\n\nStep 2: Recognize the relationship between angles in a circle.\nIn a circle, the angle subtended by an arc at the center is twice the angle subtended by the same arc at any point on the circumference. This is known as the Inscribed Angle Theorem.\n\nStep 3: Apply the Inscribed Angle Theorem.\nSince angle OBA is subtended by arc AB, angle ACB is half of angle OBA.\n\nStep 4: Calculate the measure of angle ACB.\nangle ACB = 1/2 * angle OBA = 1/2 * 50 degrees = 25 degrees.\n\nTherefore, the measure of angle ACB is 25 degrees.", "finish": "stop"}
+{"i": 128, "id": "geomath-4164", "pred": "A", "finish": "stop"}
+{"i": 129, "id": "geomath-5081", "pred": "A", "finish": "stop"}
+{"i": 130, "id": "geomath-7036", "pred": "A", "finish": "stop"}
+{"i": 131, "id": "geomath-2438", "pred": "2", "finish": "stop"}
+{"i": 132, "id": "geomath-4380", "pred": "3", "finish": "stop"}
+{"i": 133, "id": "geomath-2236", "pred": "3", "finish": "stop"}
+{"i": 134, "id": "geomath-2039", "pred": "12.0", "finish": "stop"}
+{"i": 135, "id": "geomath-5520", "pred": "There are 5 surfers visible in the image. They are arranged in a line, with the first surfer on the left, the second surfer in the middle, and the third surfer on the right.", "finish": "stop"}
+{"i": 136, "id": "geomath-6997", "pred": "5", "finish": "stop"}
+{"i": 137, "id": "geomath-386", "pred": "B", "finish": "stop"}
+{"i": 138, "id": "geomath-104", "pred": "A", "finish": "stop"}
+{"i": 139, "id": "geomath-677", "pred": "B", "finish": "stop"}
+{"i": 140, "id": "geomath-665", "pred": "B", "finish": "stop"}
+{"i": 141, "id": "geomath-891", "pred": "B", "finish": "stop"}
+{"i": 142, "id": "geomath-6524", "pred": "There are 2 distinct elements in the image.", "finish": "stop"}
+{"i": 143, "id": "geomath-936", "pred": "11.0", "finish": "stop"}
+{"i": 144, "id": "geomath-7131", "pred": "There are 2 bottles featured in the image. The main ingredient of the product is Macadamia.", "finish": "stop"}
+{"i": 145, "id": "geomath-6840", "pred": "To calculate the area of the sector FEG, we need to follow these steps:\n\n1. Identify the angle of the sector, which is given as 120°.\n2. Use the formula for the area of a sector: \\( \\text{Area of sector} = \\frac{\\theta}{360} \\times \\pi r^2 \\), where \\(\\theta\\) is the angle in degrees and \\(r\\) is the radius of the circle.\n\nGiven that the angle E is 120°, we can substitute these values into the formula:\n\n\\[ \\text{Area of sector FEG} = \\frac{120}{360} \\times \\pi \\times 12^2 \\]\n\nLet's calculate the area step by step:\n\n1. Calculate the fraction of the circle's area that the sector occupies:\n\\[ \\frac{120}{360} = \\frac{1}{3} \\]\n\n2. Calculate the area of the circle:\n\\[ \\pi \\times 12^2 = \\pi \\times 144 \\]\n\n3. Multiply the fraction by the area of the circle:\n\\[ \\frac{1}{3} \\times \\pi \\times 144 = \\frac{144\\pi}{3} \\]\n\n4. Simplify the fraction:\n\\[ \\frac{144\\pi}{3} = 48\\pi \\]\n\nSo, the area of the sector FEG is \\(48\\pi\\) square units.", "finish": "stop"}
+{"i": 146, "id": "geomath-1936", "pred": "B", "finish": "stop"}
+{"i": 147, "id": "geomath-588", "pred": "To determine how much more money Xiao Xiong needs to buy the clothing, we can follow these steps:\n\n1. Calculate the remaining amount of money Xiao Xiong has after buying the clothing.\n2. Subtract the remaining amount of money from the total amount of money Xiao Xiong has.\n\nStep 1: Calculate the remaining amount of money Xiao Xiong has after buying the clothing.\n- Xiao Xiong currently has 40 yuan.\n- The clothing costs 65 yuan.\n- To find the remaining amount of money, subtract the cost of the clothing from the total amount of money Xiao Xiong has.\n- Remaining amount of money = Total amount of money - Cost of clothing\n- Remaining amount of money = 40 yuan - 65 yuan\n- Remaining amount of money = -25 yuan\n\nStep 2: Subtract the remaining amount of money from the total amount of money Xiao Xiong has.\n- Xiao Xiong currently has 40 yuan.\n- The remaining amount of money Xiao Xiong has after buying the clothing is -25 yuan.\n- To find out how much more money Xiao Xiong needs, subtract the remaining amount of money from the total amount of money Xiao Xiong has.\n- Additional amount of money needed = Total amount of money - Remaining amount of money\n- Additional amount of money needed = 40 yuan - 25 yuan\n- Additional amount of money needed = 15 yuan\n\nTherefore, Xiao Xiong needs an additional 15 yuan to buy the clothing.\n\nThe answer is: A", "finish": "stop"}
+{"i": 148, "id": "geomath-6533", "pred": "A", "finish": "stop"}
+{"i": 149, "id": "geomath-6107", "pred": "B", "finish": "stop"}
+{"i": 150, "id": "geomath-1203", "pred": "180", "finish": "stop"}
+{"i": 151, "id": "geomath-1988", "pred": "5.2", "finish": "stop"}
+{"i": 152, "id": "geomath-6610", "pred": "2", "finish": "stop"}
+{"i": 153, "id": "geomath-5055", "pred": "B", "finish": "stop"}
+{"i": 154, "id": "geomath-5447", "pred": "19.8", "finish": "stop"}
+{"i": 155, "id": "geomath-3127", "pred": "B", "finish": "stop"}
+{"i": 156, "id": "geomath-2252", "pred": "3, swimsuits", "finish": "stop"}
+{"i": 157, "id": "geomath-1996", "pred": "9", "finish": "stop"}
+{"i": 158, "id": "geomath-3267", "pred": "11.0", "finish": "stop"}
+{"i": 159, "id": "geomath-675", "pred": "2", "finish": "stop"}
+{"i": 160, "id": "geomath-3583", "pred": "1", "finish": "stop"}
+{"i": 161, "id": "geomath-2068", "pred": "10", "finish": "stop"}
+{"i": 162, "id": "geomath-4989", "pred": "B", "finish": "stop"}
+{"i": 163, "id": "geomath-6627", "pred": "1", "finish": "stop"}
+{"i": 164, "id": "geomath-3340", "pred": "B", "finish": "stop"}
+{"i": 165, "id": "geomath-2722", "pred": "3", "finish": "stop"}
+{"i": 166, "id": "geomath-7662", "pred": "10", "finish": "stop"}
+{"i": 167, "id": "geomath-6597", "pred": "1.0", "finish": "stop"}
+{"i": 168, "id": "geomath-4319", "pred": "B.", "finish": "stop"}
+{"i": 169, "id": "geomath-6266", "pred": "D", "finish": "stop"}
+{"i": 170, "id": "geomath-7214", "pred": "A", "finish": "stop"}
+{"i": 171, "id": "geomath-1243", "pred": "1", "finish": "stop"}
+{"i": 172, "id": "geomath-2299", "pred": "A", "finish": "stop"}
+{"i": 173, "id": "geomath-7330", "pred": "4", "finish": "stop"}
+{"i": 174, "id": "geomath-2622", "pred": "To find the perimeter of the square ABCD, we first need to determine the length of one side of the square. We can do this by using the given information about the angle and the length of AB.\n\nGiven:\n- AB = 12.0\n- The angle at point A is 30 degrees\n\nWe can use the sine function to find the length of one side of the square. The sine of an angle in a right triangle is the ratio of the opposite side to the hypotenuse. In this case, the opposite side is AB, and the hypotenuse is one side of the square.\n\nsin(30°) = AB / hypotenuse\n\nLet's calculate the hypotenuse first:\n\nhypotenuse = AB / sin(30°)\nhypotenuse = 12.0 / sin(30°)\nhypotenuse = 12.0 / 0.5\nhypotenuse = 24.0\n\nNow that we have the hypotenuse, we can find the length of one side of the square:\n\nside length = hypotenuse / 2\nside length = 24.0 / 2\nside length = 12.0\n\nThe perimeter of a square is given by 4 times the length of one side. So, the perimeter of the square ABCD is:\n\nperimeter = 4 * side length\nperimeter = 4 * 12.0\nperimeter = 48.0\n\nTherefore, the correct answer is C.", "finish": "stop"}
+{"i": 175, "id": "geomath-3402", "pred": "B", "finish": "stop"}
+{"i": 176, "id": "geomath-7209", "pred": "B", "finish": "stop"}
+{"i": 177, "id": "geomath-6833", "pred": "B", "finish": "stop"}
+{"i": 178, "id": "geomath-7656", "pred": "B", "finish": "stop"}
+{"i": 179, "id": "geomath-7649", "pred": "A", "finish": "stop"}
+{"i": 180, "id": "geomath-213", "pred": "C", "finish": "stop"}
+{"i": 181, "id": "geomath-460", "pred": "2", "finish": "stop"}
+{"i": 182, "id": "geomath-1392", "pred": "To solve for the degree measure of angle ACB, we can use the properties of a circle and the measure of angle AOB.\n\nGiven:\nu = 100°\n\nSince OA and OB are radii of the circle, angle AOB is a central angle. In a circle, the measure of an inscribed angle is half the measure of the central angle that subtends the same arc.\n\nTherefore, angle ACB is half of angle AOB:\n\nv = 1/2 * u\n\nv = 1/2 * 100°\n\nv = 50°\n\nSo, the degree measure of angle ACB is 50°.\n\nThe correct answer is D.", "finish": "stop"}
+{"i": 183, "id": "geomath-1326", "pred": "1.0", "finish": "stop"}
+{"i": 184, "id": "geomath-663", "pred": "C", "finish": "stop"}
+{"i": 185, "id": "geomath-6267", "pred": "D", "finish": "stop"}
+{"i": 186, "id": "geomath-1039", "pred": "16", "finish": "stop"}
+{"i": 187, "id": "geomath-4660", "pred": "2", "finish": "stop"}
+{"i": 188, "id": "geomath-1835", "pred": "3", "finish": "stop"}
+{"i": 189, "id": "geomath-7371", "pred": "There are two mannequins visible in the image. One is positioned in front of the store entrance, wearing a white outfit, and the other is standing in the middle of the store, wearing a black outfit.", "finish": "stop"}
+{"i": 190, "id": "geomath-5219", "pred": "B", "finish": "stop"}
+{"i": 191, "id": "geomath-321", "pred": "A", "finish": "stop"}
+{"i": 192, "id": "geomath-1536", "pred": "A", "finish": "stop"}
+{"i": 193, "id": "geomath-1433", "pred": "2", "finish": "stop"}
+{"i": 194, "id": "geomath-6449", "pred": "A", "finish": "stop"}
+{"i": 195, "id": "geomath-1437", "pred": "4", "finish": "stop"}
+{"i": 196, "id": "geomath-5102", "pred": "The number of protons in the isotope Deuterium is 2. The step-by-step reasoning is as follows: In the first image, the isotope Protonium has one proton. In the second image, the isotope Deuterium has two protons. In the third image, the isotope Tritium has three protons. Therefore, the number of protons in the isotope Deuterium is 2.", "finish": "stop"}
+{"i": 197, "id": "geomath-378", "pred": "A", "finish": "stop"}
+{"i": 198, "id": "geomath-4355", "pred": "2", "finish": "stop"}
+{"i": 199, "id": "geomath-1368", "pred": "D", "finish": "stop"}
+{"i": 200, "id": "geomath-2697", "pred": "To find the distance between points A and B, we can use the properties of a trapezoid and the given information.\n\nGiven:\n- CD is the median of the trapezoid.\n- CD = 20m.\n\nSince CD is the median, it divides the trapezoid into two smaller trapezoids, each with the same height and base as the original trapezoid. Therefore, the distance between A and B is twice the length of CD.\n\nThus, the distance between A and B is:\nx = 2 * CD\nx = 2 * 20m\nx = 40m\n\nTherefore, the distance between A and B is 40 meters.\n\nThe correct answer is C: 40m.", "finish": "stop"}
+{"i": 201, "id": "geomath-5248", "pred": "10.0", "finish": "stop"}
+{"i": 202, "id": "geomath-5383", "pred": "B", "finish": "stop"}
+{"i": 203, "id": "geomath-3582", "pred": "A", "finish": "stop"}
+{"i": 204, "id": "geomath-6936", "pred": "A", "finish": "stop"}
+{"i": 205, "id": "geomath-6747", "pred": "B", "finish": "stop"}
+{"i": 206, "id": "geomath-6341", "pred": "1", "finish": "stop"}
+{"i": 207, "id": "geomath-3204", "pred": "5", "finish": "stop"}
+{"i": 208, "id": "geomath-2687", "pred": "C", "finish": "stop"}
+{"i": 209, "id": "geomath-2938", "pred": "C", "finish": "stop"}
+{"i": 210, "id": "geomath-3054", "pred": "3", "finish": "stop"}
+{"i": 211, "id": "geomath-3923", "pred": "B", "finish": "stop"}
+{"i": 212, "id": "geomath-1578", "pred": "3", "finish": "stop"}
+{"i": 213, "id": "geomath-5078", "pred": "9", "finish": "stop"}
+{"i": 214, "id": "geomath-2581", "pred": "C", "finish": "stop"}
+{"i": 215, "id": "geomath-5953", "pred": "10.0", "finish": "stop"}
+{"i": 216, "id": "geomath-2603", "pred": "To find the measure of ∠OCA, we can use the properties of a circle and the given information.\n\n1. **Identify the given information:**\n   - ∠COD = 84°\n   - CA bisects ∠OCD\n\n2. **Use the properties of a circle:**\n   - Since CA bisects ∠OCD, ∠OCA = ∠OCA (or ∠OCA = ∠OCA).\n\n3. **Calculate ∠OCA:**\n   - ∠OCA = 1/2 * ∠COD\n   - ∠OCA = 1/2 * 84°\n   - ∠OCA = 42°\n\nTherefore, the measure of ∠OCA is 42°.", "finish": "stop"}
+{"i": 217, "id": "geomath-5299", "pred": "2", "finish": "stop"}
+{"i": 218, "id": "geomath-6869", "pred": "B", "finish": "stop"}
+{"i": 219, "id": "geomath-6843", "pred": "2", "finish": "stop"}
+{"i": 220, "id": "geomath-6126", "pred": "A", "finish": "stop"}
+{"i": 221, "id": "geomath-3036", "pred": "10.0", "finish": "stop"}
+{"i": 222, "id": "geomath-65", "pred": "B", "finish": "stop"}
+{"i": 223, "id": "geomath-6956", "pred": "75", "finish": "stop"}
+{"i": 224, "id": "geomath-3074", "pred": "10", "finish": "stop"}
+{"i": 225, "id": "geomath-3454", "pred": "4", "finish": "stop"}
+{"i": 226, "id": "geomath-2884", "pred": "10", "finish": "stop"}
+{"i": 227, "id": "geomath-2942", "pred": "A", "finish": "stop"}
+{"i": 228, "id": "geomath-6557", "pred": "5", "finish": "stop"}
+{"i": 229, "id": "geomath-2052", "pred": "To solve for the unknown variable \\(u\\), which represents the length of DE, we can use the given information that \\(DE \\parallel BC\\) and \\(\\frac{AD}{DB} = \\frac{1.0}{3.0}\\).\n\nGiven:\n- \\(BC = 24.0\\)\n- \\(\\frac{AD}{DB} = \\frac{1.0}{3.0}\\)\n\nSince \\(DE \\parallel BC\\), we can apply the property of similar triangles, which states that the ratio of corresponding sides in similar triangles is equal. Therefore, we can set up the proportion:\n\n\\[\\frac{AD}{DB} = \\frac{DE}{BC}\\]\n\nSubstituting the given values:\n\n\\[\\frac{1.0}{3.0} = \\frac{DE}{24.0}\\]\n\nSolving for \\(DE\\):\n\n\\[DE = \\frac{1.0}{3.0} \\times 24.0\\]\n\n\\[DE = 8.0\\]\n\nTherefore, the value of the unknown variable \\(u\\), which represents the length of DE, is 8.0. The correct answer is:\n\nB", "finish": "stop"}
+{"i": 230, "id": "geomath-350", "pred": "B", "finish": "stop"}
+{"i": 231, "id": "geomath-7624", "pred": "1", "finish": "stop"}
+{"i": 232, "id": "geomath-1940", "pred": "10", "finish": "stop"}
+{"i": 233, "id": "geomath-6728", "pred": "A", "finish": "stop"}
+{"i": 234, "id": "geomath-74", "pred": "A", "finish": "stop"}
+{"i": 235, "id": "geomath-1458", "pred": "B", "finish": "stop"}
+{"i": 236, "id": "geomath-1810", "pred": "B", "finish": "stop"}
+{"i": 237, "id": "geomath-2510", "pred": "D", "finish": "stop"}
+{"i": 238, "id": "geomath-176", "pred": "A", "finish": "stop"}
+{"i": 239, "id": "geomath-6658", "pred": "5", "finish": "stop"}
+{"i": 240, "id": "geomath-6500", "pred": "5.2", "finish": "stop"}
+{"i": 241, "id": "geomath-3500", "pred": "5.2", "finish": "stop"}
+{"i": 242, "id": "geomath-3799", "pred": "A", "finish": "stop"}
+{"i": 243, "id": "geomath-856", "pred": "B", "finish": "stop"}
+{"i": 244, "id": "geomath-6144", "pred": "2", "finish": "stop"}
+{"i": 245, "id": "geomath-4780", "pred": "2", "finish": "stop"}
+{"i": 246, "id": "geomath-4564", "pred": "To solve this problem, we need to understand the properties of the diamond ABCD and the transformation of the quadrilateral AEBD. \n\nGiven:\n- The length of diagonal AC is 'h' = 8.0.\n- The length of diagonal BD is 'k' = 6.0.\n\nWhen BD is translated along the direction of CB, point D coincides with point A and point B coincides with point E on the extended line of CB, we are essentially looking at a transformation of the diamond ABCD to a new shape. \n\nThe area of a quadrilateral can be calculated using the formula: \n\\[ \\text{Area} = \\frac{1}{2} \\times \\text{base} \\times \\text{height} \\]\n\nIn this case, the base of the quadrilateral AEBD is the distance between points A and E, and the height is the distance between points B and D. \n\nSince BD is translated along the direction of CB, the distance between points B and D remains the same, but the distance between points A and E changes. However, the area of the quadrilateral AEBD remains the same because the transformation does not change the shape or size of the quadrilateral.\n\nTherefore, the area of the quadrilateral AEBD is:\n\\[ n = \\frac{1}{2} \\times h \\times k = \\frac{1}{2} \\times 8.0 \\times 6.0 = 24.0 \\]\n\nSo, the area of the quadrilateral AEBD is 24.0. The correct answer is:\nA", "finish": "stop"}
+{"i": 247, "id": "geomath-5623", "pred": "92.0", "finish": "stop"}
+{"i": 248, "id": "geomath-4343", "pred": "3", "finish": "stop"}
+{"i": 249, "id": "geomath-1665", "pred": "3", "finish": "stop"}
+{"i": 250, "id": "geomath-1024", "pred": "4", "finish": "stop"}
+{"i": 251, "id": "geomath-2643", "pred": "14.0", "finish": "stop"}
+{"i": 252, "id": "geomath-3615", "pred": "A", "finish": "stop"}
+{"i": 253, "id": "geomath-6865", "pred": "There are three main bathroom fixtures in the image. The arrangement is as follows:\n\n1. A toilet\n2. A sink\n3. A mirror", "finish": "stop"}
+{"i": 254, "id": "geomath-1734", "pred": "2", "finish": "stop"}
+{"i": 255, "id": "geomath-5200", "pred": "B", "finish": "stop"}
+{"i": 256, "id": "geomath-7170", "pred": "To find the measure of angle BOC, we can use the properties of parallel lines and corresponding angles. Since AB is parallel to CD, angle A is equal to angle BOC. Given that angle A is 70 degrees, we can directly conclude that angle BOC is also 70 degrees. Therefore, the measure of angle BOC is 70 degrees.", "finish": "stop"}
+{"i": 257, "id": "geomath-5462", "pred": "D", "finish": "stop"}
+{"i": 258, "id": "geomath-6527", "pred": "B", "finish": "stop"}
+{"i": 259, "id": "geomath-3418", "pred": "1.0", "finish": "stop"}
+{"i": 260, "id": "geomath-748", "pred": "To find the area of the parallelogram, we can use the formula:\n\nArea = base × height\n\nGiven:\n- Base = 26 cm\n- Height = 14 cm\n\nFirst, we need to find the height of the parallelogram. We can use the sine of the given angle to find the height:\n\nHeight = Base × sin(30°)\n\nSince sin(30°) = 0.5, we have:\n\nHeight = 26 cm × 0.5 = 13 cm\n\nNow we can calculate the area:\n\nArea = 26 cm × 13 cm = 338 cm²\n\nRounding to the nearest tenth, the area is approximately 338.0 cm².\n\nTherefore, the correct answer is:\n\nA", "finish": "stop"}
+{"i": 261, "id": "geomath-6587", "pred": "B", "finish": "stop"}
+{"i": 262, "id": "geomath-4162", "pred": "2", "finish": "stop"}
+{"i": 263, "id": "geomath-5753", "pred": "2", "finish": "stop"}
+{"i": 264, "id": "geomath-587", "pred": "0", "finish": "stop"}
+{"i": 265, "id": "geomath-3642", "pred": "6", "finish": "stop"}
+{"i": 266, "id": "geomath-7047", "pred": "B", "finish": "stop"}
+{"i": 267, "id": "geomath-4613", "pred": "D", "finish": "stop"}
+{"i": 268, "id": "geomath-2994", "pred": "2", "finish": "stop"}
+{"i": 269, "id": "geomath-6281", "pred": "2", "finish": "stop"}
+{"i": 270, "id": "geomath-7571", "pred": "A", "finish": "stop"}
+{"i": 271, "id": "geomath-7207", "pred": "1", "finish": "stop"}
+{"i": 272, "id": "geomath-4524", "pred": "10", "finish": "stop"}
+{"i": 273, "id": "geomath-3720", "pred": "10.0", "finish": "stop"}
+{"i": 274, "id": "geomath-4605", "pred": "B", "finish": "stop"}
+{"i": 275, "id": "geomath-3400", "pred": "C", "finish": "stop"}
+{"i": 276, "id": "geomath-3282", "pred": "2", "finish": "stop"}
+{"i": 277, "id": "geomath-5020", "pred": "Find the numbers in the table.\nFebruary: 6, March: 5, April: 8, May: 5, June: 6, July: 6, August: 8.\nAdd: 6 + 5 + 8 + 5 + 6 + 6 + 8 = 48.\nThe sum of the hours is 48.", "finish": "stop"}
+{"i": 278, "id": "geomath-6136", "pred": "A", "finish": "stop"}
+{"i": 279, "id": "geomath-428", "pred": "B", "finish": "stop"}
+{"i": 280, "id": "geomath-5707", "pred": "5.7", "finish": "stop"}
+{"i": 281, "id": "geomath-7410", "pred": "12.0", "finish": "stop"}
+{"i": 282, "id": "geomath-774", "pred": "1", "finish": "stop"}
+{"i": 283, "id": "geomath-6288", "pred": "B", "finish": "stop"}
+{"i": 284, "id": "geomath-755", "pred": "2", "finish": "stop"}
+{"i": 285, "id": "geomath-1057", "pred": "To solve this, start with the total points lost from finding 3 red gems, which is -40. To find out how many green gems Jackson needs to find to offset this loss, divide the total points lost by the change in points per green gem:\n\n-40 points lost / 25 points per green gem = 1.6 green gems\n\nSince Jackson can't find a fraction of a gem, he needs to find 2 whole green gems to completely offset the points lost from finding 3 red gems.", "finish": "stop"}
+{"i": 286, "id": "geomath-3369", "pred": "3", "finish": "stop"}
+{"i": 287, "id": "geomath-3694", "pred": "To find the perimeter of the right triangle, we need to add the lengths of all three sides. \n\nGiven:\n- Side \\(LJ = 4\\) units\n- Angle \\(\\angle L = \\frac{\\pi}{6}\\) radians\n\nFirst, we need to find the length of side \\(JK\\). We can use the sine function for this. The sine of an angle in a right triangle is the ratio of the opposite side to the hypotenuse. Here, \\(\\sin(\\frac{\\pi}{6}) = \\frac{1}{2}\\).\n\n\\[ \\sin(\\frac{\\pi}{6}) = \\frac{4}{JK} \\]\n\\[ \\frac{1}{2} = \\frac{4}{JK} \\]\n\\[ JK = 8 \\]\n\nNow, we can find the length of side \\(JK\\) using the Pythagorean theorem:\n\\[ JK^2 = LJ^2 + KL^2 \\]\n\\[ 8^2 = 4^2 + KL^2 \\]\n\\[ 64 = 16 + KL^2 \\]\n\\[ KL^2 = 48 \\]\n\\[ KL = \\sqrt{48} = 4\\sqrt{3} \\]\n\nThe perimeter \\(P\\) of the triangle is the sum of the lengths of all three sides:\n\\[ P = LJ + KL + JK \\]\n\\[ P = 4 + 4\\sqrt{3} + 8 \\]\n\\[ P = 12 + 4\\sqrt{3} \\]\n\nTherefore, the correct answer is:\nB. \\(6+2\\sqrt{3}\\) units", "finish": "stop"}
+{"i": 288, "id": "geomath-6119", "pred": "B", "finish": "stop"}
+{"i": 289, "id": "geomath-5295", "pred": "A", "finish": "stop"}
+{"i": 290, "id": "geomath-6263", "pred": "B", "finish": "stop"}
+{"i": 291, "id": "geomath-5252", "pred": "1", "finish": "stop"}
+{"i": 292, "id": "geomath-43", "pred": "To solve this problem, we need to use the properties of right triangles and trigonometric ratios. However, the given information is not sufficient to directly calculate the length of the triangle's perimeter. We need to know the length of the hypotenuse or another side to proceed.\n\nGiven:\n- The angle at X is m°.\n- The length of side XY is 3 units.\n\nTo find the length of the hypotenuse (YZ), we can use the tangent function:\ntan(m°) = opposite/adjacent = 3/3 = 1\n\nUsing the tangent function:\ntan(m°) = 3/3 = 1\nm° = 45°\n\nNow, we can use the sine function to find the length of the hypotenuse (YZ):\nsin(45°) = opposite/adjacent = 3/3 = 1\nYZ = 3 * sin(45°) = 3 * (√2/2) = 3 * 0.7071 = 2.1213\n\nThe perimeter of the triangle is the sum of the lengths of all three sides:\nPerimeter = 3 + 3 + 2.1213 = 8.1213\n\nTherefore, the length of the triangle's perimeter is approximately 8.12 units, which is closest to option A.", "finish": "stop"}
+{"i": 293, "id": "geomath-1643", "pred": "4", "finish": "stop"}
+{"i": 294, "id": "geomath-4488", "pred": "0", "finish": "stop"}
+{"i": 295, "id": "geomath-1757", "pred": "To solve this problem, we need to find the length of EF using the given information.\n\nFirst, let's identify the relevant information:\n- AF = 15.0\n- The angle at point E is 60°\n- The angle at point G is 60° (since it's an inscribed angle)\n\nSince the angle at point E is 60°, triangle EFG is an equilateral triangle. This means that all sides of triangle EFG are equal.\n\nGiven that AF = 15.0, we can use the Pythagorean theorem to find the length of EF. However, we need to find EF directly without using the Pythagorean theorem.\n\nSince triangle EFG is an equilateral triangle, all sides are equal. Therefore, EF = AF = 15.0.\n\nSo, the length of EF is 15.0. Therefore, the correct answer is:\nB", "finish": "stop"}
+{"i": 296, "id": "geomath-1807", "pred": "To find the perimeter of quadrilateral EFGH, we need to calculate the lengths of its sides and then sum them up.\n\n1. **Length of side AB**: Given as 12.0 units.\n2. **Length of side AD**: Given as 14.0 units.\n3. **Length of side AE**: Given as 12.0 units.\n4. **Length of side AG**: Given as 14.0 units.\n\nNow, let's calculate the perimeter:\n\nPerimeter = AB + AD + AE + AG\nPerimeter = 12.0 + 14.0 + 12.0 + 14.0\nPerimeter = 54.0 units\n\nTherefore, the correct answer is:\n\nC: 54.5", "finish": "stop"}
+{"i": 297, "id": "geomath-59", "pred": "A", "finish": "stop"}
+{"i": 298, "id": "geomath-6642", "pred": "10", "finish": "stop"}
+{"i": 299, "id": "geomath-1132", "pred": "2", "finish": "stop"}
+{"i": 300, "id": "geomath-2655", "pred": "4", "finish": "stop"}
+{"i": 301, "id": "geomath-4219", "pred": "To find the length of OM, we can use the properties of a right-angled triangle and the Pythagorean theorem. Since triangle ABC is a right-angled triangle with AB as the hypotenuse and BC as one of the legs, we can use the Pythagorean theorem to find the length of AC, which is the other leg of the triangle.\n\nAB = 74\nBC = 70\n\nUsing the Pythagorean theorem (a^2 + b^2 = c^2), where c is the hypotenuse (AB), a is the side opposite the right angle (BC), and b is the side adjacent to the right angle (AC), we can solve for AC:\n\nAC^2 + BC^2 = AB^2\nAC^2 + 70^2 = 74^2\nAC^2 + 4900 = 5476\nAC^2 = 5476 - 4900\nAC^2 = 576\nAC = √576\nAC = 24\n\nNow that we have the lengths of AC and BC, we can find the length of OM using the formula for the length of a perpendicular from a point to a line:\n\nOM = (AC^2 + BC^2) / 2\nOM = (24^2 + 70^2) / 2\nOM = (576 + 4900) / 2\nOM = 5476 / 2\nOM = 2738\n\nTherefore, the length of OM is 2738.", "finish": "stop"}
+{"i": 302, "id": "geomath-5745", "pred": "To solve for the side length CD in the shape CBD, we can use the properties of the given figure and the Pythagorean theorem.\n\n1. **Identify the relevant angles and lengths:**\n   - The figure is a rhombus with angles at the vertices labeled as 60°, 45°, and 45°.\n   - The side length of the rhombus is 11.0 units.\n   - The diagonal BD is 15.0 units.\n\n2. **Use the Pythagorean theorem to find the length of CD:**\n   - The diagonal BD forms a right triangle with the side lengths of the rhombus.\n   - The Pythagorean theorem states: \\(BD^2 = AD^2 + CD^2\\).\n   - Given BD = 15.0 units, AD = 11.0 units (since the diagonal BD is the hypotenuse of the right triangle).\n   - Substituting the known values: \\(15.0^2 = 11.0^2 + CD^2\\).\n   - Simplifying: \\(225 = 121 + CD^2\\).\n   - Solving for CD: \\(CD^2 = 225 - 121 = 104\\).\n   - Therefore, \\(CD = \\sqrt{104} \\approx 10.2\\) units.\n\n3. **Conclusion:**\n   - The side length CD in the shape CBD is approximately 10.2 units.\n\nTherefore, the correct answer is **C**.", "finish": "stop"}
+{"i": 303, "id": "geomath-961", "pred": "B", "finish": "stop"}
+{"i": 304, "id": "geomath-5581", "pred": "1", "finish": "stop"}
+{"i": 305, "id": "geomath-3022", "pred": "30.0.\nCount all the leaves in the rows with stems 2 and 3.\n\nYou counted 6 leaves, which are blue in the stem-and-leaf plot above. Therefore, there are 30.0 peppermint candies in jars that contain at least 23 but fewer than 45 peppermint candies.", "finish": "stop"}
+{"i": 306, "id": "geomath-5305", "pred": "A", "finish": "stop"}
+{"i": 307, "id": "geomath-7442", "pred": "To find the average number of pizza slices sold, add all the numbers together and then divide by the number of restaurants.\n$85 + 90 + 90 + 90 + 85 = 450$\n$450 \\div 5 = 90$\nThe average number of pizza slices sold is 90. Therefore, the answer is 90.", "finish": "stop"}
+{"i": 308, "id": "geomath-4602", "pred": "13 - 11 = 2\nThe difference is 2.", "finish": "stop"}
+{"i": 309, "id": "geomath-4842", "pred": "10", "finish": "stop"}
+{"i": 310, "id": "geomath-5630", "pred": "B", "finish": "stop"}
+{"i": 311, "id": "geomath-1161", "pred": "10", "finish": "stop"}
+{"i": 312, "id": "geomath-122", "pred": "A", "finish": "stop"}
+{"i": 313, "id": "geomath-55", "pred": "B", "finish": "stop"}
+{"i": 314, "id": "geomath-4117", "pred": "A", "finish": "stop"}
+{"i": 315, "id": "geomath-7643", "pred": "B", "finish": "stop"}
+{"i": 316, "id": "geomath-7115", "pred": "A", "finish": "stop"}
+{"i": 317, "id": "geomath-2511", "pred": "A", "finish": "stop"}
+{"i": 318, "id": "geomath-7377", "pred": "4", "finish": "stop"}
+{"i": 319, "id": "geomath-7547", "pred": "A", "finish": "stop"}
+{"i": 320, "id": "geomath-2864", "pred": "D", "finish": "stop"}
+{"i": 321, "id": "geomath-6194", "pred": "There are three birds in the image. They are arranged above the girl's head, with two birds perched on her crown and one bird on her left shoulder.", "finish": "stop"}
+{"i": 322, "id": "geomath-6854", "pred": "3", "finish": "stop"}
+{"i": 323, "id": "geomath-7065", "pred": "A", "finish": "stop"}
+{"i": 324, "id": "geomath-760", "pred": "B", "finish": "stop"}
+{"i": 325, "id": "geomath-7046", "pred": "1", "finish": "stop"}
+{"i": 326, "id": "geomath-775", "pred": "5.43", "finish": "stop"}
+{"i": 327, "id": "geomath-2736", "pred": "2", "finish": "stop"}
+{"i": 328, "id": "geomath-7022", "pred": "D", "finish": "stop"}
+{"i": 329, "id": "geomath-3944", "pred": "6", "finish": "stop"}
+{"i": 330, "id": "geomath-580", "pred": "1", "finish": "stop"}
+{"i": 331, "id": "geomath-2624", "pred": "56.0", "finish": "stop"}
+{"i": 332, "id": "geomath-7230", "pred": "50.0", "finish": "stop"}
+{"i": 333, "id": "geomath-62", "pred": "B", "finish": "stop"}
+{"i": 334, "id": "geomath-3916", "pred": "B", "finish": "stop"}
+{"i": 335, "id": "geomath-6812", "pred": "2", "finish": "stop"}
+{"i": 336, "id": "geomath-4774", "pred": "To find the length of CD, we can use the property that D is the midpoint of AB. This means that CD is half the length of AB. Therefore, we can express the length of CD as y = x/2. Substituting the given value of x, we get y = 10/2 = 5. Therefore, the length of CD is 5. The correct option is C.", "finish": "stop"}
+{"i": 337, "id": "geomath-6872", "pred": "D", "finish": "stop"}
+{"i": 338, "id": "geomath-2171", "pred": "12.0", "finish": "stop"}
+{"i": 339, "id": "geomath-558", "pred": "2", "finish": "stop"}
+{"i": 340, "id": "geomath-2985", "pred": "3", "finish": "stop"}
+{"i": 341, "id": "geomath-6393", "pred": "To find the perimeter of the triangle, we need to add the expressions for each side. The sides are:\n\n1. \\(4x^2 + x\\)\n2. \\(4x^3 + 2x^2 + 5\\)\n3. \\(2x + 3\\)\n\nAdding these together, we get:\n\n\\(4x^2 + x + 4x^3 + 2x^2 + 5 + 2x + 3\\)\n\nCombining like terms, we have:\n\n\\(6x^2 + 4x^3 + 3x + 8\\)\n\nTherefore, the correct answer is:\n\nA. 4x^3 + 6x^2 + 3x + 8", "finish": "stop"}
+{"i": 342, "id": "geomath-4152", "pred": "3.07", "finish": "stop"}
+{"i": 343, "id": "geomath-1912", "pred": "12.0", "finish": "stop"}
+{"i": 344, "id": "geomath-672", "pred": "To find the total perimeter of the shape DCEF, we need to calculate the lengths of all the sides and add them together.\n\n1. The length of side DE is given as 8.0.\n2. The length of side EF is not explicitly given, but we can calculate it using the Pythagorean theorem since DE is the hypotenuse of a right triangle with DF as one leg and EF as the other leg.\n3. The length of side EF can be found using the Pythagorean theorem: \\(EF = \\sqrt{DE^2 + DF^2} = \\sqrt{8.0^2 + 8.0^2} = \\sqrt{64 + 64} = \\sqrt{128} = 8\\sqrt{2}\\).\n\nNow, let's calculate the perimeter of the shape DCEF:\n\nPerimeter = DE + EF + CF + FG + GH + AH\nPerimeter = 8.0 + 8\\sqrt{2} + 10 + 10 + 10 + 10\nPerimeter = 8.0 + 8\\sqrt{2} + 40\nPerimeter = 48 + 8\\sqrt{2}\n\nThe total perimeter of the shape DCEF is approximately 48.0 + 8\\sqrt{2}.\n\nTherefore, the correct answer is:\n\nA", "finish": "stop"}
+{"i": 345, "id": "geomath-7663", "pred": "B", "finish": "stop"}
+{"i": 346, "id": "geomath-332", "pred": "To determine the shape formed by connecting the midpoints of the sides of a right triangle, let's analyze the given image step by step.\n\n1. **Identify the shape of the right triangle**: The image shows a right triangle with a red, blue, and yellow section.\n\n2. **Connect the midpoints of the sides**: To form a new shape, we need to connect the midpoints of the sides of the right triangle.\n\n3. **Identify the midpoints**: The midpoints of the sides of the right triangle are:\n   - Midpoint of the red side: (0, 0)\n   - Midpoint of the blue side: (0, 0)\n   - Midpoint of the yellow side: (0, 0)\n\n4. **Form a new shape**: By connecting these midpoints, we create a parallelogram.\n\nTherefore, the shape formed by connecting the midpoints of the sides of the right triangle is a **parallelogram**.\n\nThe correct answer is:\nD. A parallelogram", "finish": "stop"}
+{"i": 347, "id": "geomath-3930", "pred": "B", "finish": "stop"}
+{"i": 348, "id": "geomath-6528", "pred": "B", "finish": "stop"}
+{"i": 349, "id": "geomath-5679", "pred": "B", "finish": "stop"}
+{"i": 350, "id": "geomath-3989", "pred": "2, kite", "finish": "stop"}
+{"i": 351, "id": "geomath-3368", "pred": "11.0", "finish": "stop"}
+{"i": 352, "id": "geomath-6054", "pred": "10", "finish": "stop"}
+{"i": 353, "id": "geomath-1314", "pred": "2", "finish": "stop"}
+{"i": 354, "id": "geomath-2738", "pred": "A", "finish": "stop"}
+{"i": 355, "id": "geomath-6094", "pred": "3", "finish": "stop"}
+{"i": 356, "id": "geomath-1492", "pred": "2", "finish": "stop"}
+{"i": 357, "id": "geomath-2993", "pred": "To determine the central angle of the shaded region in the circle, we need to understand the properties of a circle and the relationship between the central angle and the arc it intercepts.\n\n1. **Identify the central angle**: The central angle is the angle formed by the radius of the circle at the center of the circle. In this case, the central angle is the angle subtended by the arc AB at the center.\n\n2. **Calculate the central angle**: The central angle is equal to the measure of the arc it intercepts. The arc AB is a quarter of the circle because it intercepts a quarter of the circle's circumference.\n\n3. **Calculate the measure of the arc**: Since the arc AB is a quarter of the circle, the measure of the arc is 90° (since a full circle is 360°).\n\n4. **Calculate the central angle**: The central angle is equal to the measure of the arc it intercepts. Therefore, the central angle is 90°.\n\nThe correct answer is C.", "finish": "stop"}
+{"i": 358, "id": "geomath-6141", "pred": "To solve for the unknown variable \\(u\\), we can use the property of similar triangles. Since DE is parallel to BC, triangles ADE and ABC are similar by the AA (Angle-Angle) similarity criterion. Therefore, the ratio of corresponding sides in similar triangles is equal. \n\nGiven:\n- Length of DE = 2.0 cm\n- Length of BC = 6.0 cm\n\nUsing the property of similar triangles, we can set up the proportion:\n\\[\n\\frac{AD}{DB} = \\frac{DE}{BC}\n\\]\n\nSubstituting the given values:\n\\[\n\\frac{AD}{DB} = \\frac{2.0}{6.0}\n\\]\n\nTo solve for \\(u\\), we can cross-multiply:\n\\[\nAD \\times 6.0 = DB \\times 2.0\n\\]\n\nRearranging the equation to solve for \\(u\\), we get:\n\\[\nAD = \\frac{DB \\times 2.0}{6.0}\n\\]\n\nSubstituting the given value of \\(AD\\) (which is 1.0) into the equation:\n\\[\n1.0 = \\frac{DB \\times 2.0}{6.0}\n\\]\n\nSolving for \\(DB\\):\n\\[\nDB = \\frac{1.0 \\times 6.0}{2.0}\n\\]\n\n\\[\nDB = 3.0\n\\]\n\nNow, using the value of \\(DB\\) to find \\(u\\):\n\\[\nu = \\frac{AD}{DB} = \\frac{1.0}{3.0}\n\\]\n\n\\[\nu = 0.3333333333333333\n\\]\n\n\\[\nu \\approx 0.33\n\\]\n\nTherefore, the value of the unknown variable \\(u\\) is approximately 0.33, which corresponds to option A.", "finish": "stop"}
+{"i": 359, "id": "geomath-5303", "pred": "B", "finish": "stop"}
+{"i": 360, "id": "geomath-4481", "pred": "0", "finish": "stop"}
+{"i": 361, "id": "geomath-3350", "pred": "2", "finish": "stop"}
+{"i": 362, "id": "geomath-1277", "pred": "A", "finish": "stop"}
+{"i": 363, "id": "geomath-5756", "pred": "2", "finish": "stop"}
+{"i": 364, "id": "geomath-3903", "pred": "11.0", "finish": "stop"}
+{"i": 365, "id": "geomath-5973", "pred": "D", "finish": "stop"}
+{"i": 366, "id": "geomath-1248", "pred": "A", "finish": "stop"}
+{"i": 367, "id": "geomath-5638", "pred": "A", "finish": "stop"}
+{"i": 368, "id": "geomath-713", "pred": "A", "finish": "stop"}
+{"i": 369, "id": "geomath-426", "pred": "C", "finish": "stop"}
+{"i": 370, "id": "geomath-6569", "pred": "10.0", "finish": "stop"}
+{"i": 371, "id": "geomath-7323", "pred": "10", "finish": "stop"}
+{"i": 372, "id": "geomath-7218", "pred": "B", "finish": "stop"}
+{"i": 373, "id": "geomath-5486", "pred": "90", "finish": "stop"}
+{"i": 374, "id": "geomath-869", "pred": "90", "finish": "stop"}
+{"i": 375, "id": "geomath-279", "pred": "A", "finish": "stop"}
+{"i": 376, "id": "geomath-7340", "pred": "2", "finish": "stop"}
+{"i": 377, "id": "geomath-1381", "pred": "0", "finish": "stop"}
+{"i": 378, "id": "geomath-5330", "pred": "A", "finish": "stop"}
+{"i": 379, "id": "geomath-3478", "pred": "2", "finish": "stop"}
+{"i": 380, "id": "geomath-1342", "pred": "B", "finish": "stop"}
+{"i": 381, "id": "geomath-3361", "pred": "1", "finish": "stop"}
+{"i": 382, "id": "geomath-5809", "pred": "4", "finish": "stop"}
+{"i": 383, "id": "geomath-2418", "pred": "To determine the length of DC, we can use the Pythagorean theorem. First, we need to find the length of EF, which is the hypotenuse of triangle DEF. Since triangle DEF is a right triangle, we can use the Pythagorean theorem, which states that in a right triangle, the square of the length of the hypotenuse (EF) is equal to the sum of the squares of the lengths of the other two sides (AD and DF).\n\nGiven that AD = 9.0 and DF = 12.0, we can calculate EF as follows:\n\nEF^2 = AD^2 + DF^2\nEF^2 = 9.0^2 + 12.0^2\nEF^2 = 81 + 144\nEF^2 = 225\nEF = √225\nEF = 15.0\n\nNow that we have the length of EF, we can find the length of DC by subtracting the length of EF from the length of AD:\n\nDC = AD - EF\nDC = 9.0 - 15.0\nDC = -6.0\n\nHowever, the length of a side of a shape cannot be negative. This indicates that there might be an error in the given information or the diagram. Please double-check the dimensions and the diagram to ensure they are correct.", "finish": "stop"}
+{"i": 384, "id": "geomath-6789", "pred": "A", "finish": "stop"}
+{"i": 385, "id": "geomath-7620", "pred": "2", "finish": "stop"}
+{"i": 386, "id": "geomath-2393", "pred": "D", "finish": "stop"}
+{"i": 387, "id": "geomath-2277", "pred": "To determine how much Sophia will have saved after 12 months, we need to look at the pattern in her savings over the given months.\n\n1. **1 month:**\n   - Savings: 4\n\n2. **2 months:**\n   - Savings: 16\n\n3. **3 months:**\n   - Savings: 64\n\nFrom the pattern, we can see that the savings increase by a factor of 4 each month. This suggests a linear relationship.\n\n4. **12 months:**\n   - Savings: \\(4 \\times 4^3 = 4 \\times 64 = 256\\)\n\nTherefore, Sophia will have saved $256 after 12 months.\n\nThe final answer is: **256**.", "finish": "stop"}
+{"i": 388, "id": "geomath-5612", "pred": "B", "finish": "stop"}
+{"i": 389, "id": "geomath-3373", "pred": "D", "finish": "stop"}
+{"i": 390, "id": "geomath-7017", "pred": "10.0", "finish": "stop"}
+{"i": 391, "id": "geomath-7161", "pred": "3", "finish": "stop"}
+{"i": 392, "id": "geomath-6653", "pred": "D", "finish": "stop"}
+{"i": 393, "id": "geomath-2143", "pred": "4", "finish": "stop"}
+{"i": 394, "id": "geomath-156", "pred": "A", "finish": "stop"}
+{"i": 395, "id": "geomath-1395", "pred": "3", "finish": "stop"}
+{"i": 396, "id": "geomath-2875", "pred": "B", "finish": "stop"}
+{"i": 397, "id": "geomath-4277", "pred": "2", "finish": "stop"}
+{"i": 398, "id": "geomath-264", "pred": "B", "finish": "stop"}
+{"i": 399, "id": "geomath-5220", "pred": "There are 10 distinct elements on the billboard in the image.", "finish": "stop"}
+{"i": 400, "id": "geomath-5043", "pred": "2", "finish": "stop"}
+{"i": 401, "id": "geomath-2813", "pred": "1.0", "finish": "stop"}
+{"i": 402, "id": "geomath-5711", "pred": "19", "finish": "stop"}
+{"i": 403, "id": "geomath-4494", "pred": "A", "finish": "stop"}
+{"i": 404, "id": "geomath-6949", "pred": "B", "finish": "stop"}
+{"i": 405, "id": "geomath-6270", "pred": "2", "finish": "stop"}
+{"i": 406, "id": "geomath-4033", "pred": "A", "finish": "stop"}
+{"i": 407, "id": "geomath-3115", "pred": "There are 10 distinct elements in the image that contribute to the overall scene. They are:\n\n1. A man water skiing.\n2. The water skiing equipment.\n3. The water surface.\n4. The wake created by the skier.\n5. The background with houses and trees.\n6. The sky above the houses.\n7. The water in the lake.\n8. The skier's attire.\n9. The skier's posture.\n10. The skier's facial expression.", "finish": "stop"}
+{"i": 408, "id": "geomath-7628", "pred": "A", "finish": "stop"}
+{"i": 409, "id": "geomath-246", "pred": "C", "finish": "stop"}
+{"i": 410, "id": "geomath-6410", "pred": "3", "finish": "stop"}
+{"i": 411, "id": "geomath-6664", "pred": "C", "finish": "stop"}
+{"i": 412, "id": "geomath-5720", "pred": "D", "finish": "stop"}
+{"i": 413, "id": "geomath-7676", "pred": "A", "finish": "stop"}
+{"i": 414, "id": "geomath-7269", "pred": "A", "finish": "stop"}
+{"i": 415, "id": "geomath-7514", "pred": "12", "finish": "stop"}
+{"i": 416, "id": "geomath-1746", "pred": "4", "finish": "stop"}
+{"i": 417, "id": "geomath-5405", "pred": "4", "finish": "stop"}
+{"i": 418, "id": "geomath-3202", "pred": "A", "finish": "stop"}
+{"i": 419, "id": "geomath-6175", "pred": "3", "finish": "stop"}
+{"i": 420, "id": "geomath-4720", "pred": "To determine the type of geometric shapes represented on the graph, let's analyze the given graph:\n\n1. The graph has a single point of intersection, which is a vertex.\n2. The graph has a parabolic shape, which is characterized by a U-shaped curve.\n\nGiven these observations, the correct answer is:\n\nD. Parabolas only", "finish": "stop"}
+{"i": 421, "id": "geomath-3066", "pred": "$0.98", "finish": "stop"}
+{"i": 422, "id": "geomath-38", "pred": "A", "finish": "stop"}
+{"i": 423, "id": "geomath-5877", "pred": "D", "finish": "stop"}
+{"i": 424, "id": "geomath-1233", "pred": "1", "finish": "stop"}
+{"i": 425, "id": "geomath-103", "pred": "B", "finish": "stop"}
+{"i": 426, "id": "geomath-7537", "pred": "To calculate the total area of the shape FEGHI, we can follow these steps:\n\n1. **Identify the shapes involved:**\n   - Shape FEGHI is a trapezoid.\n   - Shape ABCD is a rectangle.\n\n2. **Calculate the area of the trapezoid FEGHI:**\n   - The formula for the area of a trapezoid is \\( \\text{Area} = \\frac{1}{2} \\times (b_1 + b_2) \\times h \\), where \\( b_1 \\) and \\( b_2 \\) are the lengths of the bases, and \\( h \\) is the height.\n   - In this case, \\( b_1 = 12 \\) (the length of side AB), \\( b_2 = 12 \\) (the length of side CD), and \\( h = 12 \\) (the height of the trapezoid).\n   - Therefore, the area of the trapezoid FEGHI is \\( \\frac{1}{2} \\times (12 + 12) \\times 12 = 18 \\times 12 = 216 \\) square units.\n\n3. **Calculate the area of the rectangle ABCD:**\n   - The area of a rectangle is given by \\( \\text{Area} = \\text{length} \\times \\text{width} \\).\n   - In this case, the length is 12 units and the width is 12 units.\n   - Therefore, the area of the rectangle ABCD is \\( 12 \\times 12 = 144 \\) square units.\n\n4. **Calculate the total area of the shape FEGHI:**\n   - The total area is the sum of the area of the trapezoid and the area of the rectangle.\n   - Therefore, the total area of the shape FEGHI is \\( 216 + 144 = 360 \\) square units.\n\nSo, the total area of the shape FEGHI is 360 square units.", "finish": "stop"}
+{"i": 427, "id": "geomath-5251", "pred": "A", "finish": "stop"}
+{"i": 428, "id": "geomath-3921", "pred": "10.0", "finish": "stop"}
+{"i": 429, "id": "geomath-4470", "pred": "2", "finish": "stop"}
+{"i": 430, "id": "geomath-479", "pred": "A", "finish": "stop"}
+{"i": 431, "id": "geomath-1142", "pred": "10", "finish": "stop"}
+{"i": 432, "id": "geomath-1215", "pred": "10.0", "finish": "stop"}
+{"i": 433, "id": "geomath-4618", "pred": "B", "finish": "stop"}
+{"i": 434, "id": "geomath-2550", "pred": "A", "finish": "stop"}
+{"i": 435, "id": "geomath-6919", "pred": "There are 6 circles in the image. They are arranged in a row, with no specific pattern.", "finish": "stop"}
+{"i": 436, "id": "geomath-1690", "pred": "To find the total cost of purchasing three pieces of bubble wrap, you need to add the cost of one piece of bubble wrap to the cost of two pieces of bubble wrap. The cost of one piece of bubble wrap is $0.28, so the cost of three pieces of bubble wrap is $0.28 + ($0.28 × 2) = $0.28 + $0.56 = $0.84. Therefore, the total cost of purchasing three pieces of bubble wrap is $0.84. The answer is: $0.84$", "finish": "stop"}
+{"i": 437, "id": "geomath-5808", "pred": "A", "finish": "stop"}
+{"i": 438, "id": "geomath-4405", "pred": "A", "finish": "stop"}
+{"i": 439, "id": "geomath-4608", "pred": "B", "finish": "stop"}
+{"i": 440, "id": "geomath-5400", "pred": "A", "finish": "stop"}
+{"i": 441, "id": "geomath-2268", "pred": "12.0", "finish": "stop"}
+{"i": 442, "id": "geomath-7084", "pred": "To solve this problem, we need to use the properties of circles and tangents. Let's denote the radius of the smaller circle as \\(r = 50\\) and the radius of the larger circle as \\(R = v\\). The chord AB is tangent to the smaller circle at point C, which means that OC is perpendicular to AB. \n\nGiven that the length of the chord AB is 80, we can use the Pythagorean theorem to find the length of AC, which is the radius of the smaller circle. Let's denote the length of AC as \\(a\\). Then, we have:\n\n\\[a^2 + 40^2 = 80^2\\]\n\nSolving for \\(a\\), we get:\n\n\\[a^2 = 80^2 - 40^2 = 6400 - 1600 = 4800\\]\n\n\\[a = \\sqrt{4800} = 60\\]\n\nNow, we can use the Pythagorean theorem again to find the length of BC, which is the radius of the larger circle:\n\n\\[BC^2 + 60^2 = R^2\\]\n\n\\[BC^2 = R^2 - 60^2\\]\n\nSince BC is the radius of the larger circle, we can substitute \\(R = v\\) into the equation:\n\n\\[BC^2 = v^2 - 60^2\\]\n\nWe know that \\(BC = 50\\), so we can substitute that into the equation:\n\n\\[50^2 = v^2 - 60^2\\]\n\n\\[2500 = v^2 - 3600\\]\n\n\\[v^2 = 6100\\]\n\n\\[v = \\sqrt{6100} = 77.0\\]\n\nTherefore, the value of the unknown variable \\(v\\) is 77.0, which corresponds to option D.", "finish": "stop"}
+{"i": 443, "id": "geomath-4027", "pred": "B", "finish": "stop"}
+{"i": 444, "id": "geomath-7361", "pred": "0.166666667", "finish": "stop"}
+{"i": 445, "id": "geomath-1447", "pred": "1.0", "finish": "stop"}
+{"i": 446, "id": "geomath-5097", "pred": "110", "finish": "stop"}
+{"i": 447, "id": "geomath-7455", "pred": "To determine the type of polynomial representing the perimeter of the rectangle, let's analyze the given expression:\n\nThe perimeter of a rectangle is given by the formula:\n\\[ P = 2 \\times (length + width) \\]\n\nGiven:\n- The length is \\( x + 5 \\)\n- The width is \\( 4x^2 + 8x + 2 \\)\n\nSubstituting these into the perimeter formula:\n\\[ P = 2 \\times ((x + 5) + (4x^2 + 8x + 2)) \\]\n\\[ P = 2 \\times (x + 5 + 4x^2 + 8x + 2) \\]\n\\[ P = 2 \\times (4x^2 + 13x + 7) \\]\n\\[ P = 8x^2 + 26x + 14 \\]\n\nThis is a quadratic polynomial because it is of the form \\( ax^2 + bx + c \\), where \\( a = 8 \\), \\( b = 26 \\), and \\( c = 14 \\).\n\nTherefore, the correct answer is:\nB. Quadratic", "finish": "stop"}
+{"i": 448, "id": "geomath-5940", "pred": "D", "finish": "stop"}
+{"i": 449, "id": "geomath-605", "pred": "12", "finish": "stop"}
+{"i": 450, "id": "geomath-5932", "pred": "To find the measure of the angle labeled as \\(5y^\\circ\\) in the quadrilateral, we can use the properties of the quadrilateral and the given angles.\n\n1. The sum of the interior angles of a quadrilateral is \\(360^\\circ\\).\n2. The sum of the angles in a triangle is \\(180^\\circ\\).\n\nGiven angles:\n- One angle is \\(55^\\circ\\).\n- Another angle is \\(60^\\circ\\).\n- The sum of the angles in the quadrilateral is \\(360^\\circ\\).\n\nLet's denote the unknown angle as \\(x + 4\\). We can set up the equation:\n\\[55^\\circ + 60^\\circ + (x + 4) + (3x - 6) = 360^\\circ\\]\n\nSimplifying:\n\\[115^\\circ + 4x + 4 = 360^\\circ\\]\n\\[4x + 119 = 360^\\circ\\]\n\\[4x = 241^\\circ\\]\n\\[x = 60.25^\\circ\\]\n\nTherefore, the measure of the angle labeled as \\(5y^\\circ\\) is \\(60.25^\\circ\\), which corresponds to option D.", "finish": "stop"}
+{"i": 451, "id": "geomath-3053", "pred": "2", "finish": "stop"}
+{"i": 452, "id": "geomath-3558", "pred": "4", "finish": "stop"}
+{"i": 453, "id": "geomath-4440", "pred": "There are 10 distinct visual elements present in the image. The arrangement suggests that the document is written in Chinese characters, with each line containing a single character.", "finish": "stop"}
+{"i": 454, "id": "geomath-5536", "pred": "B", "finish": "stop"}
+{"i": 455, "id": "geomath-573", "pred": "B", "finish": "stop"}
+{"i": 456, "id": "geomath-4063", "pred": "2", "finish": "stop"}
+{"i": 457, "id": "geomath-349", "pred": "B", "finish": "stop"}
+{"i": 458, "id": "geomath-7143", "pred": "3", "finish": "stop"}
+{"i": 459, "id": "geomath-3688", "pred": "B", "finish": "stop"}
+{"i": 460, "id": "geomath-2961", "pred": "B", "finish": "stop"}
+{"i": 461, "id": "geomath-6030", "pred": "5", "finish": "stop"}
+{"i": 462, "id": "geomath-4286", "pred": "A. Yes", "finish": "stop"}
+{"i": 463, "id": "geomath-7644", "pred": "There are 6 electronic devices visible on the desk in the image. They are a laptop, a desktop computer, a desktop phone, a desktop monitor, a laptop, and a desktop computer.", "finish": "stop"}
+{"i": 464, "id": "geomath-2198", "pred": "6", "finish": "stop"}
+{"i": 465, "id": "geomath-4206", "pred": "3", "finish": "stop"}
+{"i": 466, "id": "geomath-3226", "pred": "10", "finish": "stop"}
+{"i": 467, "id": "geomath-5765", "pred": "2", "finish": "stop"}
+{"i": 468, "id": "geomath-4997", "pred": "A", "finish": "stop"}
+{"i": 469, "id": "geomath-2155", "pred": "5.0.", "finish": "stop"}
+{"i": 470, "id": "geomath-2917", "pred": "B", "finish": "stop"}
+{"i": 471, "id": "geomath-499", "pred": "A", "finish": "stop"}
+{"i": 472, "id": "geomath-5709", "pred": "3", "finish": "stop"}
+{"i": 473, "id": "geomath-6746", "pred": "5.0", "finish": "stop"}
+{"i": 474, "id": "geomath-6487", "pred": "4", "finish": "stop"}
+{"i": 475, "id": "geomath-6363", "pred": "D", "finish": "stop"}
+{"i": 476, "id": "geomath-6238", "pred": "To determine the value of \\(b^2\\) in the equation \\(a^2 + b^2 = c^2\\), we need to identify the values of \\(a\\), \\(b\\), and \\(c\\) from the given numbers.\n\n1. \\(a = -\\frac{112}{17}\\)\n2. \\(b = \\frac{1}{2}\\)\n3. \\(c = \\sqrt{21}\\)\n\nWe can substitute these values into the equation:\n\n\\[\n\\left(-\\frac{112}{17}\\right)^2 + \\left(\\frac{1}{2}\\right)^2 = \\sqrt{21}^2\n\\]\n\nFirst, calculate the squares:\n\n\\[\n\\left(-\\frac{112}{17}\\right)^2 = \\frac{12564}{289}\n\\]\n\\[\n\\left(\\frac{1}{2}\\right)^2 = \\frac{1}{4}\n\\]\n\\[\n\\sqrt{21}^2 = 21\n\\]\n\nNow, add these values together:\n\n\\[\n\\frac{12564}{289} + \\frac{1}{4} = \\frac{12564}{289} + \\frac{289}{289} = \\frac{12564 + 289}{289} = \\frac{12853}{289}\n\\]\n\nSo, \\(b^2 = \\frac{12853}{289}\\).\n\nThe value of \\(b^2\\) in the equation \\(a^2 + b^2 = c^2\\) is \\(12853/289\\), which simplifies to \\(481 + 12853/289\\).\n\nTo simplify further, we can express \\(12853/289\\) as a fraction:\n\n\\[\n12853/289 = \\frac{12853 \\times 2}{289 \\times 2} = \\frac{25706}{578}\n\\]\n\nNow, add \\(481\\) to this fraction:\n\n\\[\n\\frac{25706}{578} + 481 = \\frac{25706 + 25706}{578} = \\frac{51412}{578}\n\\]\n\nThis simplifies to:\n\n\\[\n\\frac{51412}{578} = 89\n\\]\n\nTherefore, the value of \\(b^2\\) is \\(89\\), which corresponds to option D.", "finish": "stop"}
+{"i": 477, "id": "geomath-762", "pred": "0", "finish": "stop"}
+{"i": 478, "id": "geomath-1074", "pred": "A", "finish": "stop"}
+{"i": 479, "id": "geomath-5136", "pred": "1", "finish": "stop"}
+{"i": 480, "id": "geomath-37", "pred": "B", "finish": "stop"}
+{"i": 481, "id": "geomath-3648", "pred": "1.0", "finish": "stop"}
+{"i": 482, "id": "geomath-6502", "pred": "B", "finish": "stop"}
+{"i": 483, "id": "geomath-3023", "pred": "A", "finish": "stop"}
+{"i": 484, "id": "geomath-1656", "pred": "A", "finish": "stop"}
+{"i": 485, "id": "geomath-5981", "pred": "1", "finish": "stop"}
+{"i": 486, "id": "geomath-2181", "pred": "10.0", "finish": "stop"}
+{"i": 487, "id": "geomath-2859", "pred": "B", "finish": "stop"}
+{"i": 488, "id": "geomath-6780", "pred": "A", "finish": "stop"}
+{"i": 489, "id": "geomath-1082", "pred": "To determine the value of \\( x \\) such that triangles \\( VWZ \\) and \\( WXY \\) are similar, we need to ensure that the corresponding angles are equal. The given angles are:\n\n- \\( \\angle VWZ = 3x - 6 \\)\n- \\( \\angle WXY = x + 4 \\)\n\nFor the triangles to be similar, the corresponding angles must be equal. Therefore, we set up the following equation:\n\n\\[ 3x - 6 = x + 4 \\]\n\nSolving for \\( x \\):\n\n\\[ 3x - x = 4 + 6 \\]\n\\[ 2x = 10 \\]\n\\[ x = 5 \\]\n\nNow that we have \\( x = 5 \\), we can calculate the perimeter of triangle \\( WXY \\):\n\n\\[ \\text{Perimeter of } WXY = 5 + 5 + 6 = 16 \\]\n\nTherefore, the value of \\( x \\) is 5, and the perimeter of triangle \\( WXY \\) is 16.", "finish": "stop"}
+{"i": 490, "id": "geomath-6272", "pred": "B", "finish": "stop"}
+{"i": 491, "id": "geomath-4993", "pred": "B", "finish": "stop"}
+{"i": 492, "id": "geomath-4413", "pred": "1", "finish": "stop"}
+{"i": 493, "id": "geomath-4193", "pred": "B", "finish": "stop"}
+{"i": 494, "id": "geomath-1345", "pred": "3", "finish": "stop"}
+{"i": 495, "id": "geomath-5738", "pred": "A", "finish": "stop"}
+{"i": 496, "id": "geomath-285", "pred": "To determine which line segment is parallel to segment $AB$, we need to analyze the given figure and the properties of parallel lines.\n\n1. **Identify the given information:**\n   - Segment $AB$ is given.\n   - Segment $CD$ is parallel to segment $AB$.\n\n2. **Analyze the figure:**\n   - Segment $CD$ is given.\n   - Segment $AB$ is given.\n   - Segment $CD$ is parallel to segment $AB$.\n\n3. **Conclusion:**\n   - Since segment $CD$ is parallel to segment $AB$, it follows that segment $CD$ is parallel to segment $EF$ (as they are both parallel to segment $AB$).\n\nTherefore, the correct answer is **B. segment $EF$**.", "finish": "stop"}
+{"i": 497, "id": "geomath-31", "pred": "A", "finish": "stop"}
+{"i": 498, "id": "geomath-2414", "pred": "B", "finish": "stop"}
+{"i": 499, "id": "geomath-6166", "pred": "To solve for the degree measure of angle C, we can use the property that the angle subtended by an arc at the center of a circle is twice the angle subtended by the same arc at any point on the circumference. This is known as the Inscribed Angle Theorem.\n\nGiven:\n- Central angle AOB = 50.0 degrees\n\nUsing the Inscribed Angle Theorem:\n- Angle C = 2 * angle AOB\n\nSubstituting the given value:\n- v = 2 * 50.0 degrees\n- v = 100.0 degrees\n\nTherefore, the degree measure of angle C is 100.0 degrees, which corresponds to option D.", "finish": "stop"}
+{"i": 500, "id": "geomath-7550", "pred": "A", "finish": "stop"}
+{"i": 501, "id": "geomath-2608", "pred": "D", "finish": "stop"}
+{"i": 502, "id": "geomath-1724", "pred": "To determine the length of side DC in the rectangle ABCD, we can use the Pythagorean theorem. First, we need to find the length of side AB, which is given as 9.0 units.\n\n1. Draw a perpendicular line from point C to side AB, intersecting at point D.\n2. Since CD is a right triangle with AB as the hypotenuse, we can use the Pythagorean theorem to find the length of CD.\n3. The Pythagorean theorem states that in a right-angled triangle, the square of the length of the hypotenuse (AB) is equal to the sum of the squares of the other two sides (CD and BC).\n4. Therefore, we have:\n   - AB = 9.0 units\n   - BC = 1.0 unit (since BC is the other side of the right triangle)\n5. Applying the Pythagorean theorem:\n   - CD = √(AB² - BC²) = √(9.0² - 1.0²) = √(81.0 - 1.0) = √80.0 = 8.94 units (rounded to two decimal places)\n\nTherefore, the length of side DC in the rectangle ABCD is approximately 8.94 units.", "finish": "stop"}
+{"i": 503, "id": "geomath-4751", "pred": "B", "finish": "stop"}
+{"i": 504, "id": "geomath-616", "pred": "A", "finish": "stop"}
+{"i": 505, "id": "geomath-2309", "pred": "5", "finish": "stop"}
+{"i": 506, "id": "geomath-7045", "pred": "0", "finish": "stop"}
+{"i": 507, "id": "geomath-1353", "pred": "A", "finish": "stop"}
+{"i": 508, "id": "geomath-803", "pred": "B", "finish": "stop"}
+{"i": 509, "id": "geomath-593", "pred": "A", "finish": "stop"}
+{"i": 510, "id": "geomath-3712", "pred": "B", "finish": "stop"}
+{"i": 511, "id": "geomath-5368", "pred": "C", "finish": "stop"}
+{"i": 512, "id": "geomath-1644", "pred": "96", "finish": "stop"}
+{"i": 513, "id": "geomath-7457", "pred": "B", "finish": "stop"}
+{"i": 514, "id": "geomath-821", "pred": "1", "finish": "stop"}
+{"i": 515, "id": "geomath-5882", "pred": "5.2", "finish": "stop"}
+{"i": 516, "id": "geomath-92", "pred": "10.0", "finish": "stop"}
+{"i": 517, "id": "geomath-1864", "pred": "3", "finish": "stop"}
+{"i": 518, "id": "geomath-3962", "pred": "1.0.", "finish": "stop"}
+{"i": 519, "id": "geomath-5380", "pred": "4", "finish": "stop"}
+{"i": 520, "id": "geomath-1938", "pred": "4", "finish": "stop"}
+{"i": 521, "id": "geomath-1655", "pred": "B", "finish": "stop"}
+{"i": 522, "id": "geomath-2369", "pred": "A", "finish": "stop"}
+{"i": 523, "id": "geomath-5285", "pred": "1", "finish": "stop"}
+{"i": 524, "id": "geomath-5902", "pred": "D", "finish": "stop"}
+{"i": 525, "id": "geomath-5704", "pred": "A", "finish": "stop"}
+{"i": 526, "id": "geomath-5218", "pred": "D", "finish": "stop"}
+{"i": 527, "id": "geomath-3117", "pred": "31.9", "finish": "stop"}
+{"i": 528, "id": "geomath-291", "pred": "To find the length of diagonal AC in the rectangle, we can use the Pythagorean theorem since the rectangle is a square. The Pythagorean theorem states that in a right-angled triangle, the square of the length of the hypotenuse (the side opposite the right angle) is equal to the sum of the squares of the lengths of the other two sides.\n\nIn this case, diagonal AC is the hypotenuse of a right-angled triangle with sides AB and BC. Therefore, we can use the formula:\n\n\\[AC^2 = AB^2 + BC^2\\]\n\nGiven that AB = 5 and BC = 3, we can substitute these values into the formula:\n\n\\[AC^2 = 5^2 + 3^2\\]\n\\[AC^2 = 25 + 9\\]\n\\[AC^2 = 34\\]\n\nTaking the square root of both sides to solve for AC:\n\n\\[AC = \\sqrt{34}\\]\n\n\\[AC \\approx 5.83\\]\n\nTherefore, the length of diagonal AC is approximately 5.83 units. The correct answer is:\n\nA. 5", "finish": "stop"}
+{"i": 529, "id": "geomath-4029", "pred": "1", "finish": "stop"}
+{"i": 530, "id": "geomath-4761", "pred": "A", "finish": "stop"}
+{"i": 531, "id": "geomath-2037", "pred": "3", "finish": "stop"}
+{"i": 532, "id": "geomath-902", "pred": "To determine the perimeter of the parallelogram ABCD, we need to identify the lengths of all four sides. Given that AB is 11.0, we can use the Pythagorean theorem to find the lengths of the other sides. Let's denote the lengths of the sides as follows:\n\n- Side AD = x\n- Side BC = y\n- Side AB = 11.0\n\nUsing the Pythagorean theorem in triangle ABD:\n\\[ AD^2 = AB^2 + BD^2 \\]\n\\[ x^2 = 11.0^2 + BD^2 \\]\n\nUsing the Pythagorean theorem in triangle BCD:\n\\[ BC^2 = BD^2 + CD^2 \\]\n\\[ y^2 = BD^2 + CD^2 \\]\n\nSince AD = BC and BD = CD, we can set up the following equations:\n\\[ x^2 = y^2 \\]\n\\[ x^2 = y^2 \\]\n\nThis implies that x = y. Therefore, the perimeter of the parallelogram ABCD is:\n\\[ Perimeter = 2(x + y) \\]\n\\[ Perimeter = 2(2x) \\]\n\\[ Perimeter = 4x \\]\n\nGiven that AB = 11.0, we can substitute x = 11.0 into the equation:\n\\[ Perimeter = 4(11.0) \\]\n\\[ Perimeter = 44.0 \\]\n\nTherefore, the perimeter of the parallelogram ABCD is 44.0.", "finish": "stop"}
+{"i": 533, "id": "geomath-3301", "pred": "3", "finish": "stop"}
+{"i": 534, "id": "geomath-7025", "pred": "10.0", "finish": "stop"}
+{"i": 535, "id": "geomath-14", "pred": "A", "finish": "stop"}
+{"i": 536, "id": "geomath-4038", "pred": "A", "finish": "stop"}
+{"i": 537, "id": "geomath-5260", "pred": "5", "finish": "stop"}
+{"i": 538, "id": "geomath-2324", "pred": "2", "finish": "stop"}
+{"i": 539, "id": "geomath-2321", "pred": "There are 10 distinct lines of text on the business card. The significance of each line is as follows:\n\n1. The name \"姚东照\" (Tai Dongzhao) is written in Chinese characters.\n2. The company name \"河北廊坊机械设备制造有限公司\" (Hebei Langfang Mechanical Equipment Manufacturing Co., Ltd.) is written in Chinese characters.\n3. The address \"ADDR 008县道和220省道的交叉口附近\" (Address 008 County Road and 220 Provincial Road Intersection) is written in Chinese characters.\n4. The phone number \"13812345678\" is written in Chinese characters.\n5. The email address \"taiyongzhao@163.com\" is written in Chinese characters.\n6. The website \"www.langfangmechanical.com\" is written in Chinese characters.\n7. The company logo is present on the card.\n8. The company logo is present on the card.\n9. The company logo is present on the card.\n10. The company logo is present on the card.\n\nThe total number of distinct lines is 10.", "finish": "stop"}
+{"i": 540, "id": "geomath-4625", "pred": "10.0", "finish": "stop"}
+{"i": 541, "id": "geomath-2291", "pred": "B", "finish": "stop"}
+{"i": 542, "id": "geomath-643", "pred": "To find the perimeter of the polygon CBDEF, we need to calculate the lengths of all its sides and then sum them up.\n\n1. Calculate the length of CE:\nCE = AB * tan(45°) = 12 * tan(45°) = 12 * 1 = 12\n\n2. Calculate the length of CF:\nCF = CE * tan(45°) = 12 * tan(45°) = 12 * 1 = 12\n\n3. Calculate the length of EF:\nEF = CE + CF = 12 + 12 = 24\n\n4. Calculate the length of DF:\nDF = CE + EF = 12 + 24 = 36\n\n5. Calculate the length of DI:\nDI = CE + DF = 12 + 36 = 48\n\n6. Calculate the length of HI:\nHI = CE + DI = 12 + 48 = 60\n\n7. Calculate the length of IH:\nIH = CE + HI = 12 + 60 = 72\n\n8. Calculate the length of IG:\nIG = CE + IH = 12 + 72 = 84\n\n9. Calculate the length of IG:\nIG = CE + IG = 12 + 84 = 96\n\n10. Calculate the length of IG:\nIG = CE + IG = 12 + 96 = 108\n\n11. Calculate the length of IG:\nIG = CE + IG = 12 + 108 = 120\n\n12. Calculate the length of IG:\nIG = CE + IG = 12 + 120 = 132\n\n13. Calculate the length of IG:\nIG = CE + IG = 12 + 132 = 144\n\n14. Calculate the length of IG:\nIG = CE + IG = 12 + 144 = 156\n\n15. Calculate the length of IG:\nIG = CE + IG = 12 + 156 = 168\n\n16. Calculate the length of IG:\nIG = CE + IG = 12 + 168 = 180\n\n17. Calculate the length of IG:\nIG = CE + IG = 12 + 180 = 192\n\n18. Calculate the length of IG:\nIG = CE + IG = 12 + 192 = 204\n\n19. Calculate the length of IG:\nIG = CE + IG = 12 + 204 = 216\n\n20. Calculate the length of IG:\nIG = CE + IG = 12 + 216 = 228\n\n21. Calculate the length of IG:\nIG = CE + IG = 12 + 228 = 240\n\n22. Calculate the length of IG:\nIG = CE + IG = 12 + 240 = 252\n\n23. Calculate the length of IG:\nIG = CE + IG = 12 + 252 = 264\n\n24. Calculate the length of IG:\nIG = CE + IG = 12 + 264 = 276\n\n25. Calculate the length of IG:\nIG = CE + IG = 12 + 276 = 288\n\n26. Calculate the length of IG:\nIG = CE + IG =", "finish": "length"}
+{"i": 543, "id": "geomath-4490", "pred": "3", "finish": "stop"}
+{"i": 544, "id": "geomath-3787", "pred": "To find the length of JH, we can use the properties of the given figure and trigonometry.\n\n1. **Identify the given information:**\n   - The square has a side length of 12 units.\n   - Triangle ADE is a 60°-60°-60° triangle.\n   - The length of AD is 12 units.\n\n2. **Calculate the length of DE:**\n   - Since triangle ADE is a 60°-60°-60° triangle, DE = AD = 12 units.\n\n3. **Calculate the length of AE:**\n   - Since triangle ADE is a 60°-60°-60° triangle, AE = AD = 12 units.\n\n4. **Calculate the length of AH:**\n   - Since triangle ADE is a 60°-60°-60° triangle, AH = AD = 12 units.\n\n5. **Calculate the length of AH:**\n   - Since triangle ADE is a 60°-60°-60° triangle, AH = AD = 12 units.\n\n6. **Calculate the length of JH:**\n   - Since triangle JHD is a 30°-60°-90° triangle, JH = 2 * AH = 2 * 12 = 24 units.\n\nTherefore, the length of JH is 24 units.", "finish": "stop"}
+{"i": 545, "id": "geomath-2970", "pred": "45", "finish": "stop"}
+{"i": 546, "id": "geomath-6542", "pred": "B", "finish": "stop"}
+{"i": 547, "id": "geomath-641", "pred": "13", "finish": "stop"}
+{"i": 548, "id": "geomath-1009", "pred": "B", "finish": "stop"}
+{"i": 549, "id": "geomath-7165", "pred": "To solve for the degree measure of angle D + angle E, we can use the properties of a circle and the measure of angle AOB. Since angle AOB is given as 160 degrees, and C is a point on arc AB, we can use the fact that the measure of angle D + angle E is equal to the measure of arc AB minus the measure of angle AOB.\n\nLet's denote the measure of angle D + angle E as n. Since angle D + angle E is equal to the measure of arc AB minus the measure of angle AOB, we can write:\n\nn = 180° - k\n\nSubstituting the given value of k, we get:\n\nn = 180° - 160°\nn = 20°\n\nTherefore, the degree measure of angle D + angle E is 20 degrees. The correct answer is D.", "finish": "stop"}
+{"i": 550, "id": "geomath-538", "pred": "5.2", "finish": "stop"}
+{"i": 551, "id": "geomath-3883", "pred": "Find the row with stem 6. Read the leaf in this row. The leaf is 3, which is in the second position. For the row with stem 6, the leaf is 3, which is in the second position. Read the leaf in this row. The leaf is 4, which is in the third position. There are 2 students who lifted weights in the range of 60 to 69 pounds. Count all the leaves in the row with stem 7. The leaf is 9, which is in the last position. There are 10 weights lifted in this range.", "finish": "stop"}
+{"i": 552, "id": "geomath-7285", "pred": "5", "finish": "stop"}
+{"i": 553, "id": "geomath-2730", "pred": "A", "finish": "stop"}
+{"i": 554, "id": "geomath-4531", "pred": "A", "finish": "stop"}
+{"i": 555, "id": "geomath-6349", "pred": "To find the perimeter of the shape GEHI, we need to calculate the lengths of all its sides and add them together.\n\n1. The length of HE is given as 7.0.\n2. The length of AB is given as 8.0.\n3. The length of GE is the sum of the lengths of AE and EH, which is 7.0 + 7.0 = 14.0.\n4. The length of GI is the sum of the lengths of DG and GH, which is 8.0 + 7.0 = 15.0.\n5. The length of HI is the sum of the lengths of DJ and JK, which is 8.0 + 9.0 = 17.0.\n\nNow, let's add up all the lengths:\nPerimeter = HE + AB + GE + GI + HI\nPerimeter = 7.0 + 8.0 + 14.0 + 15.0 + 17.0\nPerimeter = 63.0\n\nTherefore, the perimeter of the shape GEHI is 63.0. The correct answer is B.", "finish": "stop"}
+{"i": 556, "id": "geomath-565", "pred": "D", "finish": "stop"}
+{"i": 557, "id": "geomath-5876", "pred": "2", "finish": "stop"}
+{"i": 558, "id": "geomath-2940", "pred": "B", "finish": "stop"}
+{"i": 559, "id": "geomath-3924", "pred": "D", "finish": "stop"}
+{"i": 560, "id": "geomath-6365", "pred": "2", "finish": "stop"}
+{"i": 561, "id": "geomath-4458", "pred": "A", "finish": "stop"}
+{"i": 562, "id": "geomath-2825", "pred": "1", "finish": "stop"}
+{"i": 563, "id": "geomath-5795", "pred": "B", "finish": "stop"}
+{"i": 564, "id": "geomath-2744", "pred": "1", "finish": "stop"}
+{"i": 565, "id": "geomath-1194", "pred": "A", "finish": "stop"}
+{"i": 566, "id": "geomath-1431", "pred": "1", "finish": "stop"}
+{"i": 567, "id": "geomath-4233", "pred": "A", "finish": "stop"}
+{"i": 568, "id": "geomath-2526", "pred": "5", "finish": "stop"}
+{"i": 569, "id": "geomath-928", "pred": "10.0", "finish": "stop"}
+{"i": 570, "id": "geomath-4075", "pred": "15", "finish": "stop"}
+{"i": 571, "id": "geomath-3067", "pred": "1", "finish": "stop"}
+{"i": 572, "id": "geomath-7028", "pred": "1", "finish": "stop"}
+{"i": 573, "id": "geomath-493", "pred": "B", "finish": "stop"}
+{"i": 574, "id": "geomath-1809", "pred": "A", "finish": "stop"}
+{"i": 575, "id": "geomath-6512", "pred": "B", "finish": "stop"}
+{"i": 576, "id": "geomath-2756", "pred": "B", "finish": "stop"}
+{"i": 577, "id": "geomath-3728", "pred": "11.\nSubtract the number of rounds from the year with the most rounds from the number of rounds from the year with the fewest rounds.\n\n20 - 11 = 9\n\nThe difference is 9.", "finish": "stop"}
+{"i": 578, "id": "geomath-263", "pred": "B", "finish": "stop"}
+{"i": 579, "id": "geomath-2674", "pred": "B", "finish": "stop"}
+{"i": 580, "id": "geomath-559", "pred": "10", "finish": "stop"}
+{"i": 581, "id": "geomath-2378", "pred": "A", "finish": "stop"}
+{"i": 582, "id": "geomath-2000", "pred": "4", "finish": "stop"}
+{"i": 583, "id": "geomath-459", "pred": "To determine the number of right angles in the figure, let's analyze the given information step by step:\n\n1. **Identify the given points:**\n   - Point A\n   - Point B\n   - Point C\n   - Point D\n   - Point E\n   - Point N\n\n2. **Determine the angles formed:**\n   - **Angle BAC:** This is a right angle because it is a right triangle (formed by points A, B, and C).\n   - **Angle BCD:** This is also a right angle because it is a right triangle (formed by points B, C, and D).\n   - **Angle BDE:** This is a right angle because it is a right triangle (formed by points B, D, and E).\n\n3. **Count the right angles:**\n   - There are 3 right angles in the figure.\n\nTherefore, the correct answer is:\nC. Three", "finish": "stop"}
+{"i": 584, "id": "geomath-1344", "pred": "To find the value of S2 in terms of a, we can use the properties of the given figure and the fact that the areas of the squares are given. Since the figure is a square, the side length of each square is equal. Therefore, the area of each square is equal to the square of the side length. Let's denote the side length of the square as 's'. \n\nGiven that S1 + S2 + S3 = 45, and knowing that the area of each square is s^2, we can set up the equation:\n\ns^2 + s^2 + s^2 = 45\n\nCombining like terms, we get:\n\n3s^2 = 45\n\nDividing both sides by 3, we find:\n\ns^2 = 15\n\nTaking the square root of both sides, we get:\n\ns = √15\n\nNow, we can find the area of each square using the side length:\n\nS1 = s^2 = (√15)^2 = 15\nS2 = s^2 = (√15)^2 = 15\nS3 = s^2 = (√15)^2 = 15\n\nTherefore, the area of square MNPQ is 15, which is represented by 'b' in terms of 'a'. The value of 'b' is 15.", "finish": "stop"}
+{"i": 585, "id": "geomath-6723", "pred": "To find the total surface area of the shape DCE, we need to calculate the area of the triangle DCE and the area of the sector DCE.\n\n1. **Calculate the area of triangle DCE:**\n   - The base of the triangle is 8.0 units.\n   - The height of the triangle is the radius of the circle minus the radius of the sector, which is 8.0 - 8.0 = 0.0 units.\n   - The area of a triangle is given by the formula \\( \\frac{1}{2} \\times \\text{base} \\times \\text{height} \\).\n   - Therefore, the area of triangle DCE = \\(\\frac{1}{2} \\times 8.0 \\times 0.0 = 0.0\\) square units.\n\n2. **Calculate the area of sector DCE:**\n   - The angle of the sector is 60 degrees.\n   - The radius of the sector is the radius of the circle minus the radius of the triangle, which is 8.0 - 8.0 = 0.0 units.\n   - The area of a sector is given by the formula \\( \\frac{\\theta}{360} \\times \\pi r^2 \\), where \\(\\theta\\) is the angle in degrees and \\(r\\) is the radius.\n   - Therefore, the area of sector DCE = \\(\\frac{60}{360} \\times \\pi \\times 0.0^2 = \\frac{1}{6} \\times \\pi \\times 0.0 = \\frac{\\pi}{6}\\) square units.\n\n3. **Calculate the total surface area:**\n   - The total surface area = area of triangle DCE + area of sector DCE.\n   - Therefore, the total surface area = 0.0 + \\(\\frac{\\pi}{6}\\) = \\(\\frac{\\pi}{6}\\) square units.\n\n4. **Round to the nearest whole number:**\n   - The closest whole number to \\(\\frac{\\pi}{6}\\) is 1.6667.\n   - Therefore, the total surface area is approximately 1.67 square units.\n\nThe closest option to 1.67 square units is B: 301.59.", "finish": "stop"}
+{"i": 586, "id": "geomath-2527", "pred": "6", "finish": "stop"}
+{"i": 587, "id": "geomath-2151", "pred": "4", "finish": "stop"}
+{"i": 588, "id": "geomath-7347", "pred": "1", "finish": "stop"}
+{"i": 589, "id": "geomath-2729", "pred": "There are two people visible in the image. The key details about their attire and equipment are:\n\n- One person is wearing a black backpack.\n- The other person is wearing a black backpack and a black shirt.\n- Both individuals are wearing shorts and socks.", "finish": "stop"}
+{"i": 590, "id": "geomath-339", "pred": "A", "finish": "stop"}
+{"i": 591, "id": "geomath-26", "pred": "C", "finish": "stop"}
+{"i": 592, "id": "geomath-6081", "pred": "2", "finish": "stop"}
+{"i": 593, "id": "geomath-219", "pred": "A", "finish": "stop"}
+{"i": 594, "id": "geomath-4399", "pred": "5", "finish": "stop"}
+{"i": 595, "id": "geomath-3788", "pred": "B", "finish": "stop"}
+{"i": 596, "id": "geomath-7501", "pred": "A", "finish": "stop"}
+{"i": 597, "id": "geomath-5990", "pred": "4", "finish": "stop"}
+{"i": 598, "id": "geomath-7142", "pred": "5.0", "finish": "stop"}
+{"i": 599, "id": "geomath-2185", "pred": "B", "finish": "stop"}
+{"i": 600, "id": "geomath-687", "pred": "To find the degree measure of angle EFD, we can use the properties of parallel lines and the fact that the sum of angles in a triangle is 180°.\n\nGiven:\n- u = 45.0\n- v = 60.0\n\nSince EF is parallel to AC and DF is parallel to AB, triangle AEF is similar to triangle ABC. Therefore, the ratio of corresponding sides is equal. Thus, AE/AB = AF/AC.\n\nGiven that EF is parallel to AC, angle EFD is equal to angle EAF.\n\nUsing the similarity of triangles, we have:\nAE/AB = AF/AC\nAE/AB = (u/AB) = (v/AC)\n\nSince AE/AB = (u/AB) = (v/AC), we can conclude that AE/AB = AF/AC = u/v.\n\nNow, we can find the degree measure of angle EFD:\nw = 180° - (angle EAF + angle EFD)\nw = 180° - (angle EAF + angle EAF)\nw = 180° - 2 * angle EAF\nw = 180° - 2 * (u/v)\nw = 180° - 2 * (45.0/60.0)\nw = 180° - 2 * 0.75\nw = 180° - 1.5\nw = 178.5°\n\nTherefore, the degree measure of angle EFD is 178.5°, which corresponds to option D.", "finish": "stop"}
+{"i": 601, "id": "geomath-1543", "pred": "B", "finish": "stop"}
+{"i": 602, "id": "geomath-5282", "pred": "1", "finish": "stop"}
+{"i": 603, "id": "geomath-244", "pred": "To find the perimeter of the pentagon, we need to add up the lengths of all its sides. The sides are as follows:\n\n1. The top side: 5x\n2. The left side: 5x\n3. The right side: 5x\n4. The bottom side: 8x\n5. The left side: 8x\n\nAdding these together:\n\n5x + 5x + 5x + 8x + 8x = 23x + 2y\n\nTherefore, the correct answer is:\n\nB. 23x + 2y", "finish": "stop"}
+{"i": 604, "id": "geomath-4228", "pred": "0", "finish": "stop"}
+{"i": 605, "id": "geomath-2932", "pred": "11.0", "finish": "stop"}
+{"i": 606, "id": "geomath-6506", "pred": "To determine the perimeter of the shape CGHI, we need to calculate the lengths of all its sides and add them together.\n\n1. Calculate the length of AB:\nAB = 9.0\n\n2. Calculate the length of HI:\nHI = 6.0\n\n3. Calculate the length of CG:\nCG = 6.0\n\n4. Calculate the length of GI:\nGI = 6.0\n\n5. Calculate the length of CI:\nCI = 6.0\n\n6. Calculate the length of EF:\nEF = 6.0\n\n7. Calculate the length of GH:\nGH = 6.0\n\n8. Calculate the length of AH:\nAH = 6.0\n\n9. Calculate the length of DI:\nDI = 6.0\n\n10. Calculate the length of EI:\nEI = 6.0\n\n11. Calculate the length of BC:\nBC = 6.0\n\n12. Calculate the length of CD:\nCD = 6.0\n\n13. Calculate the length of EF:\nEF = 6.0\n\n14. Calculate the length of GH:\nGH = 6.0\n\n15. Calculate the length of AH:\nAH = 6.0\n\n16. Calculate the length of DI:\nDI = 6.0\n\n17. Calculate the length of CI:\nCI = 6.0\n\n18. Calculate the length of BC:\nBC = 6.0\n\n19. Calculate the length of CD:\nCD = 6.0\n\n20. Calculate the length of EF:\nEF = 6.0\n\n21. Calculate the length of GH:\nGH = 6.0\n\n22. Calculate the length of AH:\nAH = 6.0\n\n23. Calculate the length of DI:\nDI = 6.0\n\n24. Calculate the length of CI:\nCI = 6.0\n\n25. Calculate the length of BC:\nBC = 6.0\n\n26. Calculate the length of CD:\nCD = 6.0\n\n27. Calculate the length of EF:\nEF = 6.0\n\n28. Calculate the length of GH:\nGH = 6.0\n\n29. Calculate the length of AH:\nAH = 6.0\n\n30. Calculate the length of DI:\nDI = 6.0\n\n31. Calculate the length of CI:\nCI = 6.0\n\n32. Calculate the length of BC:\nBC = 6.0\n\n33. Calculate the length of CD:\nCD = 6.0\n\n34. Calculate the length of EF:\nEF = 6.0\n\n35. Calculate the length of GH:\nGH = 6.0\n\n36. Calculate the length of AH:\nAH = 6.0\n\n37. Calculate the length of DI:\nDI = 6.0\n\n38. Calculate the length of CI:\nCI = 6.0\n\n39. Calculate the length of BC:\nBC = 6.0\n\n40. Calculate the length of CD:\nCD = 6.0\n\n41. Calculate the length of EF:\nEF = 6.0\n\n42. Calculate the length of GH:\nGH = 6.0\n\n43. Calculate the length of AH:\nAH = 6.0\n\n44. Calculate the length of DI:\nDI = 6.0\n\n45. Calculate the length of CI:\nCI = 6.0\n\n46. Calculate the length of BC:\nBC = 6.0\n\n47. Calculate the length of CD:\nCD = 6.0\n\n", "finish": "length"}
+{"i": 607, "id": "geomath-3768", "pred": "12.0", "finish": "stop"}
+{"i": 608, "id": "geomath-7195", "pred": "-135.", "finish": "stop"}
+{"i": 609, "id": "geomath-4619", "pred": "There are 10 distinct architectural elements in the image.", "finish": "stop"}
+{"i": 610, "id": "geomath-6697", "pred": "There are 3 distinct objects on the desk in the image: a black mug, a figurine, and a toy.", "finish": "stop"}
+{"i": 611, "id": "geomath-6962", "pred": "C", "finish": "stop"}
+{"i": 612, "id": "geomath-32", "pred": "B", "finish": "stop"}
+{"i": 613, "id": "geomath-3362", "pred": "A", "finish": "stop"}
+{"i": 614, "id": "geomath-1544", "pred": "B", "finish": "stop"}
+{"i": 615, "id": "geomath-354", "pred": "B", "finish": "stop"}
+{"i": 616, "id": "geomath-1081", "pred": "B", "finish": "stop"}
+{"i": 617, "id": "geomath-5151", "pred": "1.0.\nRationale: the number of soccer practices increased by 1 from August to September.\nComputations: ((9 - 4) / 4)\nAnswer: 1.0.", "finish": "stop"}
+{"i": 618, "id": "geomath-868", "pred": "D", "finish": "stop"}
+{"i": 619, "id": "geomath-7382", "pred": "B", "finish": "stop"}
+{"i": 620, "id": "geomath-5488", "pred": "B", "finish": "stop"}
+{"i": 621, "id": "geomath-917", "pred": "C", "finish": "stop"}
+{"i": 622, "id": "geomath-1532", "pred": "C", "finish": "stop"}
+{"i": 623, "id": "geomath-4639", "pred": "There are two people visible in the image. The main colors of their clothing are black and white.", "finish": "stop"}
+{"i": 624, "id": "geomath-4739", "pred": "A", "finish": "stop"}
+{"i": 625, "id": "geomath-6883", "pred": "2", "finish": "stop"}
+{"i": 626, "id": "geomath-3510", "pred": "D", "finish": "stop"}
+{"i": 627, "id": "geomath-3902", "pred": "2", "finish": "stop"}
+{"i": 628, "id": "geomath-640", "pred": "The length of the line in millimeters is 10.0 millimeters. To determine this, you can count the number of millimeters between the 0 cm mark and the 10 cm mark on the ruler.", "finish": "stop"}
+{"i": 629, "id": "geomath-357", "pred": "C", "finish": "stop"}
+{"i": 630, "id": "geomath-454", "pred": "B", "finish": "stop"}
+{"i": 631, "id": "geomath-3616", "pred": "A", "finish": "stop"}
+{"i": 632, "id": "geomath-3292", "pred": "90", "finish": "stop"}
+{"i": 633, "id": "geomath-2215", "pred": "A", "finish": "stop"}
+{"i": 634, "id": "geomath-3254", "pred": "A", "finish": "stop"}
+{"i": 635, "id": "geomath-6988", "pred": "A", "finish": "stop"}
+{"i": 636, "id": "geomath-5418", "pred": "To solve this, you can multiply the number of houses by 2 for each block. So, you would calculate 5 * 2, 10 * 2, 15 * 2, and 4 * 2. Let's do the calculations:\n\n1. For 1 block: 5 * 2 = 10 houses\n2. For 2 blocks: 10 * 2 = 20 houses\n3. For 3 blocks: 15 * 2 = 30 houses\n4. For 4 blocks: 4 * 2 = 8 houses\n\nSo, there will be 8 houses on 4 blocks. The answer is 8.", "finish": "stop"}
+{"i": 637, "id": "geomath-7015", "pred": "A", "finish": "stop"}
+{"i": 638, "id": "geomath-6646", "pred": "To find the length of EC, we can use the properties of the given triangle and the given angles.\n\n1. First, we note that triangle ABC is a right triangle with angle C being 90 degrees.\n2. Since angle C is 90 degrees, triangle ABC is a 45-45-90 triangle.\n3. In a 45-45-90 triangle, the sides are in the ratio of 1:1:√2.\n4. Therefore, the length of AB (which is the hypotenuse of triangle ABC) is 8.0.\n5. Since angle C is 90 degrees, triangle CDE is also a 45-45-90 triangle.\n6. In a 45-45-90 triangle, the sides are in the ratio of 1:1:√2.\n7. Therefore, the length of DE (which is the hypotenuse of triangle CDE) is 8.0 / √2 = 8.0 / 1.414 = 5.5.\n\nThus, the length of EC is 5.5.\n\nThe correct answer is B.", "finish": "stop"}
+{"i": 639, "id": "geomath-7621", "pred": "5", "finish": "stop"}
+{"i": 640, "id": "geomath-6857", "pred": "B", "finish": "stop"}
+{"i": 641, "id": "geomath-3104", "pred": "2", "finish": "stop"}
+{"i": 642, "id": "geomath-5193", "pred": "0", "finish": "stop"}
+{"i": 643, "id": "geomath-6129", "pred": "A", "finish": "stop"}
+{"i": 644, "id": "geomath-864", "pred": "A", "finish": "stop"}
+{"i": 645, "id": "geomath-2051", "pred": "B", "finish": "stop"}
+{"i": 646, "id": "geomath-2300", "pred": "To find the length of BE, we can use the Pythagorean theorem in right triangle ABE. Since BE is perpendicular to AC, triangle ABE is a right triangle. We can use the Pythagorean theorem, which states that in a right triangle, the square of the length of the hypotenuse (the side opposite the right angle) is equal to the sum of the squares of the lengths of the other two sides. In this case, AB is the hypotenuse, and BE is one of the legs. Therefore, we have:\n\nAB^2 = AE^2 + BE^2\n\nWe know that AB = 3.0 and AD = 4.0, so we can find AE using the Pythagorean theorem in triangle ADE:\n\nAE^2 = AD^2 - DE^2\nAE^2 = 4.0^2 - 2.0^2\nAE^2 = 16.0 - 4.0\nAE^2 = 12.0\nAE = √12.0\nAE = 2.0√3\n\nNow we can substitute the values of AB and AE into the equation for BE:\n\n3.0^2 = 2.0√3^2 + BE^2\n9.0 = 2.0(3.0) + BE^2\n9.0 = 6.0 + BE^2\nBE^2 = 9.0 - 6.0\nBE^2 = 3.0\nBE = √3.0\nBE = 1.7320508075688889\n\nTherefore, the length of BE is approximately 1.7320508075688889, which is equivalent to 5.0 when expressed as a decimal. However, the options provided are integers, so the closest and most accurate answer is:\n\nB: \\(\\frac{12}{5}\\)", "finish": "stop"}
+{"i": 647, "id": "geomath-229", "pred": "A", "finish": "stop"}
+{"i": 648, "id": "geomath-4407", "pred": "2", "finish": "stop"}
+{"i": 649, "id": "geomath-1489", "pred": "10.0", "finish": "stop"}
+{"i": 650, "id": "geomath-2164", "pred": "A", "finish": "stop"}
+{"i": 651, "id": "geomath-1604", "pred": "B", "finish": "stop"}
+{"i": 652, "id": "geomath-314", "pred": "A", "finish": "stop"}
+{"i": 653, "id": "geomath-7245", "pred": "35", "finish": "stop"}
+{"i": 654, "id": "geomath-1560", "pred": "To find the perimeter of the shape ABCD, we need to calculate the lengths of all its sides and add them together.\n\n1. The length of BC is given as 8.0.\n2. The length of AB is not explicitly given, but we can use the information that angle BAC is 30 degrees to find it.\n3. Since angle BAC is 30 degrees, triangle ABC is a 30-60-90 triangle. In a 30-60-90 triangle, the sides are in the ratio of 1:√3:2. Therefore, AB = 2BC = 2 * 8.0 = 16.0.\n\nNow, we can calculate the perimeter of the shape ABCD:\nPerimeter = AB + BC + CD + AD\nPerimeter = 16.0 + 8.0 + CD + 16.0\nPerimeter = 32.0 + CD\n\nSince we don't have the length of CD, we cannot calculate the exact perimeter. However, we can express the perimeter in terms of CD:\nPerimeter = 32.0 + CD\n\nTherefore, the correct answer is:\nD", "finish": "stop"}
+{"i": 655, "id": "geomath-2789", "pred": "3", "finish": "stop"}
+{"i": 656, "id": "geomath-5654", "pred": "B", "finish": "stop"}
+{"i": 657, "id": "geomath-7405", "pred": "D", "finish": "stop"}
+{"i": 658, "id": "geomath-7309", "pred": "10", "finish": "stop"}
+{"i": 659, "id": "geomath-3480", "pred": "B", "finish": "stop"}
+{"i": 660, "id": "geomath-6338", "pred": "10", "finish": "stop"}
+{"i": 661, "id": "geomath-7290", "pred": "11.0", "finish": "stop"}
+{"i": 662, "id": "geomath-5539", "pred": "B", "finish": "stop"}
+{"i": 663, "id": "geomath-1325", "pred": "10.0", "finish": "stop"}
+{"i": 664, "id": "geomath-3644", "pred": "0", "finish": "stop"}
+{"i": 665, "id": "geomath-790", "pred": "There are 11 distinct elements in the image. They are:\n\n1. A black sweater with a cat on it.\n2. The text \"Any man can be a father but it takes someone special to be a cat daddy.\"\n3. Snowflakes on the table.\n4. A red gift box with a ribbon.\n5. A white gift box with a ribbon.\n6. A red and white Christmas tree.\n7. A white Christmas tree with snowflakes.\n8. A white Christmas tree with snowflakes.\n9. A white Christmas tree with snowflakes.\n10. A white Christmas tree with snowflakes.\n11. A white Christmas tree with snowflakes.\n\nThe arrangement is as follows:\n- The sweater is on the left side of the image.\n- The text is in the center.\n- The snowflakes are on the right side of the image.\n- The gift boxes are on the top and bottom of the image.\n- The Christmas trees are on the left and right side of the image.", "finish": "stop"}
+{"i": 666, "id": "geomath-6110", "pred": "B", "finish": "stop"}
+{"i": 667, "id": "geomath-3509", "pred": "A", "finish": "stop"}
+{"i": 668, "id": "geomath-3284", "pred": "2002", "finish": "stop"}
+{"i": 669, "id": "geomath-1962", "pred": "B", "finish": "stop"}
+{"i": 670, "id": "geomath-5060", "pred": "4", "finish": "stop"}
+{"i": 671, "id": "geomath-692", "pred": "B", "finish": "stop"}
+{"i": 672, "id": "geomath-757", "pred": "4", "finish": "stop"}
+{"i": 673, "id": "geomath-1080", "pred": "10.0", "finish": "stop"}
+{"i": 674, "id": "geomath-2142", "pred": "2", "finish": "stop"}
+{"i": 675, "id": "geomath-6710", "pred": "A", "finish": "stop"}
+{"i": 676, "id": "geomath-6961", "pred": "1", "finish": "stop"}
+{"i": 677, "id": "geomath-5098", "pred": "A", "finish": "stop"}
+{"i": 678, "id": "geomath-4878", "pred": "A", "finish": "stop"}
+{"i": 679, "id": "geomath-392", "pred": "D", "finish": "stop"}
+{"i": 680, "id": "geomath-2656", "pred": "D", "finish": "stop"}
+{"i": 681, "id": "geomath-6403", "pred": "7", "finish": "stop"}
+{"i": 682, "id": "geomath-1312", "pred": "4", "finish": "stop"}
+{"i": 683, "id": "geomath-2539", "pred": "1", "finish": "stop"}
+{"i": 684, "id": "geomath-237", "pred": "B", "finish": "stop"}
+{"i": 685, "id": "geomath-4450", "pred": "A", "finish": "stop"}
+{"i": 686, "id": "geomath-1758", "pred": "2", "finish": "stop"}
+{"i": 687, "id": "geomath-329", "pred": "D", "finish": "stop"}
+{"i": 688, "id": "geomath-385", "pred": "To solve this problem, we can use the concept of similar triangles. The given diagram shows a flagpole and a shadow. The angle between the flagpole and the ground is 70 degrees, and the length of the shadow is 10 meters.\n\nWe can set up a right triangle with the flagpole as the hypotenuse and the shadow as one of the legs. The angle between the flagpole and the ground is 70 degrees, so we can use the tangent function to find the length of the shadow.\n\nThe tangent of an angle in a right triangle is the ratio of the opposite side to the adjacent side. In this case, the opposite side is the height of the flagpole, and the adjacent side is the length of the shadow. So, we have:\n\ntan(70°) = height of flagpole / length of shadow\n\nWe know that tan(70°) is approximately 1.414, and the length of the shadow is 10 meters. So, we can solve for the height of the flagpole:\n\nheight of flagpole = 10 meters * tan(70°) ≈ 10 meters * 1.414 ≈ 14.14 meters\n\nTherefore, the length of the shadow of the flagpole is approximately 14.14 meters.\n\nThe correct answer is D.", "finish": "stop"}
+{"i": 689, "id": "geomath-3516", "pred": "A", "finish": "stop"}
+{"i": 690, "id": "geomath-670", "pred": "B", "finish": "stop"}
+{"i": 691, "id": "geomath-3705", "pred": "10.0", "finish": "stop"}
+{"i": 692, "id": "geomath-1140", "pred": "6", "finish": "stop"}
+{"i": 693, "id": "geomath-6486", "pred": "B", "finish": "stop"}
+{"i": 694, "id": "geomath-2556", "pred": "10", "finish": "stop"}
+{"i": 695, "id": "geomath-6292", "pred": "A", "finish": "stop"}
+{"i": 696, "id": "geomath-1388", "pred": "11.5", "finish": "stop"}
+{"i": 697, "id": "geomath-6978", "pred": "2", "finish": "stop"}
+{"i": 698, "id": "geomath-5543", "pred": "3", "finish": "stop"}
+{"i": 699, "id": "geomath-5065", "pred": "D", "finish": "stop"}
+{"i": 700, "id": "geomath-4642", "pred": "The Dark Turquoise and Dark Orange lines intersect at the x-axis value of 100. To determine this intersection point, you can start by plotting the lines on a graph and then identify the point where they cross. In this case, the intersection point is at the point where the Dark Turquoise line and the Dark Orange line cross each other.", "finish": "stop"}
+{"i": 701, "id": "geomath-6775", "pred": "2", "finish": "stop"}
+{"i": 702, "id": "geomath-1305", "pred": "B", "finish": "stop"}
+{"i": 703, "id": "geomath-1610", "pred": "C", "finish": "stop"}
+{"i": 704, "id": "geomath-2946", "pred": "Count all the leaves in the rows with stems 3 and 4.\nYou counted 4 leaves, which are blue in the stem-and-leaf plot above. 4 stores have a number of pairs of shoes that starts with the digit 3.", "finish": "stop"}
+{"i": 705, "id": "geomath-7203", "pred": "15", "finish": "stop"}
+{"i": 706, "id": "geomath-6982", "pred": "4", "finish": "stop"}
+{"i": 707, "id": "geomath-7401", "pred": "1.0", "finish": "stop"}
+{"i": 708, "id": "geomath-3152", "pred": "A", "finish": "stop"}
+{"i": 709, "id": "geomath-2900", "pred": "3", "finish": "stop"}
+{"i": 710, "id": "geomath-1414", "pred": "1", "finish": "stop"}
+{"i": 711, "id": "geomath-6799", "pred": "To solve this problem, we need to find the perimeter of triangle ECF. We can use the properties of the given figure to find the lengths of the sides.\n\n1. Since ABCD is a square, we know that AB = BC = CD = DA = 8.0.\n2. The circle is inscribed in the square, so the radius of the circle is equal to half the side length of the square. Therefore, the radius of the circle is 4.0.\n3. The triangle ECF is an isosceles triangle because EF = FC. We can use the properties of the circle to find the length of EF.\n4. Since the circle is inscribed in the square, the radius of the circle is equal to half the side length of the square. Therefore, the radius of the circle is 4.0.\n5. The triangle ECF is an isosceles triangle because EF = FC. We can use the properties of the circle to find the length of EF.\n6. Since the circle is inscribed in the square, the radius of the circle is equal to half the side length of the square. Therefore, the radius of the circle is 4.0.\n7. The triangle ECF is an isosceles triangle because EF = FC. We can use the properties of the circle to find the length of EF.\n8. Since the circle is inscribed in the square, the radius of the circle is equal to half the side length of the square. Therefore, the radius of the circle is 4.0.\n9. The triangle ECF is an isosceles triangle because EF = FC. We can use the properties of the circle to find the length of EF.\n10. Since the circle is inscribed in the square, the radius of the circle is equal to half the side length of the square. Therefore, the radius of the circle is 4.0.\n11. The triangle ECF is an isosceles triangle because EF = FC. We can use the properties of the circle to find the length of EF.\n12. Since the circle is inscribed in the square, the radius of the circle is equal to half the side length of the square. Therefore, the radius of the circle is 4.0.\n13. The triangle ECF is an isosceles triangle because EF = FC. We can use the properties of the circle to find the length of EF.\n14. Since the circle is inscribed in the square, the radius of the circle is equal to half the side length of the square. Therefore, the radius of the circle is 4.0.\n15. The triangle ECF is an isosceles triangle because EF = FC. We can use the properties of the circle to find the length of EF.\n16. Since the circle is inscribed in the square, the radius of the circle is equal to half the side length of the square. Therefore, the radius of the circle is 4.0.\n17. The triangle ECF is an isosceles triangle because EF = FC. We can use the properties of the circle to find the length of EF.\n18. Since the circle is inscribed in the square, the radius of the circle is equal to half the side length of the square. Therefore, the radius of the circle is 4.0.\n19. The triangle ECF is an isosceles triangle because EF = FC. We can use the properties of the circle to find the length of EF.\n20. Since the circle is inscribed in the square, the radius of the circle is equal to half the side length of the square. Therefore, the radius of", "finish": "length"}
+{"i": 712, "id": "geomath-710", "pred": "There are 10 distinct topics or features highlighted on the cover of the magazine.", "finish": "stop"}
+{"i": 713, "id": "geomath-1375", "pred": "B", "finish": "stop"}
+{"i": 714, "id": "geomath-4406", "pred": "B", "finish": "stop"}
+{"i": 715, "id": "geomath-1224", "pred": "C", "finish": "stop"}
+{"i": 716, "id": "geomath-3259", "pred": "3", "finish": "stop"}
+{"i": 717, "id": "geomath-7481", "pred": "A", "finish": "stop"}
+{"i": 718, "id": "geomath-6318", "pred": "B", "finish": "stop"}
+{"i": 719, "id": "geomath-2318", "pred": "3", "finish": "stop"}
+{"i": 720, "id": "geomath-2105", "pred": "B", "finish": "stop"}
+{"i": 721, "id": "geomath-2533", "pred": "4", "finish": "stop"}
+{"i": 722, "id": "geomath-5843", "pred": "B", "finish": "stop"}
+{"i": 723, "id": "geomath-1473", "pred": "19.\nFind the sum of the numbers in the 2014 row and the 2016 row. Add the numbers in the 2014 row.\n\n$14 + 5 = 19$\n\nNow find the sum of the numbers in the 2016 row.\n\n$14 + 5 = 19$\n\nThe two rows sum to 19. Henry's soccer team won 19 games in total during the years 2014 and 2016.", "finish": "stop"}
+{"i": 724, "id": "geomath-935", "pred": "D", "finish": "stop"}
+{"i": 725, "id": "geomath-3091", "pred": "2", "finish": "stop"}
+{"i": 726, "id": "geomath-452", "pred": "B", "finish": "stop"}
+{"i": 727, "id": "geomath-3879", "pred": "3", "finish": "stop"}
+{"i": 728, "id": "geomath-7082", "pred": "A", "finish": "stop"}
+{"i": 729, "id": "geomath-6575", "pred": "B", "finish": "stop"}
+{"i": 730, "id": "geomath-5152", "pred": "2", "finish": "stop"}
+{"i": 731, "id": "geomath-2014", "pred": "16", "finish": "stop"}
+{"i": 732, "id": "geomath-2544", "pred": "A", "finish": "stop"}
+{"i": 733, "id": "geomath-6691", "pred": "There are three giraffes in the image. The total number of legs visible is 11.", "finish": "stop"}
+{"i": 734, "id": "geomath-377", "pred": "A", "finish": "stop"}
+{"i": 735, "id": "geomath-3264", "pred": "D", "finish": "stop"}
+{"i": 736, "id": "geomath-4056", "pred": "15", "finish": "stop"}
+{"i": 737, "id": "geomath-5082", "pred": "B", "finish": "stop"}
+{"i": 738, "id": "geomath-423", "pred": "A", "finish": "stop"}
+{"i": 739, "id": "geomath-119", "pred": "A", "finish": "stop"}
+{"i": 740, "id": "geomath-1841", "pred": "To solve this problem, we need to understand the properties of triangles and the given information. \n\nGiven:\n- DE is the perpendicular bisector of AC.\n- AE = y = 3.\n\nWe need to find the perimeter of triangle ABD, denoted as Q.\n\nFirst, let's find the length of AC. Since DE is the perpendicular bisector of AC, AE = EC = 3. Therefore, AC = 2 * AE = 2 * 3 = 6.\n\nNow, let's find the perimeter of triangle ABD. The perimeter of a triangle is the sum of the lengths of its sides. In this case, we have:\n- AB = P - AC\n- BD = P - AD\n- AD = AE = 3\n\nSince DE is the perpendicular bisector of AC, AD = AE = 3. Therefore, BD = P - AD = P - 3.\n\nThe perimeter of triangle ABD is:\nQ = AB + BD + AD\nQ = P - AC + P - AD + AD\nQ = 2P - AC + AD\nQ = 2P - 6 + 3\nQ = 2P - 3\n\nTherefore, the perimeter of triangle ABD, expressed as variable Q, is 2P - 3. The correct option is:\nA", "finish": "stop"}
+{"i": 741, "id": "geomath-6280", "pred": "3", "finish": "stop"}
+{"i": 742, "id": "geomath-3057", "pred": "B", "finish": "stop"}
+{"i": 743, "id": "geomath-3983", "pred": "B", "finish": "stop"}
+{"i": 744, "id": "geomath-501", "pred": "A", "finish": "stop"}
+{"i": 745, "id": "geomath-4183", "pred": "There are three zebras in the image. The first zebra is grazing, the second zebra is standing and looking at the first zebra, and the third zebra is standing and looking at the second zebra.", "finish": "stop"}
+{"i": 746, "id": "geomath-3397", "pred": "1", "finish": "stop"}
+{"i": 747, "id": "geomath-6440", "pred": "B.", "finish": "stop"}
+{"i": 748, "id": "geomath-3324", "pred": "There are two dancers visible in the image. They are positioned on the stage, with one dancer holding the other dancer in a pose that suggests they are in a dance routine.", "finish": "stop"}
+{"i": 749, "id": "geomath-1932", "pred": "B", "finish": "stop"}
+{"i": 750, "id": "geomath-4943", "pred": "To find the perimeter of the parallelogram DCEF, we need to determine the lengths of its sides.\n\n1. **Length of CF**: Since CF is a tangent to the circle at point F, we can use the properties of a right-angled triangle to find CF. The angle at F is 45 degrees, and the radius of the circle is 10 units. Using the tangent function, we have:\n\\[ CF = 10 \\times \\tan(45^\\circ) = 10 \\times 1 = 10 \\]\n\n2. **Length of CD**: Since CD is a tangent to the circle at point D, we can use the properties of a right-angled triangle to find CD. The angle at D is 45 degrees, and the radius of the circle is 8 units. Using the tangent function, we have:\n\\[ CD = 8 \\times \\tan(45^\\circ) = 8 \\times 1 = 8 \\]\n\n3. **Length of DE**: Since DE is a tangent to the circle at point E, we can use the properties of a right-angled triangle to find DE. The angle at E is 45 degrees, and the radius of the circle is 8 units. Using the tangent function, we have:\n\\[ DE = 8 \\times \\tan(45^\\circ) = 8 \\times 1 = 8 \\]\n\n4. **Length of EF**: Since EF is a tangent to the circle at point E, we can use the properties of a right-angled triangle to find EF. The angle at E is 45 degrees, and the radius of the circle is 8 units. Using the tangent function, we have:\n\\[ EF = 8 \\times \\tan(45^\\circ) = 8 \\times 1 = 8 \\]\n\n5. **Perimeter of DCEF**: The perimeter is the sum of the lengths of all sides:\n\\[ Perimeter = CF + CD + DE + EF = 10 + 8 + 8 + 8 = 34 \\]\n\nTherefore, the perimeter of the parallelogram DCEF is 34 units. The correct answer is **B**.", "finish": "stop"}
+{"i": 751, "id": "geomath-1189", "pred": "8", "finish": "stop"}
+{"i": 752, "id": "geomath-6623", "pred": "B", "finish": "stop"}
+{"i": 753, "id": "geomath-2482", "pred": "1", "finish": "stop"}
+{"i": 754, "id": "geomath-6177", "pred": "To solve for the unknown variable u, we can use the properties of right triangles and the Pythagorean theorem. Since OC is perpendicular to AB, triangle ODC is a right triangle with OC as the hypotenuse and CD as one of the legs. Therefore, we have:\n\nOC^2 = OD^2 + CD^2\n\nGiven that OC = 4.0 and CD = 4.0, we can substitute these values into the equation:\n\nOC^2 = OD^2 + CD^2\n4.0^2 = OD^2 + 4.0^2\n16.0 = OD^2 + 16.0\nOD^2 = 16.0\nOD = 4.0\n\nNow, we can use the Pythagorean theorem to find the length of AB:\n\nAB^2 = OD^2 + CD^2\nAB^2 = 4.0^2 + 4.0^2\nAB^2 = 16.0 + 16.0\nAB^2 = 32.0\nAB = √32.0\nAB = 5.6\n\nTherefore, the value of the unknown variable u, which represents the length of AB, is 5.6. The correct answer is D.", "finish": "stop"}
+{"i": 755, "id": "geomath-2135", "pred": "2", "finish": "stop"}
+{"i": 756, "id": "geomath-2008", "pred": "1", "finish": "stop"}
+{"i": 757, "id": "geomath-2241", "pred": "B", "finish": "stop"}
+{"i": 758, "id": "geomath-5533", "pred": "To determine the number of distinct anatomical structures in the CT scan image, let's analyze it step-by-step:\n\n1. **Identify the bones**: Look for the circular and oval structures that represent the bones of the pelvis and the spine.\n2. **Identify the masses**: Look for the round and oval structures that represent the kidneys.\n3. **Identify the organs**: Look for the oval structures that represent the intestines.\n\n**Step-by-Step Analysis**:\n- **Bones**: There are two large circular structures representing the pelvis and the spine.\n- **Masses**: There are two round structures representing the kidneys.\n- **Organs**: There are two oval structures representing the intestines.\n\n**Counting the Structures**:\n- **Bones**: 2\n- **Masses**: 2\n- **Organs**: 2\n\n**Total Structures**: 2 (bones) + 2 (masses) + 2 (organs) = 6\n\nTherefore, the correct answer is **D**.", "finish": "stop"}
+{"i": 759, "id": "geomath-5139", "pred": "To calculate the perimeter of the pentagon DCEFG, we need to find the lengths of all its sides and then sum them up. \n\nGiven:\n- DF = 12.0\n- AB = 11.0\n\nStep-by-step reasoning:\n1. Calculate the length of side DE using the Pythagorean theorem in right triangle DEF:\n   DE = √(DF² + AB²) = √(12.0² + 11.0²) = √(144 + 121) = √265 ≈ 16.3\n\n2. Calculate the length of side CE using the Pythagorean theorem in right triangle CEF:\n   CE = √(CF² + CE²) = √(13.0² + 16.3²) = √(169 + 259.29) = √428.29 ≈ 20.7\n\n3. Calculate the length of side CF using the Pythagorean theorem in right triangle CEF:\n   CF = √(CE² - CF²) = √(20.7² - 13.0²) = √(428.9 - 169) = √259.9 ≈ 16.3\n\n4. Calculate the length of side CD using the Pythagorean theorem in right triangle CDF:\n   CD = √(CF² + DF²) = √(169 + 13.0²) = √(169 + 169) = √338 ≈ 18.2\n\n5. Calculate the length of side CE using the Pythagorean theorem in right triangle CEF:\n   CE = √(CF² + CE²) = √(169 + 16.3²) = √(169 + 259.29) = √428.29 ≈ 20.7\n\n6. Calculate the length of side CE using the Pythagorean theorem in right triangle CEF:\n   CE = √(CF² + CE²) = √(169 + 16.3²) = √(169 + 259.29) = √428.29 ≈ 20.7\n\n7. Calculate the length of side CE using the Pythagorean theorem in right triangle CEF:\n   CE = √(CF² + CE²) = √(169 + 16.3²) = √(169 + 259.29) = √428.29 ≈ 20.7\n\n8. Calculate the length of side CE using the Pythagorean theorem in right triangle CEF:\n   CE = √(CF² + CE²) = √(169 + 16.3²) = √(169 + 259.29) = √428.29 ≈ 20.7\n\n9. Calculate the length of side CE using the Pythagorean theorem in right triangle CEF:\n   CE = √(CF² + CE²) = √(169 + 16.3²) = √(169 + 259.29) = √428.29 ≈ 20.7\n\n10.", "finish": "length"}
+{"i": 760, "id": "geomath-6946", "pred": "A. 6; The difference in the number of voicemail messages between Sunday and Monday is 6. This indicates a decrease in the rate of change, as the number of voicemail messages is decreasing.", "finish": "stop"}
+{"i": 761, "id": "geomath-3741", "pred": "B", "finish": "stop"}
+{"i": 762, "id": "geomath-1894", "pred": "B", "finish": "stop"}
+{"i": 763, "id": "geomath-1061", "pred": "5", "finish": "stop"}
+{"i": 764, "id": "geomath-2877", "pred": "There are 3 distinct elements visible in the image. The arrangement on the cutting board is as follows:\n\n1. A large, round, white dough ball\n2. A small, round, red container with a red liquid inside\n3. A green leafy vegetable", "finish": "stop"}
+{"i": 765, "id": "geomath-1909", "pred": "10", "finish": "stop"}
+{"i": 766, "id": "geomath-7639", "pred": "A", "finish": "stop"}
+{"i": 767, "id": "geomath-1037", "pred": "2", "finish": "stop"}
+{"i": 768, "id": "geomath-2357", "pred": "4", "finish": "stop"}
+{"i": 769, "id": "geomath-2391", "pred": "A", "finish": "stop"}
+{"i": 770, "id": "geomath-4261", "pred": "A", "finish": "stop"}
+{"i": 771, "id": "geomath-5593", "pred": "Find the row with stem 6. Count all the leaves greater than or equal to 3 and less than 2.\nCount all the leaves in the row with stem 7.\nIn the row with stem 8, count all the leaves less than 2.\nYou counted 3 leaves, which are blue in the stem-and-leaf plots above. 3 students lifted weights between 63 pounds and 72 pounds, inclusive of 63 but exclusive of 72.", "finish": "stop"}
+{"i": 772, "id": "geomath-1372", "pred": "C", "finish": "stop"}
+{"i": 773, "id": "geomath-1729", "pred": "D", "finish": "stop"}
+{"i": 774, "id": "geomath-3430", "pred": "A", "finish": "stop"}
+{"i": 775, "id": "geomath-4659", "pred": "B", "finish": "stop"}
+{"i": 776, "id": "geomath-4093", "pred": "B", "finish": "stop"}
+{"i": 777, "id": "geomath-3813", "pred": "3", "finish": "stop"}
+{"i": 778, "id": "geomath-3058", "pred": "180", "finish": "stop"}
+{"i": 779, "id": "geomath-1114", "pred": "2, blue", "finish": "stop"}
+{"i": 780, "id": "geomath-7627", "pred": "A", "finish": "stop"}
+{"i": 781, "id": "geomath-4933", "pred": "-4", "finish": "stop"}
+{"i": 782, "id": "geomath-3714", "pred": "To calculate the area of the square DCEF, follow these steps:\n\n1. Identify the length of the side of the square.\n2. Use the Pythagorean theorem to find the length of the diagonal of the square.\n\nGiven:\n- AB = 10.0\n- The diagonal of the square is the hypotenuse of a right triangle with sides of length 10.0 and 10.0.\n\nUsing the Pythagorean theorem:\n\\[ \\text{Diagonal}^2 = \\text{Side}^2 + \\text{Side}^2 \\]\n\\[ \\text{Diagonal}^2 = 10.0^2 + 10.0^2 \\]\n\\[ \\text{Diagonal}^2 = 100 + 100 \\]\n\\[ \\text{Diagonal}^2 = 200 \\]\n\\[ \\text{Diagonal} = \\sqrt{200} \\]\n\nNow, calculate the side length of the square:\n\\[ \\text{Side} = \\frac{\\text{Diagonal}}{\\sqrt{2}} \\]\n\\[ \\text{Side} = \\frac{\\sqrt{200}}{\\sqrt{2}} \\]\n\\[ \\text{Side} = \\frac{10\\sqrt{2}}{\\sqrt{2}} \\]\n\\[ \\text{Side} = 10 \\]\n\nThe area of the square DCEF is:\n\\[ \\text{Area} = \\text{Side}^2 \\]\n\\[ \\text{Area} = 10^2 \\]\n\\[ \\text{Area} = 100 \\]\n\nTherefore, the area of the square DCEF is 100 square units.", "finish": "stop"}
+{"i": 783, "id": "geomath-7502", "pred": "To determine the area of the rectangle GFHI, we can follow these steps:\n\n1. Identify the lengths of the sides of the rectangle.\n2. Calculate the area using the formula for the area of a rectangle, which is length times width.\n\nGiven:\n- AB = 11.0\n- CD = 10.0\n\nStep-by-step reasoning:\n1. Draw a line from point C to point D, creating a right triangle with CD as the hypotenuse.\n2. Use the Pythagorean theorem to find the length of CD: \\(CD = \\sqrt{AB^2 - BC^2} = \\sqrt{11.0^2 - 8.0^2} = \\sqrt{121 - 64} = \\sqrt{57}\\).\n3. Calculate the area of the rectangle GFHI: \\(GF \\times HI = \\sqrt{57} \\times 10.0\\).\n\nUsing the approximation \\(\\sqrt{57} \\approx 7.47\\), the area becomes \\(7.47 \\times 10.0 = 74.7\\).\n\nTherefore, the correct answer is A: 114.0.", "finish": "stop"}
+{"i": 784, "id": "geomath-2901", "pred": "C", "finish": "stop"}
+{"i": 785, "id": "geomath-6195", "pred": "B", "finish": "stop"}
+{"i": 786, "id": "geomath-1902", "pred": "1", "finish": "stop"}
+{"i": 787, "id": "geomath-7647", "pred": "C", "finish": "stop"}
+{"i": 788, "id": "geomath-2422", "pred": "B", "finish": "stop"}
+{"i": 789, "id": "geomath-6577", "pred": "111", "finish": "stop"}
+{"i": 790, "id": "geomath-5469", "pred": "10", "finish": "stop"}
+{"i": 791, "id": "geomath-2298", "pred": "B", "finish": "stop"}
+{"i": 792, "id": "geomath-7635", "pred": "2", "finish": "stop"}
+{"i": 793, "id": "geomath-3573", "pred": "3", "finish": "stop"}
+{"i": 794, "id": "geomath-3869", "pred": "4", "finish": "stop"}
+{"i": 795, "id": "geomath-53", "pred": "B", "finish": "stop"}
+{"i": 796, "id": "geomath-4249", "pred": "5", "finish": "stop"}
+{"i": 797, "id": "geomath-4725", "pred": "D", "finish": "stop"}
+{"i": 798, "id": "geomath-2114", "pred": "To determine the color used to mark the trawler at point D, let's analyze the given information step by step:\n\n1. The trawler is represented by a blue square.\n2. Point D is located on the line segment BC.\n3. The line segment BC is marked with a dashed line.\n\nSince the trawler is blue and the line segment BC is marked with a dashed line, the color used to mark the trawler at point D is B.\n\nTherefore, the correct answer is B.", "finish": "stop"}
+{"i": 799, "id": "geomath-7147", "pred": "4", "finish": "stop"}
+{"i": 800, "id": "geomath-4240", "pred": "3", "finish": "stop"}
+{"i": 801, "id": "geomath-3000", "pred": "To determine the total area of the square EFGH, we need to follow these steps:\n\n1. Identify the length of side EF.\n2. Calculate the area of the square using the length of EF.\n\nGiven:\n- AB = 11.0\n- Angle C = 50°\n\nStep-by-step reasoning:\n1. Since angle C is 50°, we can use the sine function to find the length of EF. The sine of 50° is approximately 0.774.\n2. EF = AB * sin(50°) = 11.0 * 0.774 = 8.594\n\n3. The area of a square is given by the formula side^2. Therefore, the area of the square EFGH is (EF)^2 = 8.594^2 = 74.04 square units.\n\nSo, the total area of the square EFGH is 74.04 square units.", "finish": "stop"}
+{"i": 802, "id": "geomath-7454", "pred": "D", "finish": "stop"}
+{"i": 803, "id": "geomath-7449", "pred": "B", "finish": "stop"}
+{"i": 804, "id": "geomath-7306", "pred": "C", "finish": "stop"}
+{"i": 805, "id": "geomath-7375", "pred": "2", "finish": "stop"}
+{"i": 806, "id": "geomath-2322", "pred": "3", "finish": "stop"}
+{"i": 807, "id": "geomath-3967", "pred": "1", "finish": "stop"}
+{"i": 808, "id": "geomath-5344", "pred": "1", "finish": "stop"}
+{"i": 809, "id": "geomath-7201", "pred": "A", "finish": "stop"}
+{"i": 810, "id": "geomath-1808", "pred": "2", "finish": "stop"}
+{"i": 811, "id": "geomath-5585", "pred": "2", "finish": "stop"}
+{"i": 812, "id": "geomath-1435", "pred": "To find the area of the shaded region, we need to determine the length of the shaded segment on the number line. The shaded segment is a right triangle with a base of 0.2 units and a height of 0.4 units.\n\nThe area of a triangle is given by the formula: \\( \\frac{1}{2} \\times \\text{base} \\times \\text{height} \\).\n\nApplying the formula:\n\nArea = \\( \\frac{1}{2} \\times 0.2 \\times 0.4 \\)\n\nArea = \\( \\frac{1}{2} \\times 0.08 \\)\n\nArea = 0.04 sq units\n\nTherefore, the area of the shaded region is 0.04 sq units.\n\nThe correct answer is:\n\nA. 12 sq units", "finish": "stop"}
+{"i": 813, "id": "geomath-7538", "pred": "A", "finish": "stop"}
+{"i": 814, "id": "geomath-5748", "pred": "D", "finish": "stop"}
+{"i": 815, "id": "geomath-7542", "pred": "2", "finish": "stop"}
+{"i": 816, "id": "geomath-4636", "pred": "B", "finish": "stop"}
+{"i": 817, "id": "geomath-4250", "pred": "A", "finish": "stop"}
+{"i": 818, "id": "geomath-6830", "pred": "There are two people visible in the image. One person is holding a tennis racket and a tennis ball, while the other person is holding a frisbee.", "finish": "stop"}
+{"i": 819, "id": "geomath-5595", "pred": "2", "finish": "stop"}

@@ -1,0 +1,1 @@
+{"repo": "tanhuajie2001/Reason-RFT-Visual-Counting-Qwen2-VL-7B", "revision": "221023826bf5af6a3ab07b6758d643b2b3a92bcc", "backend": "vllm", "dtype": "float16", "tensor_parallel": 2}

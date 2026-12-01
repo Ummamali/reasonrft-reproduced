@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reason-RFT Reproduction Tracker</title>
+<style>
+  :root {
+    --bg:#f6f7f9; --card:#fff; --text:#1b2330; --muted:#5d6878; --line:#dfe3ea; --accent:#2457c5; --soft:#eef2fb;
+    --pending:#5d6878; --pending-bg:#eceff3; --running:#8a5a00; --running-bg:#fff1d1;
+    --done:#17683a; --done-bg:#dcf3e4; --blocked:#a3232b; --blocked-bg:#fde3e4; --warn-bg:#fff7e3; --warn-line:#e5b94e;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg:#12161d; --card:#1a2029; --text:#e6eaf0; --muted:#9aa6b6; --line:#2d3643; --accent:#8fb2ff; --soft:#202a3b;
+      --pending:#aab4c2; --pending-bg:#2a323d; --running:#ffd27a; --running-bg:#43340f;
+      --done:#86dba6; --done-bg:#163a25; --blocked:#ff9ea3; --blocked-bg:#47191c; --warn-bg:#2e2710; --warn-line:#8a6d1f;
+    }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:15px/1.5 "Segoe UI",system-ui,sans-serif; }
+  .wrap { max-width:1240px; margin:0 auto; padding:28px 20px 60px; }
+  h1 { font-size:25px; margin:0 0 4px; } h2 { font-size:20px; margin:38px 0 10px; } h3 { font-size:16px; margin:22px 0 8px; }
+  a { color:var(--accent); } code { font:13px Consolas,monospace; overflow-wrap:anywhere; }
+  .muted { color:var(--muted); } .small { font-size:13px; }
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:10px; margin:18px 0 10px; }
+  .card,.panel { background:var(--card); border:1px solid var(--line); border-radius:8px; }
+  .card { padding:10px 14px; } .card b { display:block; font-size:23px; font-variant-numeric:tabular-nums; }
+  .panel { padding:16px 18px; margin:0 0 14px; }
+  .bar { height:8px; border-radius:4px; background:var(--pending-bg); overflow:hidden; display:flex; }
+  .bar i { display:block; height:100%; }
+  .cols { display:grid; grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); gap:14px; }
+  .cols .panel { margin:0; } .cols h3 { margin-top:0; }
+  .ex { background:var(--soft); border-radius:6px; padding:10px 12px; margin:8px 0; font-size:13.5px; white-space:pre-line; overflow-wrap:anywhere; }
+  .scroll { overflow-x:auto; }
+  table { border-collapse:collapse; width:100%; font-size:14px; }
+  th,td { text-align:left; padding:7px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { font-size:12.5px; color:var(--muted); font-weight:600; }
+  td.n,th.n { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  tr.group td { background:var(--soft); font-weight:600; }
+  tr:last-child td { border-bottom:0; }
+  .chip { display:inline-block; padding:1px 9px; border-radius:10px; font-size:12.5px; font-weight:600; white-space:nowrap; }
+  .pending { color:var(--pending); background:var(--pending-bg); } .running { color:var(--running); background:var(--running-bg); }
+  .done { color:var(--done); background:var(--done-bg); } .blocked { color:var(--blocked); background:var(--blocked-bg); }
+  .filters { position:sticky; top:0; background:var(--bg); padding:10px 0; display:flex; gap:14px; flex-wrap:wrap; z-index:2; }
+  select { font:inherit; padding:4px 8px; border:1px solid var(--line); border-radius:6px; background:var(--card); color:var(--text); }
+  details { margin-top:4px; } summary { cursor:pointer; color:var(--accent); font-size:13px; }
+  td details table { font-size:13px; margin-top:4px; width:auto; } td details td, td details th { padding:2px 12px 2px 0; border:0; }
+  .paper { padding:22px 24px; font-family:Inter,"Segoe UI Variable","Segoe UI",system-ui,sans-serif; }
+  .paper .cap { font-size:14.5px; margin:0 0 14px; }
+  .paper table { font-size:14.5px; min-width:900px; border-collapse:separate; border-spacing:0; border-top:2px solid var(--text); border-bottom:2px solid var(--text); }
+  .paper th, .paper td { border:0; padding:4px 6px; text-align:center; vertical-align:middle; white-space:nowrap; font-variant-numeric:tabular-nums lining-nums; }
+  .paper thead th { color:var(--text); font-size:14px; font-weight:600; }
+  .paper thead th.rule { border-bottom:1px solid var(--text); }
+  .paper thead tr.sub th { font-weight:400; font-size:12.5px; color:var(--muted); padding-bottom:0; }
+  .paper thead tr.last th { font-size:13px; border-bottom:1.5px solid var(--text); }
+  .paper th.avg, .paper td.avg { border-left:1px solid var(--line); padding-right:16px; }
+  .paper thead tr.sub th.avg { font-size:13px; color:var(--text); font-weight:600; vertical-align:bottom; padding-bottom:4px; border-bottom:1.5px solid var(--text); }
+  .paper th.gap, .paper td.gap { border-left:2px solid var(--muted); padding-left:16px; }
+  .paper .l { text-align:left; }
+  .paper tr.size td { background:var(--soft); font-weight:600; text-align:left; padding:6px 9px; border-top:1px solid var(--text); border-bottom:1px solid var(--line); }
+  .paper tr.p td { color:var(--muted); padding-top:8px; }
+  .paper tr.p td.l[rowspan] { color:var(--text); }
+  .paper tr.o td { padding-bottom:8px; }
+  .paper tr.o.end td, .paper td.end { border-bottom:1px solid var(--line); }
+  .paper tbody tr.final td, .paper td.final { border-bottom:0; }
+  .paper b.best { color:var(--done); background:var(--done-bg); padding:1px 6px; border-radius:4px; }
+  .paper .d { display:block; font-size:11.5px; line-height:1.1; color:var(--muted); font-weight:400; }
+  .paper .d.far { color:var(--blocked); font-weight:700; }
+  .paper .foot { font-size:13px; color:var(--muted); margin:12px 0 0; }
+  .note { background:var(--warn-bg); border-left:3px solid var(--warn-line); padding:6px 10px; font-size:13px; margin-top:6px; border-radius:0 4px 4px 0; }
+  li { margin:5px 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Reason-RFT: reproduction tracker</h1>
+  <div class="muted"><i>Reason-RFT: Reinforcement Fine-Tuning for Visual Reasoning of Vision Language Models</i>, NeurIPS 2025 ·
+    <a href="https://arxiv.org/abs/2503.20752">paper</a> · <a href="https://github.com/tanhuajie/Reason-RFT">code</a> ·
+    <a href="https://huggingface.co/datasets/tanhuajie2001/Reason-RFT-CoT-Dataset">data</a> · Evaluation only, no training</div>
+
+  <div class="cards" id="cards"></div>
+  <div class="bar" id="bar"></div>
+  <p class="small muted">One <b>run</b> = one model tested on one benchmark. A run usually gives several of the paper's numbers.</p>
+
+  <div class="panel">
+    <b>The idea in three lines.</b> The authors take Qwen2-VL (2B and 7B) and train it to reason about images, then test whether it still works on images that look different from the training ones.
+    <ul style="margin-bottom:0">
+      <li><b>Zero-shot:</b> the original Qwen2-VL model, untouched. This is the baseline.</li>
+      <li><b>Reason-RFT-Zero:</b> trained with reinforcement learning (GRPO) only.</li>
+      <li><b>Reason-RFT:</b> a short supervised stage with worked reasoning examples, then GRPO. This is the paper's method.</li>
+    </ul>
+  </div>
+
+  <h2>1. Tasks</h2>
+  <div class="cols" id="tasks"></div>
+
+  <h2>2. Benchmarks</h2>
+  <p class="small muted">In-domain (ID) images come from the same source as training. Domain-shift (DS) images do not.</p>
+  <div class="panel scroll"><table id="bench"></table></div>
+
+  <h2>3. Models</h2>
+  <p class="small muted">Each trained model is specific to one task, so it is only run on that task's benchmarks.</p>
+  <div class="panel scroll"><table id="models"></table></div>
+
+  <h2>4. Results</h2>
+  <div class="panel paper scroll">
+    <p class="cap"><b>Paper vs. ours on the three tasks (%).</b> The same numbers as Table 1 in the paper, for the models we could run. The small number is ours minus the paper.</p>
+    <table id="main"></table>
+    <p class="foot"><b class="best">Green:</b> best of the three methods in that column, for the same model size, separately for paper and ours.
+      <span class="d far" style="display:inline">Red:</span> more than 2 points from the paper. ID is in-domain, DS is domain-shift (D direct, M mixed, L left view, R right view).
+      <b>AVG</b> is the mean of the task's columns. † The paper prints 33.74, which is the mean of DS-L and DS-R only. The mean of all three is 36.54, and our difference is taken from that.</p>
+  </div>
+
+  <details class="all"><summary>All runs in detail: question types and models</summary>
+  <div class="filters">
+    <label>Size <select id="fSize"><option value="">All</option><option>2B</option><option>7B</option></select></label>
+    <label>Method <select id="fMethod"><option value="">All</option><option value="ZS">Zero-shot</option><option value="ZERO">Reason-RFT-Zero</option><option value="RFT">Reason-RFT</option></select></label>
+    <label>Status <select id="fStatus"><option value="">All</option><option>pending</option><option>running</option><option>done</option><option>blocked</option></select></label>
+  </div>
+  <div id="runs"></div>
+  </details>
+
+  <h2>5. Read before comparing numbers</h2>
+  <div class="panel"><ul>
+    <li><b>Spatial Transformation test size.</b> The paper says 6K test samples. The released files have 1,000 per split, so small differences are expected if the paper's scores come from the 6K set.</li>
+    <li><b>The paper's AVG columns are not consistent.</b> In Table 1, most are a plain mean of the columns. For Spatial Transformation, 2B Reason-RFT-Zero shows 33.74, which is the mean of the two DS columns only; the mean of all three is 36.54. Visual Counting 2B Reason-RFT shows 61.77; the mean is 61.73. Tables 2 and 3 average differently again (69.33 where Table 1 has 67.58). Compare individual columns first.</li>
+    <li><b>Table 1 and the appendix disagree</b> for three cases, marked in the run list: 2B Reason-RFT-Zero on Spatial Transformation, and 7B zero-shot and Reason-RFT-Zero on Structure Perception.</li>
+    <li><b>Spatial Transformation gives partial credit</b> in the released scoring script: 0.5 for a step with one wrong part, 0.25 when only the function name is right.</li>
+    <li><b>The scoring script does not print everything.</b> For Visual Counting it prints one overall score per file, so the question types and DS-D / DS-M must be grouped from the question IDs. For Structure Perception it prints choice and non-choice only, so the overall score must be combined. For Spatial Transformation, levels must be grouped by number of steps in the answer.</li>
+    <li><b>Runs are not fully deterministic.</b> The script samples at temperature 0.1 (top-p 0.9, top-k 50, up to 768 tokens).</li>
+    <li><b>Hardware.</b> 2B models are 4.4 GB. 7B models are 16.6 GB, so they are split across Kaggle's two T4 GPUs.</li>
+    <li><b>Precision.</b> The checkpoints are stored in bfloat16. T4 GPUs do not support it in vLLM, so runs there use float16, which can change scores slightly.</li>
+  </ul></div>
+
+  <h2>6. Not being reproduced</h2>
+  <div class="panel scroll"><table>
+    <tr><th>Paper result</th><th>Why</th></tr>
+    <tr><td>ANS-SFT and CoT-SFT rows (Tables 1, 7, 10–17)</td><td>No checkpoints found on the authors' page</td></tr>
+    <tr><td>Intermediate training steps (Figures 3, 13, 14; Tables 10–17)</td><td>One checkpoint per model is released</td></tr>
+    <tr><td>Reward variants (Tables 2 and 3)</td><td>Variant checkpoints not found. The baseline rows repeat Table 1</td></tr>
+    <tr><td>Mixed CoT data (Table 5)</td><td>Variant checkpoints not found. The baseline row repeats Table 1</td></tr>
+    <tr><td>Qwen2.5-VL-3B and InternVL3-2B backbones (Table 6)</td><td>Trained checkpoints not found</td></tr>
+    <tr><td>General benchmarks (Table 7)</td><td>Skipped. About 2.7 times as many questions as the three tasks, and the paper does not give its prompts, scoring or which task's checkpoint it used, so a gap would say little</td></tr>
+    <tr><td>GPT-4o, Gemini and other open models (Table 1)</td><td>Not models released by this paper</td></tr>
+  </table></div>
+  <p class="small muted">Paper values: Table 1 for headline numbers, Tables 10–17 for breakdowns (arXiv v3).
+    To update: download <code>results.js</code> from the Kaggle output into this folder and reload. Last updated <span id="upd"></span>.</p>
+</div>
+
+<!-- Written by the Kaggle notebook. Download it and keep it next to this file. -->
+<script src="results.js"></script>
+<script>
+const UPDATED = "2026-12-01";
+
+// ---- Results come from results.js. Entries here override it (for example to mark a run "blocked").
+// Key = run ID shown in the table. Anything missing is "pending".
+// status: "running" | "done" | "blocked". ours: { "<number label>": value }
+// Example: "VC-2B-RFT-ID": { status: "done", ours: { "Overall": 96.5, "addition": 97.0 } }
+const MANUAL = {
+};
+const RESULTS = { ...(window.RRFT_RESULTS || {}), ...MANUAL };
+// ----
+
+const HF = "https://huggingface.co/";
+const METHODS = { ZS: "Zero-shot", ZERO: "Reason-RFT-Zero", RFT: "Reason-RFT" };
+const SIZES = ["2B", "7B"];
+
+const TASKS = {
+  VC: { name: "Visual Counting", repo: "Visual-Counting",
+    what: "Look at a scene of objects, do simple arithmetic, and answer with a number.",
+    ex: "Image + “Subtract all cyan spheres. How many spheres are left?”\nAnswer: 3",
+    tests: "Trained on CLEVR scenes of simple 3D shapes. Tested on vehicles (Super-CLEVR) and on mixed add-and-subtract questions it has not seen.",
+    metric: "Accuracy (%)" },
+  SP: { name: "Structure Perception", repo: "Structure-Perception",
+    what: "Read a geometry figure and answer with an option letter or a number.",
+    ex: "Image + “Given that AB measures 12.0 and CDE forms an equilateral triangle, calculate the perimeter of the shape ABCDE.” A: 79.5, B: 41.0, C: 56.0, D: 46.5\nAnswer: C",
+    tests: "Trained on GeoMath questions. Tested on a different geometry set (Geometry3K).",
+    metric: "Accuracy (%)" },
+  ST: { name: "Spatial Transformation", repo: "Spatial-Transformation",
+    what: "Compare a before and an after image, and list the 1–4 steps that turn one into the other.",
+    ex: "Two images + object list\nAnswer: change_position(1, front), change_shape(2, cylinder)",
+    tests: "Trained with both images from the centre camera. Tested with the after image seen from the left or right.",
+    metric: "Step score (%), with partial credit" }
+};
+
+const SPLITS = {
+  "VC-ID": { task: "VC", short: "ID", name: "CLEVR-Math", kind: "ID", n: 1000, file: "Visual-Counting-id-test-1k.json", script: "clevr-math" },
+  "VC-DS": { task: "VC", short: "DS", name: "Super-CLEVR-Math", kind: "DS", n: 1000, file: "Visual-Counting-ood-test-1k.json", script: "super-clevr", extra: "DS-D: 750 direct · DS-M: 250 mixed" },
+  "SP-ID": { task: "SP", short: "ID", name: "GeoMath", kind: "ID", n: 820, file: "Structure-Perception-id-test-820.json", script: "geomath", extra: "298 choice · 522 non-choice" },
+  "SP-DS": { task: "SP", short: "DS", name: "Geometry3K", kind: "DS", n: 800, file: "Structure-Perception-ood-test-800.json", script: "geometry3k", extra: "400 choice · 400 non-choice" },
+  "ST-ID": { task: "ST", short: "ID", name: "TRANCE (centre)", kind: "ID", n: 1000, file: "Spatial-Transformation-id-test-1k.json", script: "trance", extra: "250 per level (1–4 steps)" },
+  "ST-DSL": { task: "ST", short: "DSL", name: "TRANCE-L (left)", kind: "DS", n: 1000, file: "Spatial-Transformation-ood-left-test-1k.json", script: "trance-left", extra: "250 per level (1–4 steps)" },
+  "ST-DSR": { task: "ST", short: "DSR", name: "TRANCE-R (right)", kind: "DS", n: 1000, file: "Spatial-Transformation-ood-right-test-1k.json", script: "trance-right", extra: "250 per level (1–4 steps)" }
+};
+
+// labels: first `h` are headline numbers, the rest are the breakdown
+const LABELS = {
+  "VC-ID": { h: 1, l: ["Overall", "adversarial", "sub-multi", "addition", "subtraction"] },
+  "VC-DS": { h: 2, l: ["DS-D", "DS-M", "Overall", "addition", "subtraction", "add-sub", "sub-multi"] },
+  "SP-ID": { h: 1, l: ["Overall", "choice", "non-choice"] },
+  "SP-DS": { h: 1, l: ["Overall", "choice", "non-choice"] },
+  "ST-ID": { h: 1, l: ["Overall", "Level 1", "Level 2", "Level 3", "Level 4"] },
+  "ST-DSL": { h: 1, l: ["Overall", "Level 1", "Level 2", "Level 3", "Level 4"] },
+  "ST-DSR": { h: 1, l: ["Overall", "Level 1", "Level 2", "Level 3", "Level 4"] }
+};
+
+const PAPER = {
+  "2B": {
+    ZS: { "VC-ID": [82.40,93.60,84.00,55.60,96.40], "VC-DS": [42.67,0.00,32.00,10.40,54.40,0.00,63.20],
+      "SP-ID": [25.86,35.57,20.31], "SP-DS": [20.63,40.25,1.00],
+      "ST-ID": [3.78,2.10,3.27,4.08,5.68], "ST-DSL": [4.60,2.02,4.73,5.57,6.08], "ST-DSR": [4.67,2.39,4.73,5.59,5.95] },
+    ZERO: { "VC-ID": [98.40,98.40,95.60,99.60,100.00], "VC-DS": [58.00,5.20,44.80,49.60,71.20,5.20,53.20],
+      "SP-ID": [47.68,63.09,38.89], "SP-DS": [32.50,43.25,21.75],
+      "ST-ID": [42.13,46.21,45.01,44.53,42.11], "ST-DSL": [34.07,18.33,34.57,37.94,40.57], "ST-DSR": [33.41,18.28,33.45,37.44,40.34] },
+    RFT: { "VC-ID": [96.80,98.40,92.80,96.80,99.20], "VC-DS": [60.00,28.40,52.10,68.00,67.20,28.40,44.80],
+      "SP-ID": [49.03,60.74,42.34], "SP-DS": [33.13,36.75,29.50],
+      "ST-ID": [74.61,74.10,74.52,76.68,73.12], "ST-DSL": [64.05,53.49,65.72,69.64,67.34], "ST-DSR": [64.08,54.95,66.25,68.32,66.80] }
+  },
+  "7B": {
+    ZS: { "VC-ID": [98.60,99.60,98.40,97.60,98.80], "VC-DS": [54.53,4.80,42.10,46.80,75.20,4.80,41.60],
+      "SP-ID": [43.30,61.07,38.12], "SP-DS": [43.88,45.25,23.00],
+      "ST-ID": [13.53,16.25,16.42,10.96,10.48], "ST-DSL": [12.72,11.71,16.80,11.50,10.85], "ST-DSR": [12.78,13.30,16.08,10.55,11.18] },
+    ZERO: { "VC-ID": [99.40,99.60,98.40,100.00,99.60], "VC-DS": [63.60,21.20,53.00,59.20,86.40,21.20,45.20],
+      "SP-ID": [55.00,69.80,46.55], "SP-DS": [54.75,66.25,43.25],
+      "ST-ID": [67.67,65.63,68.30,69.45,67.30], "ST-DSL": [57.20,46.61,58.22,61.69,62.26], "ST-DSR": [56.15,45.53,58.40,61.81,58.85] },
+    RFT: { "VC-ID": [95.60,96.80,88.40,99.20,98.00], "VC-DS": [56.13,35.60,51.00,62.80,60.80,35.60,44.80],
+      "SP-ID": [59.27,78.52,48.28], "SP-DS": [49.25,59.00,39.50],
+      "ST-ID": [79.97,80.48,79.15,81.97,78.26], "ST-DSL": [59.36,43.68,61.04,64.66,68.05], "ST-DSR": [58.61,45.45,56.34,63.33,69.33] }
+  }
+};
+
+const NOTES = {
+  "ST-2B-ZERO-ID": "Table 16 says 44.47 overall; Table 1 says 42.13. The levels shown are from Table 16.",
+  "ST-2B-ZERO-DSL": "Table 16 says 32.85 overall; Table 1 says 34.07. The levels shown are from Table 16.",
+  "ST-2B-ZERO-DSR": "Table 16 says 32.38 overall; Table 1 says 33.41. The levels shown are from Table 16.",
+  "SP-7B-ZS-ID": "Table 15 says 46.46 overall; Table 1 says 43.30. The breakdown shown is from Table 15.",
+  "SP-7B-ZS-DS": "Table 15 says 34.13 overall; Table 1 says 43.88. The breakdown shown is from Table 15.",
+  "SP-7B-ZERO-ID": "Table 1 matches Table 15's step 1600. The final step (1610) there is 53.79. The breakdown shown is step 1600.",
+  "SP-7B-ZERO-DS": "Table 1 matches Table 15's step 1600. The final step (1610) there is 42.13. The breakdown shown is step 1600."
+};
+
+const repoOf = (task, size, m) => m === "ZS" ? `Qwen/Qwen2-VL-${size}-Instruct`
+  : `tanhuajie2001/Reason-RFT-${m === "ZERO" ? "Zero-" : ""}${TASKS[task].repo}-Qwen2-VL-${size}`;
+
+const RUNS = [];
+for (const task of Object.keys(TASKS)) for (const size of SIZES) for (const m of Object.keys(METHODS))
+  for (const [sid, s] of Object.entries(SPLITS)) if (s.task === task) {
+    const lab = LABELS[sid], vals = PAPER[size][m][sid];
+    RUNS.push({ id: `${task}-${size}-${m}-${s.short}`, task, size, m, bench: s.name, kind: s.kind, repo: repoOf(task, size, m),
+      parts: lab.l.map((l, i) => ({ l, p: vals[i], head: i < lab.h })) });
+  }
+RUNS.forEach(r => { const x = RESULTS[r.id] || {}; r.status = x.status || "pending"; r.ours = x.ours || {}; });
+
+const $ = id => document.getElementById(id);
+const f2 = v => v == null ? "—" : v.toFixed(2);
+const diff = (o, p) => o == null ? "—" : (o - p >= 0 ? "+" : "−") + Math.abs(o - p).toFixed(2);
+const link = r => r ? `<a href="${HF + r}">${r.split("/")[1]}</a>` : "Checkpoint not stated in paper";
+
+// header
+const ST = ["pending", "running", "done", "blocked"], cnt = s => RUNS.filter(r => r.status === s).length;
+const numbers = RUNS.reduce((a, r) => a + r.parts.length, 0);
+$("cards").innerHTML = `<div class="card"><b>${RUNS.length}</b>runs</div><div class="card"><b>${numbers}</b>paper numbers</div>` +
+  ST.map(s => `<div class="card"><b>${cnt(s)}</b>${s}</div>`).join("");
+$("bar").innerHTML = ["done", "running", "blocked"].map(s => `<i style="width:${100 * cnt(s) / RUNS.length}%;background:var(--${s})"></i>`).join("");
+$("upd").textContent = UPDATED;
+
+$("tasks").innerHTML = Object.values(TASKS).map(t => `<div class="panel"><h3>${t.name}</h3>${t.what}
+  <div class="ex">${t.ex}</div><div class="small"><b>What it tests:</b> ${t.tests}<br><b>Metric:</b> ${t.metric}</div></div>`).join("");
+
+$("bench").innerHTML = `<tr><th>Task</th><th>Benchmark</th><th>Type</th><th class="n">Questions</th><th>Test file</th><th>Name in eval script</th></tr>` +
+  Object.values(SPLITS).map(s => `<tr><td>${TASKS[s.task].name}</td><td>${s.name}${s.extra ? `<div class="small muted">${s.extra}</div>` : ""}</td>
+  <td>${s.kind === "ID" ? "In-domain" : "Domain-shift"}</td><td class="n">${s.n.toLocaleString("en-US")}</td><td><code>${s.file}</code></td><td><code>${s.script}</code></td></tr>`).join("");
+
+$("models").innerHTML = `<tr><th>Used for</th><th>Method</th><th>2B model (4.4 GB)</th><th>7B model (16.6 GB)</th></tr>` +
+  `<tr><td>All tasks</td><td>Zero-shot<div class="small muted">Base model by Qwen</div></td>${SIZES.map(s => `<td>${link(repoOf("VC", s, "ZS"))}</td>`).join("")}</tr>` +
+  Object.keys(TASKS).map(t => ["ZERO", "RFT"].map(m => `<tr><td>${TASKS[t].name}</td><td>${METHODS[m]}</td>${SIZES.map(s => `<td>${link(repoOf(t, s, m))}</td>`).join("")}</tr>`).join("")).join("");
+
+function runRow(r) {
+  const head = r.parts.filter(p => p.head), sub = r.parts.filter(p => !p.head);
+  const cell = fn => head.map(p => `<div>${fn(p)}</div>`).join("");
+  const name = p => head.length > 1 ? `<span class="muted small">${p.l}</span> ` : "";
+  const det = sub.length ? `<details><summary>${sub.length} more numbers</summary><table><tr><th></th><th class="n">Paper</th><th class="n">Ours</th><th class="n">Diff</th></tr>` +
+    sub.map(p => `<tr><td>${p.l}</td><td class="n">${f2(p.p)}</td><td class="n">${f2(r.ours[p.l])}</td><td class="n">${diff(r.ours[p.l], p.p)}</td></tr>`).join("") + `</table></details>` : "";
+  return `<tr><td><code>${r.id}</code></td><td>${METHODS[r.m]}<div class="small">${link(r.repo)}</div></td>
+    <td>${r.bench}${r.kind ? ` <span class="muted small">${r.kind}</span>` : ""}${det}${NOTES[r.id] ? `<div class="note">${NOTES[r.id]}</div>` : ""}</td>
+    <td class="n">${cell(p => name(p) + f2(p.p))}</td><td class="n">${cell(p => f2(r.ours[p.l]))}</td><td class="n">${cell(p => diff(r.ours[p.l], p.p))}</td>
+    <td><span class="chip ${r.status}">${r.status}</span></td></tr>`;
+}
+function render() {
+  const fs = $("fSize").value, fm = $("fMethod").value, ft = $("fStatus").value;
+  const ok = r => (!fs || r.size === fs) && (!fm || r.m === fm) && (!ft || r.status === ft);
+  const out = Object.keys(TASKS).map(t => {
+    const all = RUNS.filter(r => r.task === t), rows = all.filter(ok);
+    if (!rows.length) return "";
+    return `<h3>${TASKS[t].name} <span class="muted small">${all.filter(r => r.status === "done").length} of ${all.length} done</span></h3>
+      <div class="panel scroll" style="margin-top:8px"><table><tr><th>Run ID</th><th>Model</th><th>Benchmark</th><th class="n">Paper</th><th class="n">Ours</th><th class="n">Diff</th><th>Status</th></tr>` +
+      SIZES.map(s => { const x = rows.filter(r => r.size === s); return x.length ? `<tr class="group"><td colspan="7">Qwen2-VL-${s}</td></tr>` + x.map(runRow).join("") : ""; }).join("") + `</table></div>`;
+  }).join("");
+  $("runs").innerHTML = out || `<p class="muted">No runs match these filters.</p>`;
+}
+// ---- main results table: one pair of rows (paper, ours) per method, one column per headline number
+const COLS = [ // benchmark, number label, column title, first column of a task
+  ["VC-ID", "Overall", "ID", true], ["VC-DS", "DS-D", "DS-D"], ["VC-DS", "DS-M", "DS-M"], ["VC", "AVG", "AVG"],
+  ["SP-ID", "Overall", "ID", true], ["SP-DS", "Overall", "DS"], ["SP", "AVG", "AVG"],
+  ["ST-ID", "Overall", "ID", true], ["ST-DSL", "Overall", "DS-L"], ["ST-DSR", "Overall", "DS-R"], ["ST", "AVG", "AVG"]
+];
+// AVG as printed in the paper's Table 1. Ours is the plain mean of the task's columns.
+const PAPER_AVG = {
+  "2B": { ZS: { VC: 41.69, SP: 23.25, ST: 4.35 }, ZERO: { VC: 53.87, SP: 40.09, ST: 33.74 }, RFT: { VC: 61.77, SP: 41.08, ST: 67.58 } },
+  "7B": { ZS: { VC: 52.64, SP: 43.59, ST: 13.01 }, ZERO: { VC: 61.40, SP: 54.88, ST: 60.34 }, RFT: { VC: 62.44, SP: 54.26, ST: 65.98 } }
+};
+const AVG_NOT_MEAN = "2B-ZERO-ST"; // printed value is the mean of DS-L and DS-R only, so our difference uses the mean of all three
+const isAvg = c => c[1] === "AVG", taskOf = c => c[0].split("-")[0];
+const FAR = 2; // points from the paper that count as a large gap
+const mean = (size, m, task, key) => {
+  const v = COLS.filter(c => !isAvg(c) && taskOf(c) === task).map(c => value(size, m, c, key));
+  return v.some(x => x == null) ? null : Number((v.reduce((a, b) => a + b, 0) / v.length).toFixed(2));
+};
+const value = (size, m, col, key) => {
+  if (isAvg(col)) return key === "paper" ? PAPER_AVG[size][m][col[0]] : mean(size, m, col[0], key);
+  const s = SPLITS[col[0]], r = RUNS.find(x => x.id === `${s.task}-${size}-${m}-${s.short}`);
+  const part = r.parts.find(x => x.l === col[1]);
+  return key === "paper" ? part.p : r.ours[part.l];
+};
+function mainTable() {
+  const methods = Object.keys(METHODS), gap = c => c[3] ? "gap" : isAvg(c) ? "avg" : "";
+  const tasks = Object.keys(TASKS).map(t => [t, COLS.filter(c => taskOf(c) === t).length]);
+  let html = `<thead><tr><th rowspan="3" class="l">Method</th><th rowspan="3"></th>` +
+    tasks.map(([t, n]) => `<th class="rule gap" colspan="${n}">${TASKS[t].name}</th>`).join("") + `</tr><tr class="sub">` +
+    tasks.map(([t]) => Object.entries(SPLITS).filter(([, s]) => s.task === t).map(([id, s]) => {
+      const cs = COLS.filter(c => c[0] === id); return `<th class="${gap(cs[0])}" colspan="${cs.length}">${s.name}</th>`; }).join("") +
+      `<th class="avg" rowspan="2">AVG</th>`).join("") +
+    `</tr><tr class="last">` + COLS.filter(c => !isAvg(c)).map(c => `<th class="${gap(c)}">${c[2]}</th>`).join("") + `</tr></thead><tbody>`;
+  SIZES.forEach((size, k) => {
+    html += `<tr class="size"><td colspan="${COLS.length + 2}">Qwen2-VL-${size}</td></tr>`;
+    const best = (c, key) => Math.max(...methods.map(m => value(size, m, c, key) ?? -1));
+    const num = (v, c, key) => v != null && v === best(c, key) ? `<b class="best">${f2(v)}</b>` : f2(v);
+    methods.forEach((m, i) => {
+      const end = i === methods.length - 1 ? "final" : "end";
+      html += `<tr class="p"><td class="l ${end}" rowspan="2">${METHODS[m]}</td><td class="l">Paper</td>` +
+        COLS.map(c => `<td class="${gap(c)}">${num(value(size, m, c, "paper"), c, "paper")}${isAvg(c) && `${size}-${m}-${c[0]}` === AVG_NOT_MEAN ? "†" : ""}</td>`).join("") + `</tr>`;
+      html += `<tr class="o ${end}"><td class="l">Ours</td>` + COLS.map(c => {
+        const odd = isAvg(c) && `${size}-${m}-${c[0]}` === AVG_NOT_MEAN;
+        const p = odd ? mean(size, m, c[0], "paper") : value(size, m, c, "paper"), o = value(size, m, c, "ours");
+        const far = o != null && Math.abs(o - p) > FAR ? " far" : "";
+        return `<td class="${gap(c)}">${num(o, c, "ours")}<span class="d${far}">${diff(o, p)}${odd ? "†" : ""}</span></td>`;
+      }).join("") + `</tr>`;
+    });
+  });
+  $("main").innerHTML = html + `</tbody>`;
+}
+mainTable();
+
+["fSize", "fMethod", "fStatus"].forEach(i => $(i).onchange = render);
+render();
+</script>
+</body>
+</html>

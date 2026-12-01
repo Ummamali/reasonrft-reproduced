@@ -1,0 +1,1 @@
+{"repo": "tanhuajie2001/Reason-RFT-Zero-Spatial-Transformation-Qwen2-VL-7B", "revision": "bbc81bf7ad0a54dbf23067050699e82e7eea2a70", "backend": "vllm", "dtype": "float16", "tensor_parallel": 2}

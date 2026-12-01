@@ -1,0 +1,1 @@
+{"repo": "Qwen/Qwen2-VL-2B-Instruct", "revision": "1860c46f12b7449d0f5b426a7474ab715342bc65", "backend": "vllm", "dtype": "float16", "tensor_parallel": 1}
