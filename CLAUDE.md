@@ -35,7 +35,7 @@ University GenAI course project: reproduce the results of a published paper.
 - `run.py` and `rrft/`: the code. `README.md` explains every file.
 - `reason_rft_code.zip`: upload as Kaggle dataset `reason-rft-code`. After editing code, rebuild it:
   `python -m zipfile -c reason_rft_code.zip run.py rrft`
-- `old_single_file/`: the earlier one-notebook version. The finished core run used it.
+- The finished core run used an earlier one-notebook version of the code.
   Keep run IDs and output files the same so its results stay usable.
 - The simplified `rrft/` code has not finished a full run with the real models.
 - Output: `reason_rft_out/` (downloaded from Kaggle). A copy of its `results.js` is next to the tracker.

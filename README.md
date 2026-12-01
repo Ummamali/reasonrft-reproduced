@@ -72,5 +72,3 @@ After editing any `.py` file, rebuild the zip from this folder and upload a new 
 ```
 python -m zipfile -c reason_rft_code.zip run.py rrft
 ```
-
-`old_single_file/` is the earlier version, with everything in one notebook. Its results work with this code.
