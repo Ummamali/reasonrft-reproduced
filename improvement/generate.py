@@ -1,9 +1,11 @@
 """Ask the model. Two 2B processes run side by side, each doing half of the passes. 7B uses both GPUs."""
+import json
+import shutil
 import subprocess
 import sys
 import time
 
-from reason_rft.config import MAX_NEW_TOKENS, ROOT, TOP_K, TOP_P
+from reason_rft.config import MAX_NEW_TOKENS, ROOT, TOP_K, TOP_P, WORK
 from reason_rft.download import model_folder
 from reason_rft.environment import clean_env
 from reason_rft.gpu import check_gpus, gpus_needed, pick_dtype
@@ -15,6 +17,28 @@ from .settings import LIMITS, PASSES, RESULTS, find_run, in_split
 from .views import view_file
 
 
+def large_image_folder(job):
+    return WORK / "models_large_images" / model_folder(job["model"]).name
+
+
+def make_large_image_folder(job):
+    """A copy of the model that allows larger images. The weights are linked, not copied.
+
+    The trained checkpoints store max_pixels 480000. vLLM would resize images with that value but count their tokens
+    with ours, and stop with an error. So the stored value has to be ours too.
+    """
+    source, target = model_folder(job["model"]), large_image_folder(job)
+    shutil.rmtree(target, ignore_errors=True)
+    target.mkdir(parents=True)
+    for file in source.iterdir():
+        if file.is_file() and file.name != "preprocessor_config.json":
+            (target / file.name).symlink_to(file.resolve())
+    settings = json.loads((source / "preprocessor_config.json").read_text(encoding="utf-8"))
+    settings["max_pixels"] = LIMITS["pixels"]
+    settings["size"] = {"shortest_edge": settings["min_pixels"], "longest_edge": LIMITS["pixels"]}
+    (target / "preprocessor_config.json").write_text(json.dumps(settings, indent=1), encoding="utf-8")
+
+
 def generate(run_id, split):
     """Start one worker per GPU (2B) or one worker on both GPUs (7B), and wait for them."""
     gpus = check_gpus("vllm")
@@ -23,6 +47,7 @@ def generate(run_id, split):
     n = gpus_needed(job["size"], gpus)
     if not n:
         sys.exit("This model does not fit on this machine. On Kaggle choose GPU T4 x2.")
+    make_large_image_folder(job)
     groups = [[g["id"] for g in gpus[k:k + n]] for k in range(0, len(gpus) - n + 1, n)]
 
     logs = RESULTS / "logs"
@@ -69,7 +94,10 @@ def worker(run_id, split, part, parts, gpus, dtype):
 
     from reason_rft.models import VLLMModel
     from vllm import SamplingParams
-    model = VLLMModel(str(model_folder(job["model"])), dtype, gpus, LIMITS)
+    model = VLLMModel(str(large_image_folder(job)), dtype, gpus, LIMITS)
+    stored = model.processor.image_processor.max_pixels
+    if stored != LIMITS["pixels"]:
+        sys.exit(f"The model would shrink images to {stored} pixels, so the zoom views would not be real.")
     for name, file, left in remaining:
         view, temperature, seed = PASSES[name]
         model.sampling = SamplingParams(temperature=temperature, top_p=TOP_P, top_k=TOP_K,
