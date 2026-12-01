@@ -1,5 +1,5 @@
 """Make changed copies of an image. None of the changes alters how many objects there are."""
-from .settings import PASSES, VIEW_FOLDER
+from .settings import PASSES, VIEW_FOLDER, passes_for
 
 
 def make_view(image, view):
@@ -20,10 +20,10 @@ def view_file(file, view):
     return VIEW_FOLDER / view / f"{file.parent.name}_{file.stem}.png"
 
 
-def make_views(questions):
-    """Save every view of every image. Returns the size of the largest original, in pixels."""
+def make_views(questions, split):
+    """Save the views this split needs. Returns the size of the largest original, in pixels."""
     from PIL import Image
-    views = {view for view, _, _ in PASSES.values()} - {"original"}
+    views = {PASSES[name][0] for name in passes_for(split)} - {"original"}
     largest = 0
     for q in questions:
         for file in q["images"]:

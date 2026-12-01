@@ -30,6 +30,14 @@ VIEWS = ["original", "mirror", "zoom15", "zoom20", "bright"]
 SAME_IMAGE_LOW = ["original", "low1", "low2", "low3", "low4"]
 SAME_IMAGE_HIGH = ["high0", "high1", "high2", "high3", "high4"]
 
+# Chosen on the pilot, before looking at the test questions: 5 answers on the same image at T=0.7, majority vote.
+FINAL_PASSES = ["original"] + SAME_IMAGE_HIGH
+
+
+def passes_for(split):
+    """The pilot compares everything. The test only runs the final method and the single-answer baseline."""
+    return FINAL_PASSES if split == "test" else list(PASSES)
+
 
 def find_run(run_id):
     """The job and the benchmark of a run ID such as VC-2B-RFT-DS."""
@@ -45,6 +53,4 @@ def in_split(i, split):
         return i % 125 == 0
     if split == "pilot":
         return i % 5 == 0
-    if split == "test":
-        return i % 5 != 0
-    return True  # all
+    return i % 5 != 0  # test

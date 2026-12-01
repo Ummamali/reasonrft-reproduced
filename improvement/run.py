@@ -20,7 +20,7 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("step", choices=["prepare", "generate", "report", "worker"])
     p.add_argument("--run", required=True, help="for example VC-2B-RFT-DS")
-    p.add_argument("--split", default="pilot", choices=["smoke", "pilot", "test", "all"])
+    p.add_argument("--split", default="pilot", choices=["smoke", "pilot", "test"])
     p.add_argument("--part", type=int, default=0)
     p.add_argument("--parts", type=int, default=1)
     p.add_argument("--gpus", type=int, default=1)
@@ -35,7 +35,7 @@ def main():
         OUT.mkdir(parents=True, exist_ok=True)
         prepare(["core"])
         questions = [q for q in core_questions(benchmark, job["method"]) if in_split(q["i"], o.split)]
-        largest = make_views(questions)
+        largest = make_views(questions, o.split)
         print(f"Views ready for {len(questions)} questions. Largest original image: {largest} pixels.")
         if largest > 480000:
             print("WARNING: the reproduction shrank images above 480000 pixels, so 'original' is not the same here.")

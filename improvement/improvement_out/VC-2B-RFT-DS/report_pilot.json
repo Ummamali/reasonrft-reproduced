@@ -1,0 +1,101 @@
+{
+ "run": "VC-2B-RFT-DS",
+ "split": "pilot",
+ "questions": 200,
+ "methods": [
+  {
+   "method": "Single answer (baseline)",
+   "Overall": 53.0,
+   "DS-D": 63.33,
+   "DS-M": 22.0,
+   "fixed": 0,
+   "broken": 0,
+   "p": 1.0
+  },
+  {
+   "method": "Loop rejection only",
+   "Overall": 53.0,
+   "DS-D": 63.33,
+   "DS-M": 22.0,
+   "fixed": 0,
+   "broken": 0,
+   "p": 1.0
+  },
+  {
+   "method": "Same image 5 times, T=0.1, vote",
+   "Overall": 52.5,
+   "DS-D": 63.33,
+   "DS-M": 20.0,
+   "fixed": 5,
+   "broken": 6,
+   "p": 1.0
+  },
+  {
+   "method": "Same image 5 times, T=0.7, vote",
+   "Overall": 57.5,
+   "DS-D": 66.0,
+   "DS-M": 32.0,
+   "fixed": 21,
+   "broken": 12,
+   "p": 0.1628
+  },
+  {
+   "method": "5 views, vote (ours)",
+   "Overall": 53.5,
+   "DS-D": 62.67,
+   "DS-M": 26.0,
+   "fixed": 9,
+   "broken": 8,
+   "p": 1.0
+  }
+ ],
+ "ours against": {
+  "Same image 5 times, T=0.1, vote": {
+   "ours better": 11,
+   "ours worse": 9,
+   "p": 0.8238
+  },
+  "Same image 5 times, T=0.7, vote": {
+   "ours better": 12,
+   "ours worse": 20,
+   "p": 0.2153
+  }
+ },
+ "views alone": {
+  "original": {
+   "Overall": 53.0,
+   "DS-D": 63.33,
+   "DS-M": 22.0,
+   "no answer": 1
+  },
+  "mirror": {
+   "Overall": 51.5,
+   "DS-D": 58.67,
+   "DS-M": 30.0,
+   "no answer": 1
+  },
+  "zoom15": {
+   "Overall": 49.5,
+   "DS-D": 56.67,
+   "DS-M": 28.0,
+   "no answer": 1
+  },
+  "zoom20": {
+   "Overall": 48.0,
+   "DS-D": 55.33,
+   "DS-M": 26.0,
+   "no answer": 2
+  },
+  "bright": {
+   "Overall": 53.5,
+   "DS-D": 64.67,
+   "DS-M": 20.0,
+   "no answer": 3
+  }
+ },
+ "upper limit": {
+  "Overall": 72.5,
+  "DS-D": 79.33,
+  "DS-M": 52.0
+ }
+}

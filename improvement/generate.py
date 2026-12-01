@@ -13,7 +13,7 @@ from reason_rft.predictions import read_predictions, write_predictions
 from reason_rft.questions import core_questions
 from reason_rft.run_job import answer_questions
 
-from .settings import LIMITS, PASSES, RESULTS, find_run, in_split
+from .settings import LIMITS, PASSES, RESULTS, find_run, in_split, passes_for
 from .views import view_file
 
 
@@ -80,7 +80,7 @@ def worker(run_id, split, part, parts, gpus, dtype):
     folder.mkdir(parents=True, exist_ok=True)
 
     remaining = []
-    for name in list(PASSES)[part::parts]:
+    for name in passes_for(split)[part::parts]:
         file = folder / f"{name}.jsonl"
         done = read_predictions(file)
         if done:

@@ -2,32 +2,33 @@
 
 An inference-time improvement for Reason-RFT. No training, and the reproduction code in `reason_rft/` is not changed.
 
-## The idea
+## The first idea
 
 On VC-DS, about 70% of Reason-RFT's wrong counts are off by exactly one, and some replies loop and never give an answer.
 So the same model sees 5 versions of each image that contain the same objects: original, mirrored, 1.5x, 2x and brighter.
 Replies that loop or never finish are thrown away, and the most common answer wins.
 Mirroring is safe because no Visual Counting question mentions left, right, front or behind.
 
-## What is compared
+## Pilot result (200 questions, VC-2B-RFT-DS)
 
-| Method | Question it answers |
-|---|---|
-| Single answer | The baseline, same settings as the reproduction |
-| Loop rejection only | How much comes from replacing looping replies? |
-| Same image 5 times, T=0.1, vote | Does asking again help? |
-| Same image 5 times, T=0.7, vote | Does plain self-consistency help? |
-| **5 views, vote (ours)** | Does seeing the scene differently help more than that? |
+| Method | Overall | Fixed / broken against single | p |
+|---|---|---|---|
+| Single answer | 53.0 | | |
+| 5 views, vote | 53.5 | 9 / 8 | 1.00 |
+| Same image 5 times, T=0.1, vote | 52.5 | 5 / 6 | 1.00 |
+| Same image 5 times, T=0.7, vote | 57.5 | 21 / 12 | 0.16 |
 
-It is an improvement only if **ours beats both same-image votes**. Beating the single answer alone is not enough.
-`fixed` and `broken` count questions that changed against the baseline. `p` is a two-sided sign test.
+Multi-view voting did not help, so it is a negative result. The enlarged views score 49.5 and 48.0 alone, and most
+wrong counts of the original view are too low (68 against 25), an error all views share.
 
-## Rules that keep it fair
+## Final test, decided before running it
 
-- The 5 views, the temperatures and the voting rule are fixed in `settings.py` before looking at results.
-- Pilot: every 5th question (200). If something has to be changed, use only the pilot to decide.
-- Test: the other 800. Run `all` once at the end and report the `test` numbers.
-- The pilot and test images come from the same dataset, so this shows no more than performance on VC-DS.
+- **Method:** 5 answers on the original image at T=0.7, majority vote.
+- **Baseline:** one answer at T=0.1, as in the reproduction.
+- **Data:** the 800 VC-DS questions that were not in the pilot, run once.
+- **Main comparison:** overall score, with the two-sided sign test. p below 0.05 counts as a real difference.
+- **Second question:** are answers more often right when all 5 agree? In the pilot: 79% right when all 5 agreed,
+  about 44% when 3 or 4 did.
 
 ## Files
 

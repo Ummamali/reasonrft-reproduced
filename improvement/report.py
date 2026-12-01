@@ -13,7 +13,7 @@ from reason_rft.predictions import read_predictions
 from reason_rft.questions import core_questions
 from reason_rft.scoring import author_scorer, percent
 
-from .settings import PASSES, RESULTS, SAME_IMAGE_HIGH, SAME_IMAGE_LOW, VIEWS, find_run, in_split
+from .settings import RESULTS, SAME_IMAGE_HIGH, SAME_IMAGE_LOW, VIEWS, find_run, in_split, passes_for
 
 
 # ---------------------------------------------------------------- combining answers
@@ -51,13 +51,14 @@ def vote(records):
 
 
 BASELINE = "Single answer (baseline)"
-OURS = "5 views, vote (ours)"
+VIEW_VOTE = "5 views, vote"
+FINAL = "Same image 5 times, T=0.7, vote"
 COMBINATIONS = {  # name: (passes, how to combine them)
     BASELINE: (["original"], only),
     "Loop rejection only": (VIEWS, first_finished),
     "Same image 5 times, T=0.1, vote": (SAME_IMAGE_LOW, vote),
-    "Same image 5 times, T=0.7, vote": (SAME_IMAGE_HIGH, vote),
-    OURS: (VIEWS, vote),
+    FINAL: (SAME_IMAGE_HIGH, vote),
+    VIEW_VOTE: (VIEWS, vote),
 }
 
 
@@ -81,7 +82,7 @@ def scores(points, questions, benchmark):
 
 def report(run_id, split):
     job, benchmark = find_run(run_id)
-    preds = {name: read_predictions(RESULTS / run_id / f"{name}.jsonl") for name in PASSES}
+    preds = {name: read_predictions(RESULTS / run_id / f"{name}.jsonl") for name in passes_for(split)}
     questions = [q for q in core_questions(benchmark, job["method"]) if in_split(q["i"], split)]
     missing = {name: sum(q["i"] not in p for q in questions) for name, p in preds.items()}
     missing = {name: n for name, n in missing.items() if n}
@@ -99,8 +100,9 @@ def report(run_id, split):
     def points_of(passes, combine):
         return {q["i"]: point(q, combine([preds[name][q["i"]] for name in passes])) for q in questions}
 
-    results = {name: points_of(passes, combine) for name, (passes, combine) in COMBINATIONS.items()}
-    singles = {name: points_of([name], only) for name in VIEWS}
+    results = {name: points_of(passes, combine) for name, (passes, combine) in COMBINATIONS.items()
+               if all(p in preds for p in passes)}
+    singles = {name: points_of([name], only) for name in preds}
 
     print(f"\n{run_id}, {split} questions: {len(questions)}")
     rows = []
@@ -112,26 +114,35 @@ def report(run_id, split):
         rows.append(row)
         print("  " + " | ".join([f"{name:34}"] + [f"{k} {v}" for k, v in row.items() if k != "method"]))
 
-    print("  Ours against the other votes (the fair comparison):")
     against = {}
-    for name in ("Same image 5 times, T=0.1, vote", "Same image 5 times, T=0.7, vote"):
-        better = sum(results[OURS][i] > results[name][i] for i in results[OURS])
-        worse = sum(results[OURS][i] < results[name][i] for i in results[OURS])
-        against[name] = {"ours better": better, "ours worse": worse, "p": round(sign_test(better, worse), 4)}
-        print(f"    {name}: ours better {better}, worse {worse}, p {against[name]['p']}")
+    if VIEW_VOTE in results:
+        print("  5 views against the same-image votes:")
+        for name in ("Same image 5 times, T=0.1, vote", FINAL):
+            better = sum(results[VIEW_VOTE][i] > results[name][i] for i in results[name])
+            worse = sum(results[VIEW_VOTE][i] < results[name][i] for i in results[name])
+            against[name] = {"better": better, "worse": worse, "p": round(sign_test(better, worse), 4)}
+            print(f"    {name}: 5 views better {better}, worse {worse}, p {against[name]['p']}")
 
-    print("  Each view alone:")
+    print("  Each pass alone:")
     alone = {}
-    for name in VIEWS:
+    for name in preds:
         unfinished = sum(final_answer(preds[name][q["i"]]) is None for q in questions)
         alone[name] = {**scores(singles[name], questions, benchmark), "no answer": unfinished}
         print(f"    {name:10} {alone[name]}")
-    best = {q["i"]: max(singles[name][q["i"]] for name in VIEWS) for q in questions}
-    print("  Upper limit (at least one view is right):", scores(best, questions, benchmark))
+
+    print(f"  How many of the 5 answers agree ({FINAL}):")
+    by_agreement = {}
+    for q in questions:
+        answers = [final_answer(preds[name][q["i"]]) for name in SAME_IMAGE_HIGH]
+        counts = Counter(x for x in answers if x is not None)
+        by_agreement.setdefault(max(counts.values(), default=0), []).append(results[FINAL][q["i"]])
+    agreement = {k: {"questions": len(v), "right": percent(v)} for k, v in sorted(by_agreement.items())}
+    for k, row in agreement.items():
+        print(f"    {k} of 5: {row}")
 
     folder = RESULTS / run_id
-    data = {"run": run_id, "split": split, "questions": len(questions), "methods": rows, "ours against": against,
-            "views alone": alone, "upper limit": scores(best, questions, benchmark)}
+    data = {"run": run_id, "split": split, "questions": len(questions), "methods": rows, "5 views against": against,
+            "passes alone": alone, "agreement": agreement}
     (folder / f"report_{split}.json").write_text(json.dumps(data, indent=1), encoding="utf-8")
     with (folder / f"report_{split}.csv").open("w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=list(rows[0]))
