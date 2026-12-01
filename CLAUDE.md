@@ -31,13 +31,14 @@ University GenAI course project: reproduce the results of a published paper.
 - This PC cannot run them: Intel HD Graphics 520, about 24 GB RAM, no NVIDIA GPU found.
 
 ## Evaluation code
-- `reason_rft.ipynb`: short notebook, one cell per step. Needs the code dataset as a Kaggle input.
-- `run.py` and `rrft/`: the code. `README.md` explains every file.
-- `reason_rft_code.zip`: upload as Kaggle dataset `reason-rft-code`. After editing code, rebuild it:
-  `python -m zipfile -c reason_rft_code.zip run.py rrft`
+- Repository: https://github.com/Ummamali/reasonrft-reproduced (public).
+- Workflow: every notebook meant for Kaggle or Colab sits in the project root and clones the repository.
+  Its helper code lives in a folder with the same name as the notebook. Changes must be pushed before they can run.
+- `reason_rft.ipynb` and `reason_rft/`: the reproduction. `README.md` explains every file.
+- `improvement.ipynb` and `improvement/`: multi-view voting for Visual Counting. Uses `reason_rft/`.
 - The finished core run used an earlier one-notebook version of the code.
   Keep run IDs and output files the same so its results stay usable.
-- The simplified `rrft/` code has not finished a full run with the real models.
+- The current `reason_rft/` code has not finished a full run with the real models.
 - Output: `reason_rft_out/` (downloaded from Kaggle). A copy of its `results.js` is next to the tracker.
 
 ## Rules for Claude

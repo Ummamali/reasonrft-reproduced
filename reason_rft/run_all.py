@@ -3,7 +3,7 @@ import subprocess
 import sys
 import time
 
-from .config import LOGS, RUN_PY, select_jobs
+from .config import LOGS, ROOT, select_jobs
 from .environment import clean_env
 from .gpu import check_gpus, gpus_needed, pick_dtype
 from .predictions import job_complete, restore_previous_session
@@ -77,15 +77,15 @@ def run_jobs(waiting, gpus, backend, dtype, deadline):
 
 
 def job_command(job_id, backend, dtype, n_gpus, *extra):
-    """The command that runs one job: run.py job ..."""
-    return [sys.executable, str(RUN_PY), "job", job_id, "--backend", backend, "--dtype", dtype,
+    """The command that runs one job. Start it from the ROOT folder."""
+    return [sys.executable, "-m", "reason_rft.run", "job", job_id, "--backend", backend, "--dtype", dtype,
             "--gpus", str(n_gpus), *extra]
 
 
 def start_job(job, backend, dtype, gpu_ids, deadline):
     command = job_command(job["id"], backend, dtype, len(gpu_ids), "--deadline", str(deadline))
     log = open(LOGS / f"{job['id']}.log", "w")
-    process = subprocess.Popen(command, stdout=log, stderr=subprocess.STDOUT,
+    process = subprocess.Popen(command, stdout=log, stderr=subprocess.STDOUT, cwd=ROOT,
                                env=clean_env(CUDA_VISIBLE_DEVICES=",".join(gpu_ids)))
     print(f"[{now()}] start {job['id']} on GPU {','.join(gpu_ids)}", flush=True)
     return {"id": job["id"], "process": process, "gpu_ids": gpu_ids, "started": time.time()}

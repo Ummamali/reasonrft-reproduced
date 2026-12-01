@@ -1,5 +1,5 @@
 """What is run and how the questions are split. Read this file first."""
-from rrft.config import JOBS, OUT, WORK
+from reason_rft.config import JOBS, OUT, WORK
 
 VIEW_FOLDER = WORK / "views"              # temporary: changed copies of the images
 RESULTS = OUT.parent / "improvement_out"  # kept: answers and the report

@@ -5,7 +5,7 @@ from pathlib import Path
 # ---------------------------------------------------------------- folders
 WORK = Path(os.environ.get("RRFT_WORK", "/tmp/reason_rft"))  # temporary: models, data, environment
 _base = next((p for p in ("/kaggle/working", "/content") if os.path.isdir(p)), ".")
-OUT = Path(os.environ.get("RRFT_OUT", f"{_base}/reason_rft_out"))  # kept: predictions and results
+OUT = Path(os.environ.get("RRFT_OUT", f"{_base}/reason_rft_out")).resolve()  # kept: predictions and results
 DATA = WORK / "data"
 AUTHORS = WORK / "authors"  # files from the authors' repository
 PREDS = OUT / "preds"
@@ -13,7 +13,7 @@ LOGS = OUT / "logs"
 META = OUT / "meta"
 SMOKE = WORK / "smoke"
 VENV_PY = WORK / "venv" / "bin" / "python"
-RUN_PY = Path(__file__).resolve().parent.parent / "run.py"
+ROOT = Path(__file__).resolve().parent.parent  # the cloned repository
 
 # ---------------------------------------------------------------- authors' code (fixed version)
 AUTHOR_REPO = "tanhuajie/Reason-RFT"

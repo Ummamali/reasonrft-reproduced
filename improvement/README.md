@@ -1,6 +1,6 @@
 # Multi-view voting for Visual Counting
 
-An inference-time improvement for Reason-RFT. No training, and the reproduction code in `rrft/` is not changed.
+An inference-time improvement for Reason-RFT. No training, and the reproduction code in `reason_rft/` is not changed.
 
 ## The idea
 
@@ -33,12 +33,9 @@ It is an improvement only if **ours beats both same-image votes**. Beating the s
 
 | File | What it does |
 |---|---|
-| `improvement.ipynb` | The Kaggle notebook |
+| `../improvement.ipynb` | The notebook for Kaggle or Colab |
 | `settings.py` | Passes, views, splits. Read this first |
 | `views.py` | Makes the changed images |
 | `generate.py` | Asks the model |
 | `report.py` | Votes, scores and compares. Needs no GPU |
 | `run.py` | Entry point for the notebook |
-| `improvement_code.zip` | Upload this to Kaggle. Contains these files and `rrft/` |
-
-After editing code here or in `rrft/`, rebuild the zip: `python improvement/build_zip.py`

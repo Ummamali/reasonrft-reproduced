@@ -3,13 +3,13 @@ import subprocess
 import sys
 import time
 
-from rrft.config import MAX_NEW_TOKENS, TOP_K, TOP_P
-from rrft.download import model_folder
-from rrft.environment import clean_env
-from rrft.gpu import check_gpus, gpus_needed, pick_dtype
-from rrft.predictions import read_predictions, write_predictions
-from rrft.questions import core_questions
-from rrft.run_job import answer_questions
+from reason_rft.config import MAX_NEW_TOKENS, ROOT, TOP_K, TOP_P
+from reason_rft.download import model_folder
+from reason_rft.environment import clean_env
+from reason_rft.gpu import check_gpus, gpus_needed, pick_dtype
+from reason_rft.predictions import read_predictions, write_predictions
+from reason_rft.questions import core_questions
+from reason_rft.run_job import answer_questions
 
 from .settings import LIMITS, PASSES, RESULTS, find_run, in_split
 from .views import view_file
@@ -32,7 +32,7 @@ def generate(run_id, split):
         command = [sys.executable, "-m", "improvement.run", "worker", "--run", run_id, "--split", split,
                    "--part", str(part), "--parts", str(len(groups)), "--gpus", str(n), "--dtype", dtype]
         log = logs / f"{run_id}-{part}.log"
-        process = subprocess.Popen(command, stdout=open(log, "w"), stderr=subprocess.STDOUT,
+        process = subprocess.Popen(command, stdout=open(log, "w"), stderr=subprocess.STDOUT, cwd=ROOT,
                                    env=clean_env(CUDA_VISIBLE_DEVICES=",".join(ids)))
         workers.append((process, log))
 
@@ -67,7 +67,7 @@ def worker(run_id, split, part, parts, gpus, dtype):
     if not remaining:
         return 0
 
-    from rrft.models import VLLMModel
+    from reason_rft.models import VLLMModel
     from vllm import SamplingParams
     model = VLLMModel(str(model_folder(job["model"])), dtype, gpus, LIMITS)
     for name, file, left in remaining:

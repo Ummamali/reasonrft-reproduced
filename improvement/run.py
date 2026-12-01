@@ -6,9 +6,9 @@
 import argparse
 import sys
 
-from rrft.config import OUT
-from rrft.download import download_model, prepare
-from rrft.questions import core_questions
+from reason_rft.config import OUT
+from reason_rft.download import download_model, prepare
+from reason_rft.questions import core_questions
 
 from .generate import generate, worker
 from .report import report

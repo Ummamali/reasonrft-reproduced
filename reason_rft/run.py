@@ -1,4 +1,4 @@
-"""Entry point. The notebook calls this file with one of these steps:
+"""Entry point. The notebook runs python -m reason_rft.run with one of these steps:
 
   setup    install packages                 smoke    quick check on a few questions
   prepare  download the test data           all      run every selected model
@@ -9,13 +9,13 @@ import os
 import subprocess
 import sys
 
-from rrft.config import JOBS, OUT
-from rrft.download import prepare
-from rrft.environment import clean_env, setup
-from rrft.results import write_results
-from rrft.run_all import run_all
-from rrft.run_job import run_job
-from rrft.smoke import smoke
+from .config import JOBS, OUT, ROOT
+from .download import prepare
+from .environment import clean_env, setup
+from .results import write_results
+from .run_all import run_all
+from .run_job import run_job
+from .smoke import smoke
 
 
 def read_options():
@@ -39,8 +39,8 @@ def main():
 
     # Python reads PYTHONHASHSEED only when it starts, so restart once with the settings in clean_env.
     if o.step != "setup" and os.environ.get("PYTHONHASHSEED") != "0":
-        command = [sys.executable, os.path.abspath(__file__)] + sys.argv[1:]
-        sys.exit(subprocess.call(command, env=clean_env()))
+        command = [sys.executable, "-m", "reason_rft.run"] + sys.argv[1:]
+        sys.exit(subprocess.call(command, env=clean_env(), cwd=ROOT))
 
     OUT.mkdir(parents=True, exist_ok=True)
     if o.step == "setup":

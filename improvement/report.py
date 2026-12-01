@@ -9,9 +9,9 @@ import sys
 from collections import Counter
 from math import comb
 
-from rrft.predictions import read_predictions
-from rrft.questions import core_questions
-from rrft.scoring import author_scorer, percent
+from reason_rft.predictions import read_predictions
+from reason_rft.questions import core_questions
+from reason_rft.scoring import author_scorer, percent
 
 from .settings import PASSES, RESULTS, SAME_IMAGE_HIGH, SAME_IMAGE_LOW, VIEWS, find_run, in_split
 

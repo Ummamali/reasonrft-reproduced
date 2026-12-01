@@ -6,7 +6,7 @@ import subprocess
 import sys
 import time
 
-from .config import JOBS, LOGS, OUT, SMOKE, WORK
+from .config import JOBS, LOGS, OUT, ROOT, SMOKE, WORK
 from .environment import clean_env
 from .gpu import check_gpus, gpus_needed, pick_dtype
 from .paper import PAPER
@@ -74,7 +74,7 @@ def run_smoke_job(job_id, backend, dtype, gpus):
     process = subprocess.Popen(
         job_command(job_id, backend, dtype, len(gpus), "--limit", str(SMOKE_N)),
         stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8", errors="replace",
-        env=clean_env(CUDA_VISIBLE_DEVICES=",".join(g["id"] for g in gpus)))
+        cwd=ROOT, env=clean_env(CUDA_VISIBLE_DEVICES=",".join(g["id"] for g in gpus)))
     output = ""
     for line in process.stdout:
         output += line
