@@ -18,7 +18,7 @@ University GenAI course project: reproduce the results of a published paper.
   SP-2B-RFT DS) were left as they are.
 - Skipped: Table 7 (general benchmarks). Too heavy, and the paper does not give its prompts or scoring.
 - Next: the report.
-- Tracker: `reason_rft_progress.html`. Reads `results.js` next to it.
+- Tracker: `reason_rft_progress.html`. Reads `reason_rft_out/results.js`.
 - Backup paper: Perception-R1 (NeurIPS 2025, arXiv 2504.07954).
 
 ## Why Visual-RFT was dropped
@@ -39,7 +39,7 @@ University GenAI course project: reproduce the results of a published paper.
 - The finished core run used an earlier one-notebook version of the code.
   Keep run IDs and output files the same so its results stay usable.
 - The current `reason_rft/` code has not finished a full run with the real models.
-- Output: `reason_rft_out/` (downloaded from Kaggle). A copy of its `results.js` is next to the tracker.
+- Output: `reason_rft_out/` (downloaded from Kaggle).
 
 ## Rules for Claude
 - Never run the 2B or 7B models on this laptop. Those run on Kaggle or Colab only.
