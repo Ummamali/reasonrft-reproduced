@@ -30,6 +30,24 @@ wrong counts of the original view are too low (68 against 25), an error all view
 - **Second question:** are answers more often right when all 5 agree? In the pilot: 79% right when all 5 agreed,
   about 44% when 3 or 4 did.
 
+## Final test result (800 questions, VC-2B-RFT-DS)
+
+| Method | Overall | DS-D | DS-M |
+|---|---|---|---|
+| Single answer, T=0.1 (baseline) | 50.75 | 57.50 | 30.50 |
+| 5 answers, T=0.7, vote | **53.50** | **60.67** | **32.00** |
+
+- **Main comparison:** +2.75 points. The vote fixed 71 questions and broke 49, p = 0.055. This is just above the
+  0.05 line chosen before the run, so by our own rule the gain is **not proven**.
+- No single T=0.7 answer beats the baseline clearly (50.0 to 53.25), so the gain comes from the vote, not the temperature.
+- Pilot and test together (1000 questions, not decided in advance): fixed 92, broke 61, p = 0.015.
+- **Second question, confirmed:** agreement predicts correctness.
+
+  | Answers that agree | 1 | 2 | 3 | 4 | 5 |
+  |---|---|---|---|---|---|
+  | Questions | 8 | 75 | 181 | 179 | 357 |
+  | Right | 0% | 28% | 45% | 41% | 71% |
+
 ## Files
 
 | File | What it does |

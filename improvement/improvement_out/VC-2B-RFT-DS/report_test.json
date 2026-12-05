@@ -1,0 +1,86 @@
+{
+ "run": "VC-2B-RFT-DS",
+ "split": "test",
+ "questions": 800,
+ "methods": [
+  {
+   "method": "Single answer (baseline)",
+   "Overall": 50.75,
+   "DS-D": 57.5,
+   "DS-M": 30.5,
+   "fixed": 0,
+   "broken": 0,
+   "p": 1.0
+  },
+  {
+   "method": "Same image 5 times, T=0.7, vote",
+   "Overall": 53.5,
+   "DS-D": 60.67,
+   "DS-M": 32.0,
+   "fixed": 71,
+   "broken": 49,
+   "p": 0.0548
+  }
+ ],
+ "5 views against": {},
+ "passes alone": {
+  "original": {
+   "Overall": 50.75,
+   "DS-D": 57.5,
+   "DS-M": 30.5,
+   "no answer": 9
+  },
+  "high0": {
+   "Overall": 51.0,
+   "DS-D": 59.17,
+   "DS-M": 26.5,
+   "no answer": 2
+  },
+  "high1": {
+   "Overall": 50.25,
+   "DS-D": 58.33,
+   "DS-M": 26.0,
+   "no answer": 4
+  },
+  "high2": {
+   "Overall": 53.25,
+   "DS-D": 60.5,
+   "DS-M": 31.5,
+   "no answer": 2
+  },
+  "high3": {
+   "Overall": 50.0,
+   "DS-D": 58.67,
+   "DS-M": 24.0,
+   "no answer": 9
+  },
+  "high4": {
+   "Overall": 50.0,
+   "DS-D": 56.33,
+   "DS-M": 31.0,
+   "no answer": 8
+  }
+ },
+ "agreement": {
+  "1": {
+   "questions": 8,
+   "right": 0.0
+  },
+  "2": {
+   "questions": 75,
+   "right": 28.0
+  },
+  "3": {
+   "questions": 181,
+   "right": 44.75
+  },
+  "4": {
+   "questions": 179,
+   "right": 41.34
+  },
+  "5": {
+   "questions": 357,
+   "right": 70.59
+  }
+ }
+}
