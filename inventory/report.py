@@ -17,8 +17,8 @@ from reason_rft.questions import core_questions, core_rows
 from reason_rft.scoring import author_scorer, percent
 
 from .generate import passes_for
-from .program import answer_from, consensus, execute, read_inventory
-from .settings import CANDIDATES, RESULTS, RUN, SAVED, SAVED_VOTE, VOTE_PASSES, in_split
+from .program import answer_from, consensus, execute, first_list, read_inventory, thinking
+from .settings import CANDIDATES, LISTS, RESULTS, RUN, SAVED, SAVED_VOTE, VOTE_PASSES, in_split
 
 BASELINE = "Single answer (baseline)"
 MAJORITY = "Majority vote (5 saved answers)"
@@ -55,6 +55,7 @@ def score_questions(questions, names, inventories, saved, scorer):
 
     points = {name: {} for name in METHODS}
     usable, dropped, total_matches, offsets, agreement = Counter(), Counter(), Counter(), Counter(), {}
+    copied = Counter()  # lists starting with the example line of the question, which may be copied, not seen
     voters = [n for n in VOTE_PASSES if n in names]
     for q in questions:
         i = q["i"]
@@ -68,6 +69,8 @@ def score_questions(questions, names, inventories, saved, scorer):
         program = {n: execute(q["problem"], inv["objects"]) if inv else None for n, inv in lists.items()}
         for n, inv in lists.items():
             usable[n] += program[n] is not None
+            items = first_list(thinking(inventories[n][i]["pred"]))
+            copied[n] += bool(items) and items[0].strip(" .").lower() == "large red sedan"
             if inv:
                 dropped[n] += inv["dropped"]
                 total_matches[n] += final_answer(inventories[n][i]) == str(len(inv["objects"]) + inv["dropped"])
@@ -97,6 +100,7 @@ def score_questions(questions, names, inventories, saved, scorer):
     n = len(questions)
     checks = {"usable lists (program could answer)": {k: f"{v}/{n}" for k, v in usable.items()},
               "lines naming no vehicle, dropped": dict(dropped),
+              "lists starting with the example line 'large red sedan'": {k: f"{v}/{n}" for k, v in copied.items()},
               "stated total = length of the list": {k: f"{v}/{n}" for k, v in total_matches.items()},
               "program answer minus truth (5 lists at T=0.7)": dict(sorted(offsets.items())),
               "agreement of the 5 program answers (questions, right with vote of 5)":
@@ -125,7 +129,7 @@ def report(split):
     rows = core_rows(benchmark)
     every = [{**q, "problem": rows[q["i"]]["problem"]} for q in core_questions(benchmark, job["method"])]
     names = passes_for(split)
-    inventories = {n: read_predictions(RESULTS / RUN / f"{n}.jsonl") for n in names}
+    inventories = {n: read_predictions(LISTS / f"{n}.jsonl") for n in names}
     questions = [q for q in every if in_split(q["i"], split)]
     missing = {n: sum(q["i"] not in found for q in questions) for n, found in inventories.items()}
     missing = {n: k for n, k in missing.items() if k}

@@ -15,12 +15,17 @@ RESULTS = Path(os.environ.get("INVENTORY_OUT", OUT.parent / "inventory_out")).re
 # The model is asked to count the objects and to list each one in its thinking. The question is put into the
 # authors' own prompt (COT_CLEVR_MATH_QUESTION_PROMPT), so the <think> / <answer> format the model was trained on
 # is unchanged. The same text for every image: the inventory does not depend on the question.
+# Version 2. Version 1 failed the smoke test on format only (5 and 3 of 8 lists usable): the model often wrote
+# "medium" as a size, or left the size out. Version 2 shows one example line and names the two sizes.
+QUESTION_VERSION = 2
 INVENTORY_QUESTION = (
-    "How many objects are there? In your thinking, first list every object, one per line, as: "
-    "number. size color type. The size is large or small. The type is one of: sedan, SUV, wagon, minivan, truck, "
-    "school bus, double bus, regular bus, articulated bus, jet, fighter, biplane, airliner, road bike, utility bike, "
-    "mountain bike, tandem bike, chopper, dirt bike, scooter, cruiser."
+    "How many objects are there? In your thinking, first list every object on its own line, exactly like this "
+    "example: 1. large red sedan. Every line starts with the size, which is only large or small, never medium. "
+    "Then the color, then the type. The type is one of: sedan, SUV, wagon, minivan, truck, school bus, double bus, "
+    "regular bus, articulated bus, jet, fighter, biplane, airliner, road bike, utility bike, mountain bike, "
+    "tandem bike, chopper, dirt bike, scooter, cruiser. Then count the lines."
 )
+LISTS = RESULTS / f"{RUN}-v{QUESTION_VERSION}"  # one folder per question version, so old lists are never mixed in
 
 # One pass = one inventory of every image. Pass name: (temperature, seed). Same sampling as the saved replies.
 PASSES = {

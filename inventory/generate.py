@@ -16,7 +16,7 @@ from reason_rft.predictions import read_predictions, write_predictions
 from reason_rft.questions import author_prompts, core_questions
 from reason_rft.run_job import answer_questions
 
-from .settings import INVENTORY_QUESTION, PASSES, RESULTS, RUN, in_split
+from .settings import INVENTORY_QUESTION, LISTS, PASSES, RESULTS, RUN, in_split
 
 
 def inventory_questions(split):
@@ -72,7 +72,7 @@ def worker(split, part, parts, gpus, dtype):
     """Run every parts-th pass, starting with pass number part. Finished lists are kept. Returns an exit code."""
     job, _ = find_run(RUN)
     questions = inventory_questions(split)
-    folder = RESULTS / RUN
+    folder = LISTS
     folder.mkdir(parents=True, exist_ok=True)
 
     remaining = []

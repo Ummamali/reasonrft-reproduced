@@ -70,6 +70,10 @@ steps. The verifier only chooses among answers that already went through those s
    the text in `settings.py` (INVENTORY_QUESTION): count the objects and list each as `number. size color type`, with
    the 21 Super-CLEVR types named. It is put into the authors' own prompt, so the trained `<think>/<answer>` format
    stays. 6 lists per image: one at T=0.1, five at T=0.7.
+   Question version 2. Version 1 failed the smoke test on format alone (5 and 3 of 8 lists could be used): the
+   model often wrote "medium" as a size or left the size out. Version 2 shows one example line (`1. large red
+   sedan`) and says the size is only large or small. Only the format was looked at, not whether answers were right.
+   The report counts lists that start with the example line, in case the model copies it.
 2. **Program** (`program.py`). Each type is mapped to its Super-CLEVR category (Li et al., CVPR 2023). Lines that
    name no vehicle are dropped (the scenes hold only vehicles). The question's steps are carried out on the list.
 3. **Combining.** Four ways, fixed in `settings.py` (CANDIDATES) before any list was made:
