@@ -21,7 +21,11 @@ University GenAI course project: reproduce the results of a published paper.
   questions (p 0.055). The verifier (hidden states at the answer token weight the vote) adds 2.0 over the majority
   vote on all 1000 (56.3 vs 54.3, p 0.029; 800 test: p 0.052). Passes all checks set in advance. A linear probe does
   as well as the MLP. Results in `verifier/verifier_out/`.
-- Next: more improvements, then the report.
+- Follow-up 1 (one linear scorer on hidden states + probability + agreement): no gain over hidden states alone
+  (+0 -5, p 0.0625). Results in `verifier/verifier_out/combine.*`.
+- Next step, code ready, not run yet: `inventory.ipynb` and `inventory/`. The frozen model lists the objects, a program
+  does the add/subtract steps. Motivation: on 2-step questions the model loses most points after seeing the objects.
+  Pilot (200) picks one of 4 ways of combining, test (800) is run once. See `inventory/README.md`.
 - Tracker: `reason_rft_progress.html`. Reads `reason_rft_out/results.js`.
 - Backup paper: Perception-R1 (NeurIPS 2025, arXiv 2504.07954).
 
@@ -42,6 +46,8 @@ University GenAI course project: reproduce the results of a published paper.
 - `improvement.ipynb` and `improvement/`: multi-view voting for Visual Counting. Uses `reason_rft/`.
 - `verifier.ipynb` and `verifier/`: an MLP on hidden states that weights the 5-answer vote. Uses the answers saved in
   `improvement/improvement_out/`.
+- `inventory.ipynb` and `inventory/`: object list from the model, answer from a program. Uses `improvement/` and its
+  saved answers.
 - The finished core run used an earlier one-notebook version of the code.
   Keep run IDs and output files the same so its results stay usable.
 - The current `reason_rft/` code has not finished a full run with the real models.
