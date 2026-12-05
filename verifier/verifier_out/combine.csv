@@ -1,0 +1,15 @@
+questions,method,Overall,DS-D,DS-M,vs Single answer (baseline),vs Majority vote
+all 1000,Single answer (baseline),51.2,58.67,28.8,,+61 -92 p 0.0150
+all 1000,Majority vote,54.3,61.73,32.0,+92 -61 p 0.0150,
+all 1000,"Hidden states (linear, as in report.json)",56.2,62.93,36.0,+118 -68 p 0.0003,+49 -30 p 0.0422
+all 1000,"Probability + agreement (linear, no hidden states)",54.2,61.33,32.8,+92 -62 p 0.0192,+8 -9 p 1.0000
+all 1000,Hidden states + probability + agreement (linear),55.7,62.67,34.8,+115 -70 p 0.0012,+46 -32 p 0.1405
+all 1000,"Combined, labels shuffled (control)",54.1,61.73,31.2,+91 -62 p 0.0233,+3 -5 p 0.7266
+all 1000,Ceiling: one of the 5 is right,72.6,78.67,54.4,,
+test 800,Single answer (baseline),50.75,57.5,30.5,,+49 -71 p 0.0548
+test 800,Majority vote,53.5,60.67,32.0,+71 -49 p 0.0548,
+test 800,"Hidden states (linear, as in report.json)",55.5,62.0,36.0,+94 -56 p 0.0024,+40 -24 p 0.0599
+test 800,"Probability + agreement (linear, no hidden states)",53.38,60.33,32.5,+72 -51 p 0.0709,+6 -7 p 1.0000
+test 800,Hidden states + probability + agreement (linear),55.0,61.67,35.0,+92 -58 p 0.0069,+37 -25 p 0.1619
+test 800,"Combined, labels shuffled (control)",53.38,60.67,31.5,+71 -50 p 0.0686,+2 -3 p 1.0000
+test 800,Ceiling: one of the 5 is right,71.62,77.5,54.0,,
