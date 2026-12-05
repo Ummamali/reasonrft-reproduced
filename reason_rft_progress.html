@@ -73,6 +73,22 @@
   .paper tr.imp td.l .small { display:block; font-weight:400; color:var(--muted); white-space:normal; max-width:260px; }
   .paper .d.up { color:var(--done); font-weight:700; }
   .paper .nr { color:var(--muted); font-size:12px; }
+  /* charts: series colors validated (dataviz validator) on #fff and #1a2029, in bar order s1 s2 s4 s5 s3 */
+  :root { --s1:#257de0; --s2:#f47230; --s3:#00b894; --s4:#6a4ce2; --s5:#f2a600; --ghost:#c2c2c2; --grid:#e7e7e7; --axis:#c2c2c2; }
+  @media (prefers-color-scheme: dark) { :root { --s1:#338ced; --s2:#e76624; --s3:#00a888; --s4:#9887ef; --s5:#d28e05; --ghost:#5a6472; --grid:#2d3643; --axis:#475162; } }
+  .chart { position:relative; }
+  .chart h3 { margin:0 0 2px; } .chart .sub { font-size:13px; color:var(--muted); margin-bottom:8px; }
+  .legend { display:flex; flex-wrap:wrap; gap:6px 18px; font-size:13px; color:var(--muted); margin-bottom:6px; }
+  .legend span { display:inline-flex; align-items:center; gap:6px; }
+  .legend i { width:12px; height:12px; border-radius:3px; display:inline-block; }
+  .chart svg { width:100%; height:auto; display:block; overflow:visible; }
+  .chart svg text { fill:var(--muted); font:12px "Segoe UI",system-ui,sans-serif; }
+  .chart svg text.v { fill:var(--text); font-weight:600; }
+  .chart svg text.size { fill:var(--text); font-weight:600; font-size:13px; }
+  .chart .hit { fill:transparent; cursor:default; }
+  .chart .hit:hover + .bar, .chart .bar:hover { opacity:.8; }
+  .tip { position:absolute; pointer-events:none; background:var(--card); border:1px solid var(--line); border-radius:6px;
+    padding:6px 9px; font-size:13px; box-shadow:0 2px 8px rgba(0,0,0,.12); display:none; white-space:nowrap; z-index:3; }
   .note { background:var(--warn-bg); border-left:3px solid var(--warn-line); padding:6px 10px; font-size:13px; margin-top:6px; border-radius:0 4px 4px 0; }
   li { margin:5px 0; }
 </style>
@@ -117,8 +133,13 @@
       <b>AVG</b> is the mean of the task's columns. † The paper prints 33.74, which is the mean of DS-L and DS-R only. The mean of all three is 36.54, and our difference is taken from that.</p>
     <p class="foot"><b>Our improvements</b> (rows under 2B Reason-RFT) change only how the released model is asked and how answers are combined, nothing is trained.
       Their small number is the change from our Reason-RFT 2B run, not from the paper. Scores are on all 1000 Super-CLEVR questions; the 800 held-out test questions are in each row's note.
-      <span class="nr">not run</span> means the method has not been tried on that benchmark or model yet: so far only Visual Counting DS with the 2B model.</p>
+      <span class="nr">not run</span> means the method has not been tried on that benchmark or model yet: so far only Visual Counting with the 2B model (the verifier on DS only).</p>
   </div>
+
+  <h3>Reason-RFT: paper, our reproduction, and our improvement</h3>
+  <p class="small muted">One chart per task, Reason-RFT models only. Accuracy in % (Spatial Transformation: step score). Hover a bar for its value; every number is also in the table above.
+    A short <b>gray stub</b> means the number has not been produced yet: it is not a score.</p>
+  <div id="charts"></div>
 
   <details class="all"><summary>All runs in detail: question types and models</summary>
   <div class="filters">
@@ -325,11 +346,11 @@ const FAR = 2; // points from the paper that count as a large gap
 // Columns not listed are shown as "not run". Numbers: all 1000 questions; test = the 800 held-out questions.
 const IMPROVEMENTS = [
   { size: "2B", base: "RFT", name: "Majority vote of 5", what: "5 answers at T=0.7, the most common one wins",
-    overall: 54.3, test: "53.5 on the 800 test questions", ours: { "VC-DS|DS-D": 61.73, "VC-DS|DS-M": 32.0 } },
+    overall: 54.3, test: "53.5 on the 800 test questions. ID: 97.0, +11 -6 vs single answer, p 0.33", ours: { "VC-ID|Overall": 97.0, "VC-DS|DS-D": 61.73, "VC-DS|DS-M": 32.0 } },
   { size: "2B", base: "RFT", name: "Hidden-state verifier", what: "an MLP on the hidden states weights the 5-answer vote",
     overall: 56.3, test: "55.5 on test, +38 -22 vs majority vote, p 0.052", ours: { "VC-DS|DS-D": 62.93, "VC-DS|DS-M": 36.4 } },
   { size: "2B", base: "RFT", name: "Counts + program", what: "the model answers plain counts, a program adds and subtracts them; vote of 10 with the saved answers",
-    overall: 68.0, test: "67.6 on test, +150 -37 vs majority vote, p &lt; 0.0001", ours: { "VC-DS|DS-D": 69.73, "VC-DS|DS-M": 62.8 } }
+    overall: 68.0, test: "67.6 on test, +150 -37 vs majority vote, p &lt; 0.0001. ID (method fixed in advance, all 1000): 96.4, +14 -20 vs majority vote, p 0.39: no gain", ours: { "VC-ID|Overall": 96.4, "VC-DS|DS-D": 69.73, "VC-DS|DS-M": 62.8 } }
 ];
 const mean = (size, m, task, key) => {
   const v = COLS.filter(c => !isAvg(c) && taskOf(c) === task).map(c => value(size, m, c, key));
@@ -371,7 +392,9 @@ function mainTable() {
       imps.forEach(x => {
         html += `<tr class="imp"><td class="l">${x.name}<span class="small">${x.what}. Overall DS ${f2(x.overall)}; ${x.test}</span></td><td class="l">Ours</td>` +
           COLS.map(c => {
-            const v = x.ours[`${c[0]}|${c[1]}`];
+            const parts = COLS.filter(d => !isAvg(d) && taskOf(d) === c[0]).map(d => x.ours[`${d[0]}|${d[1]}`]);
+            const v = isAvg(c) ? (parts.some(u => u == null) ? null : Number((parts.reduce((a, b) => a + b, 0) / parts.length).toFixed(2)))
+                               : x.ours[`${c[0]}|${c[1]}`];
             if (v == null) return `<td class="${gap(c)}"><span class="nr">not run</span></td>`;
             const b = value(size, x.base, c, "ours"), up = b != null && v > b ? " up" : "";
             return `<td class="${gap(c)}">${f2(v)}<span class="d${up}">${diff(v, b)}</span></td>`;
@@ -382,6 +405,76 @@ function mainTable() {
   $("main").innerHTML = html + `</tbody>`;
 }
 mainTable();
+
+// ---- charts: one per task. Groups = model size x benchmark column; series in a fixed order.
+// An improvement's value in one column, from the IMPROVEMENTS list (undefined = not run yet).
+const improved = name => (size, c) => (IMPROVEMENTS.find(x => x.size === size && x.name === name) || { ours: {} }).ours[`${c[0]}|${c[1]}`];
+// Each series keeps its color in every chart. tasks: the charts it appears in (all if missing).
+const SERIES = [
+  { name: "Paper (Reason-RFT)", color: "var(--s1)", get: (size, c) => value(size, "RFT", c, "paper") },
+  { name: "Our reproduction", color: "var(--s2)", get: (size, c) => value(size, "RFT", c, "ours") },
+  { name: "Ours + majority vote of 5", color: "var(--s4)", tasks: ["VC"], get: improved("Majority vote of 5") },
+  { name: "Ours + hidden-state verifier", color: "var(--s5)", tasks: ["VC"], get: improved("Hidden-state verifier") },
+  { name: "Ours + counts and program", color: "var(--s3)", label: true, get: improved("Counts + program") }
+];
+const seriesOf = task => SERIES.filter(se => !se.tasks || se.tasks.includes(task));
+function chartSVG(task, box) {
+  const cols = COLS.filter(c => taskOf(c) === task && !isAvg(c));
+  const groups = SIZES.flatMap(size => cols.map(c => ({ size, c })));
+  const W = 920, H = 300, L = 40, R = 8, T = 18, B = 50, pw = W - L - R, ph = H - T - B;
+  const series = seriesOf(task);
+  const band = pw / groups.length, bw = Math.min(24, (band - 16) / series.length), gap = 2;
+  const y = v => T + ph * (1 - v / 100);
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${TASKS[task].name}: paper, our reproduction and our improvement">`;
+  for (const t of [0, 25, 50, 75, 100])
+    s += `<line x1="${L}" x2="${W - R}" y1="${y(t)}" y2="${y(t)}" stroke="var(${t ? "--grid" : "--axis"})" stroke-width="1"/>` +
+         `<text x="${L - 8}" y="${y(t) + 4}" text-anchor="end">${t}</text>`;
+  const marks = [];
+  groups.forEach((g, k) => {
+    const x0 = L + band * k + (band - (bw * series.length + gap * (series.length - 1))) / 2;
+    if (k && g.size !== groups[k - 1].size)
+      s += `<line x1="${L + band * k}" x2="${L + band * k}" y1="${T}" y2="${H - 8}" stroke="var(--axis)" stroke-width="1"/>`;
+    s += `<text x="${L + band * (k + 0.5)}" y="${H - B + 18}" text-anchor="middle">${g.c[2]}</text>`;
+    series.forEach((se, j) => {
+      const v = se.get(g.size, g.c), x = x0 + j * (bw + gap), base = y(0);
+      const tip = `${g.size} · ${SPLITS[g.c[0]].name} ${g.c[2]}<br><b>${se.name}</b>: ${v == null ? "not run yet" : f2(v)}`;
+      let mark;
+      if (v == null) {
+        mark = `<rect class="bar" x="${x}" y="${base - 5}" width="${bw}" height="5" rx="1" fill="var(--ghost)"/>`;
+      } else {
+        const top = y(v), r = Math.min(4, base - top);
+        mark = `<path class="bar" fill="${se.color}" d="M${x},${base}V${top + r}Q${x},${top} ${x + r},${top}H${x + bw - r}Q${x + bw},${top} ${x + bw},${top + r}V${base}Z"/>`;
+        if (se.label) s += `<text class="v" x="${x + bw / 2}" y="${top - 5}" text-anchor="middle">${v.toFixed(1)}</text>`;
+      }
+      s += `<rect class="hit" data-tip="${tip.replace(/"/g, "&quot;")}" x="${x - gap / 2}" y="${T}" width="${bw + gap}" height="${ph}"/>` + mark;
+    });
+  });
+  const firstOf = size => groups.findIndex(g => g.size === size), n = cols.length;
+  for (const size of SIZES)
+    s += `<text class="size" x="${L + band * (firstOf(size) + n / 2)}" y="${H - 10}" text-anchor="middle">Qwen2-VL-${size}</text>`;
+  box.innerHTML = s + `</svg>`;
+}
+function charts() {
+  $("charts").innerHTML = Object.keys(TASKS).map(t => `<div class="panel chart" id="chart-${t}">
+    <h3>${TASKS[t].name}</h3><div class="sub">${TASKS[t].metric}</div>
+    <div class="legend">${seriesOf(t).map(se => `<span><i style="background:${se.color}"></i>${se.name}</span>`).join("")}
+      <span><i style="background:var(--ghost);height:5px"></i>Not run yet</span></div>
+    <div class="plot"></div><div class="tip"></div></div>`).join("");
+  for (const t of Object.keys(TASKS)) {
+    const panel = $(`chart-${t}`), tip = panel.querySelector(".tip");
+    chartSVG(t, panel.querySelector(".plot"));
+    panel.querySelectorAll(".hit").forEach(h => {
+      h.addEventListener("mousemove", e => {
+        const b = panel.getBoundingClientRect();
+        tip.innerHTML = h.dataset.tip; tip.style.display = "block";
+        tip.style.left = Math.min(e.clientX - b.left + 12, b.width - tip.offsetWidth - 4) + "px";
+        tip.style.top = (e.clientY - b.top - tip.offsetHeight - 10) + "px";
+      });
+      h.addEventListener("mouseleave", () => { tip.style.display = "none"; });
+    });
+  }
+}
+charts();
 
 ["fSize", "fMethod", "fStatus"].forEach(i => $(i).onchange = render);
 render();

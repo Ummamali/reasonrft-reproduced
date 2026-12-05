@@ -1,0 +1,114 @@
+{
+ "run": "VC-2B-RFT-ID",
+ "split": "smoke",
+ "passes": {
+  "c0": [
+   0.7,
+   0
+  ],
+  "c1": [
+   0.7,
+   1
+  ]
+ },
+ "results": {
+  "smoke 8": [
+   {
+    "method": "Single answer (baseline)",
+    "Overall": 87.5,
+    "addition": 50.0,
+    "adversarial": 100.0,
+    "sub-multi": 100.0,
+    "subtraction": 100.0,
+    "vs Single answer (baseline)": "",
+    "vs Majority vote (5 saved answers)": "+0 -0 p 1.0000"
+   },
+   {
+    "method": "Majority vote (5 saved answers)",
+    "Overall": 87.5,
+    "addition": 50.0,
+    "adversarial": 100.0,
+    "sub-multi": 100.0,
+    "subtraction": 100.0,
+    "vs Single answer (baseline)": "+0 -0 p 1.0000",
+    "vs Majority vote (5 saved answers)": ""
+   },
+   {
+    "method": "Counts + program, vote of 5",
+    "Overall": 75.0,
+    "addition": 50.0,
+    "adversarial": 100.0,
+    "sub-multi": 50.0,
+    "subtraction": 100.0,
+    "vs Single answer (baseline)": "+0 -1 p 1.0000",
+    "vs Majority vote (5 saved answers)": "+0 -1 p 1.0000"
+   },
+   {
+    "method": "Each count voted over 5, then program",
+    "Overall": 75.0,
+    "addition": 50.0,
+    "adversarial": 100.0,
+    "sub-multi": 50.0,
+    "subtraction": 100.0,
+    "vs Single answer (baseline)": "+0 -1 p 1.0000",
+    "vs Majority vote (5 saved answers)": "+0 -1 p 1.0000"
+   },
+   {
+    "method": "Program on 2-step questions, saved vote on 1-step",
+    "Overall": 75.0,
+    "addition": 50.0,
+    "adversarial": 100.0,
+    "sub-multi": 50.0,
+    "subtraction": 100.0,
+    "vs Single answer (baseline)": "+0 -1 p 1.0000",
+    "vs Majority vote (5 saved answers)": "+0 -1 p 1.0000"
+   },
+   {
+    "method": "Program answers + saved answers, vote of 10",
+    "Overall": 87.5,
+    "addition": 50.0,
+    "adversarial": 100.0,
+    "sub-multi": 100.0,
+    "subtraction": 100.0,
+    "vs Single answer (baseline)": "+0 -0 p 1.0000",
+    "vs Majority vote (5 saved answers)": "+0 -0 p 1.0000"
+   },
+   {
+    "method": "Ceiling: one of the 5 program answers is right",
+    "Overall": 87.5,
+    "addition": 50.0,
+    "adversarial": 100.0,
+    "sub-multi": 100.0,
+    "subtraction": 100.0,
+    "vs Single answer (baseline)": "",
+    "vs Majority vote (5 saved answers)": ""
+   }
+  ]
+ },
+ "checks": {
+  "questions the program could answer": {
+   "c0": "8/8",
+   "c1": "8/8"
+  },
+  "counting replies with a whole number": {
+   "c0": "15/15",
+   "c1": "15/15"
+  },
+  "inconsistent pairs of counts (e.g. more large buses than buses)": {},
+  "program answer minus truth (all passes)": {
+   "-4": 1,
+   "0": 13,
+   "1": 2
+  },
+  "agreement of the 5 program answers (questions, right with vote of 5)": {
+   "1": {
+    "questions": 1,
+    "right": 0.0
+   },
+   "2": {
+    "questions": 7,
+    "right": 85.71
+   }
+  }
+ }
+}

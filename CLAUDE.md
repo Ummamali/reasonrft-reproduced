@@ -47,19 +47,17 @@ University GenAI course project: reproduce the results of a published paper.
   - Notebook: set `RUN` in the Settings cell. Steps 5 and 6 are for VC-2B-RFT-DS only and are skipped for other runs.
   - Reports: `counting_out/report_<run>_all.json`.
   - In-domain baselines are already high (2B 96.5, 7B 95.2), so expect little gain there.
-- RUNNING NOW (started 2026-12-05): VC-2B-RFT-ID on Kaggle, interactive session in the open tab "reason-rft-counting"
-  (kaggle.com/code/vision7446/reason-rft-counting/edit), Run All, RUN = "VC-2B-RFT-ID". About 2 hours.
-  - Note: the first Run All stopped after "Get the code" (clicked while the session was starting); run again.
-  - Smoke test passed at 16:35 (Kaggle clock): 8/8 questions answerable per pass, 15/15 whole-number counts. Step 4
-    (all 1000) started right after.
-  - The tab's address bar may show `reason-rft-inventory/edit` after clicking the table of contents; the open notebook
-    is still reason-rft-counting.
-  - When done:
-    - download `counting_out.zip` from the Output panel and unzip it into `counting/counting_out/`;
-    - report the vote of 10 vs the majority vote;
-    - add a "Counts + program" value for the VC-ID column in the IMPROVEMENTS list of `reason_rft_progress.html`;
-    - stop the Kaggle session.
-    - Commit only when the user asks.
+- VC-2B-RFT-ID, done 2026-12-05 (about 45 min on Kaggle). Vote of 10: 96.4 vs majority vote 97.0
+  (+14 -20, p 0.39). No gain: the main comparison is not passed. The single answer is 96.5 and matches the tracker.
+  - sub-multi drops (majority vote 92.4, vote of 10 89.2): counting objects with several attributes ("tiny purple
+    matte spheres") is harder than the model's own reasoning on CLEVR.
+  - All counts are whole numbers (1804/1804 per pass). The ceiling (one of the 5 program answers right) is only 96.9.
+  - Results are in `counting/counting_out/VC-2B-RFT-ID/` and `report_VC-2B-RFT-ID_*`. Added to the tracker, including
+    the majority vote on ID (97.0).
+  - Story: the method helps where the model fails at the steps (out-of-domain 2-step questions). It does not help
+    in-domain, where the model already scores 96.5.
+- Tracker charts: one bar chart per task, below the main table (paper, reproduction, improvements). A gray stub
+  means not run. Colors were validated with the dataviz palette script.
 - Next: VC-7B-RFT-DS and VC-7B-RFT-ID, about 6 hours each. Run each one in its own *Save Version → Save & Run All*
   session (12 h limit). If a session stops, attach its output as an input: finished replies are restored.
   GPU quota is 30 h a week.

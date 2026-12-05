@@ -1,0 +1,8 @@
+questions,method,Overall,addition,adversarial,sub-multi,subtraction,vs Single answer (baseline),vs Majority vote (5 saved answers)
+smoke 8,Single answer (baseline),87.5,50.0,100.0,100.0,100.0,,+0 -0 p 1.0000
+smoke 8,Majority vote (5 saved answers),87.5,50.0,100.0,100.0,100.0,+0 -0 p 1.0000,
+smoke 8,"Counts + program, vote of 5",75.0,50.0,100.0,50.0,100.0,+0 -1 p 1.0000,+0 -1 p 1.0000
+smoke 8,"Each count voted over 5, then program",75.0,50.0,100.0,50.0,100.0,+0 -1 p 1.0000,+0 -1 p 1.0000
+smoke 8,"Program on 2-step questions, saved vote on 1-step",75.0,50.0,100.0,50.0,100.0,+0 -1 p 1.0000,+0 -1 p 1.0000
+smoke 8,"Program answers + saved answers, vote of 10",87.5,50.0,100.0,100.0,100.0,+0 -0 p 1.0000,+0 -0 p 1.0000
+smoke 8,Ceiling: one of the 5 program answers is right,87.5,50.0,100.0,100.0,100.0,,
