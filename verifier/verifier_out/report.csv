@@ -1,0 +1,15 @@
+questions,method,Overall,DS-D,DS-M,vs Single answer (baseline),vs Majority vote
+all 1000,Single answer (baseline),51.2,58.67,28.8,,+61 -92 p 0.0150
+all 1000,Majority vote,54.3,61.73,32.0,+92 -61 p 0.0150,
+all 1000,Confidence-weighted vote (model's own probability),54.5,61.33,34.0,+92 -59 p 0.0090,+12 -10 p 0.8318
+all 1000,MLP-weighted vote,56.3,62.93,36.4,+120 -69 p 0.0003,+48 -28 p 0.0286
+all 1000,Linear-weighted vote,56.2,62.93,36.0,+118 -68 p 0.0003,+49 -30 p 0.0422
+all 1000,"MLP-weighted vote, labels shuffled (control)",53.8,61.07,32.0,+91 -65 p 0.0450,+4 -9 p 0.2668
+all 1000,Ceiling: one of the 5 is right,72.6,78.67,54.4,,
+test 800,Single answer (baseline),50.75,57.5,30.5,,+49 -71 p 0.0548
+test 800,Majority vote,53.5,60.67,32.0,+71 -49 p 0.0548,
+test 800,Confidence-weighted vote (model's own probability),53.75,60.33,34.0,+72 -48 p 0.0353,+10 -8 p 0.8145
+test 800,MLP-weighted vote,55.5,62.0,36.0,+94 -56 p 0.0024,+38 -22 p 0.0519
+test 800,Linear-weighted vote,55.5,62.0,36.0,+94 -56 p 0.0024,+40 -24 p 0.0599
+test 800,"MLP-weighted vote, labels shuffled (control)",52.88,59.83,32.0,+70 -53 p 0.1488,+3 -8 p 0.2266
+test 800,Ceiling: one of the 5 is right,71.62,77.5,54.0,,

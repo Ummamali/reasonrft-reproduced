@@ -1,0 +1,153 @@
+{
+ "run": "VC-2B-RFT-DS",
+ "replies": 5958,
+ "questions with mixed replies": 426,
+ "signal (within-question AUC)": {
+  "MLP": 0.6556,
+  "Linear": 0.6619,
+  "MLP, labels shuffled (control)": 0.5081,
+  "MLP, layer 7 only": 0.6376,
+  "MLP, layer 14 only": 0.6011,
+  "MLP, layer 21 only": 0.6189,
+  "MLP, layer 28 only": 0.6371,
+  "Model's own answer probability": 0.5509,
+  "Agreement (how many of 5 give the same answer)": 0.5895
+ },
+ "results": {
+  "all 1000": [
+   {
+    "method": "Single answer (baseline)",
+    "Overall": 51.2,
+    "DS-D": 58.67,
+    "DS-M": 28.8,
+    "vs Majority vote": "+61 -92 p 0.0150"
+   },
+   {
+    "method": "Majority vote",
+    "Overall": 54.3,
+    "DS-D": 61.73,
+    "DS-M": 32.0,
+    "vs Single answer (baseline)": "+92 -61 p 0.0150"
+   },
+   {
+    "method": "Confidence-weighted vote (model's own probability)",
+    "Overall": 54.5,
+    "DS-D": 61.33,
+    "DS-M": 34.0,
+    "vs Single answer (baseline)": "+92 -59 p 0.0090",
+    "vs Majority vote": "+12 -10 p 0.8318"
+   },
+   {
+    "method": "MLP-weighted vote",
+    "Overall": 56.3,
+    "DS-D": 62.93,
+    "DS-M": 36.4,
+    "vs Single answer (baseline)": "+120 -69 p 0.0003",
+    "vs Majority vote": "+48 -28 p 0.0286"
+   },
+   {
+    "method": "Linear-weighted vote",
+    "Overall": 56.2,
+    "DS-D": 62.93,
+    "DS-M": 36.0,
+    "vs Single answer (baseline)": "+118 -68 p 0.0003",
+    "vs Majority vote": "+49 -30 p 0.0422"
+   },
+   {
+    "method": "MLP-weighted vote, labels shuffled (control)",
+    "Overall": 53.8,
+    "DS-D": 61.07,
+    "DS-M": 32.0,
+    "vs Single answer (baseline)": "+91 -65 p 0.0450",
+    "vs Majority vote": "+4 -9 p 0.2668"
+   },
+   {
+    "method": "Ceiling: one of the 5 is right",
+    "Overall": 72.6,
+    "DS-D": 78.67,
+    "DS-M": 54.4
+   }
+  ],
+  "test 800": [
+   {
+    "method": "Single answer (baseline)",
+    "Overall": 50.75,
+    "DS-D": 57.5,
+    "DS-M": 30.5,
+    "vs Majority vote": "+49 -71 p 0.0548"
+   },
+   {
+    "method": "Majority vote",
+    "Overall": 53.5,
+    "DS-D": 60.67,
+    "DS-M": 32.0,
+    "vs Single answer (baseline)": "+71 -49 p 0.0548"
+   },
+   {
+    "method": "Confidence-weighted vote (model's own probability)",
+    "Overall": 53.75,
+    "DS-D": 60.33,
+    "DS-M": 34.0,
+    "vs Single answer (baseline)": "+72 -48 p 0.0353",
+    "vs Majority vote": "+10 -8 p 0.8145"
+   },
+   {
+    "method": "MLP-weighted vote",
+    "Overall": 55.5,
+    "DS-D": 62.0,
+    "DS-M": 36.0,
+    "vs Single answer (baseline)": "+94 -56 p 0.0024",
+    "vs Majority vote": "+38 -22 p 0.0519"
+   },
+   {
+    "method": "Linear-weighted vote",
+    "Overall": 55.5,
+    "DS-D": 62.0,
+    "DS-M": 36.0,
+    "vs Single answer (baseline)": "+94 -56 p 0.0024",
+    "vs Majority vote": "+40 -24 p 0.0599"
+   },
+   {
+    "method": "MLP-weighted vote, labels shuffled (control)",
+    "Overall": 52.88,
+    "DS-D": 59.83,
+    "DS-M": 32.0,
+    "vs Single answer (baseline)": "+70 -53 p 0.1488",
+    "vs Majority vote": "+3 -8 p 0.2266"
+   },
+   {
+    "method": "Ceiling: one of the 5 is right",
+    "Overall": 71.62,
+    "DS-D": 77.5,
+    "DS-M": 54.0
+   }
+  ]
+ },
+ "fold splits alone": [
+  55.9,
+  56.1,
+  54.8
+ ],
+ "settings": {
+  "layers": [
+   7,
+   14,
+   21,
+   28
+  ],
+  "folds": 5,
+  "splits": [
+   0,
+   1,
+   2
+  ],
+  "seeds": [
+   0,
+   1
+  ],
+  "hidden": 256,
+  "dropout": 0.3,
+  "learning rate": 0.001,
+  "weight decay": 0.01
+ }
+}

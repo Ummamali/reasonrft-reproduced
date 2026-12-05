@@ -17,7 +17,11 @@ University GenAI course project: reproduce the results of a published paper.
   numbers are within 2 points of the paper. The larger gaps (ST-7B-RFT DS-L and DS-R, VC-7B-RFT DS-M,
   SP-2B-RFT DS) were left as they are.
 - Skipped: Table 7 (general benchmarks). Too heavy, and the paper does not give its prompts or scoring.
-- Next: the report.
+- Improvement (VC-2B-RFT DS): 5-answer vote at T=0.7 gains 2.75 points over a single answer on the 800 test
+  questions (p 0.055). The verifier (hidden states at the answer token weight the vote) adds 2.0 over the majority
+  vote on all 1000 (56.3 vs 54.3, p 0.029; 800 test: p 0.052). Passes all checks set in advance. A linear probe does
+  as well as the MLP. Results in `verifier/verifier_out/`.
+- Next: more improvements, then the report.
 - Tracker: `reason_rft_progress.html`. Reads `reason_rft_out/results.js`.
 - Backup paper: Perception-R1 (NeurIPS 2025, arXiv 2504.07954).
 
