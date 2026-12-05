@@ -47,6 +47,26 @@ question the model was trained on, a count, and so needs no new format.
 - For comparison, the verifier scored 55.5 on the test 800 and 56.3 on all 1000. Its choices per question were not
   saved, so there is no sign test against it.
 
+## Result (run on Kaggle, 2026-12-05)
+
+The pilot chose **Program answers + saved answers, vote of 10** (69.5 on the pilot, against 57.5 for the majority vote).
+
+| Method | Test 800 | All 1000 |
+|---|---|---|
+| Single answer (baseline) | 50.75 | 51.2 |
+| Majority vote (5 saved answers) | 53.5 | 54.3 |
+| Verifier (`../verifier/`) | 55.5 | 56.3 |
+| **Final method: vote of 10** | **67.6** | **68.0** |
+
+Main comparison, test 800, final method against the majority vote: +150 -37, p < 0.0001. Passed.
+
+- On 2-step questions (DS-M) the score goes from 32.0 to 62.5 on the test; on 1-step (DS-D) from 60.7 to 69.3.
+- Not chosen, reported only: each count voted over 5, then program, 69.9 on the test; counts + program, vote of 5,
+  68.4; program on 2-step questions only, 64.9.
+- Checks: 98.6 to 98.8% of questions could be answered by the program in each pass; 3 to 5 contradicting pairs of
+  counts per pass. Program answers are mostly off by one when wrong (-1: 615, +1: 822, right: 3283, over 5 passes).
+  One of the 5 program answers is right on 85.6% of all 1000 questions, so miscounting is now the main loss.
+
 ## Files
 
 | File | What it does |

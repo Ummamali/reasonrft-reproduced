@@ -1,0 +1,15 @@
+questions,method,Overall,DS-D,DS-M,vs Single answer (baseline),vs Majority vote (5 saved answers)
+test 800,Single answer (baseline),50.75,57.5,30.5,,+49 -71 p 0.0548
+test 800,Majority vote (5 saved answers),53.5,60.67,32.0,+71 -49 p 0.0548,
+test 800,"Counts + program, vote of 5",68.38,68.5,68.0,+219 -78 p 0.0000,+202 -83 p 0.0000
+test 800,"Each count voted over 5, then program",69.88,70.17,69.0,+225 -72 p 0.0000,+209 -78 p 0.0000
+test 800,"Program on 2-step questions, saved vote on 1-step",64.88,63.83,68.0,+187 -74 p 0.0000,+146 -55 p 0.0000
+test 800,"Program answers + saved answers, vote of 10",67.62,69.33,62.5,+177 -42 p 0.0000,+150 -37 p 0.0000
+test 800,Ceiling: one of the 5 program answers is right,85.88,86.33,84.5,,
+all 1000,Single answer (baseline),51.2,58.67,28.8,,+61 -92 p 0.0150
+all 1000,Majority vote (5 saved answers),54.3,61.73,32.0,+92 -61 p 0.0150,
+all 1000,"Counts + program, vote of 5",68.4,68.93,66.8,+268 -96 p 0.0000,+245 -104 p 0.0000
+all 1000,"Each count voted over 5, then program",69.6,70.0,68.4,+275 -91 p 0.0000,+253 -100 p 0.0000
+all 1000,"Program on 2-step questions, saved vote on 1-step",65.1,64.53,66.8,+227 -88 p 0.0000,+177 -69 p 0.0000
+all 1000,"Program answers + saved answers, vote of 10",68.0,69.73,62.8,+221 -53 p 0.0000,+186 -49 p 0.0000
+all 1000,Ceiling: one of the 5 program answers is right,85.6,86.13,84.0,,

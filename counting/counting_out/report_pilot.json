@@ -1,0 +1,140 @@
+{
+ "run": "VC-2B-RFT-DS",
+ "split": "pilot",
+ "passes": {
+  "c0": [
+   0.7,
+   0
+  ],
+  "c1": [
+   0.7,
+   1
+  ],
+  "c2": [
+   0.7,
+   2
+  ],
+  "c3": [
+   0.7,
+   3
+  ],
+  "c4": [
+   0.7,
+   4
+  ]
+ },
+ "results": {
+  "pilot 200": [
+   {
+    "method": "Single answer (baseline)",
+    "Overall": 53.0,
+    "DS-D": 63.33,
+    "DS-M": 22.0,
+    "vs Single answer (baseline)": "",
+    "vs Majority vote (5 saved answers)": "+12 -21 p 0.1628"
+   },
+   {
+    "method": "Majority vote (5 saved answers)",
+    "Overall": 57.5,
+    "DS-D": 66.0,
+    "DS-M": 32.0,
+    "vs Single answer (baseline)": "+21 -12 p 0.1628",
+    "vs Majority vote (5 saved answers)": ""
+   },
+   {
+    "method": "Counts + program, vote of 5",
+    "Overall": 68.5,
+    "DS-D": 70.67,
+    "DS-M": 62.0,
+    "vs Single answer (baseline)": "+49 -18 p 0.0002",
+    "vs Majority vote (5 saved answers)": "+43 -21 p 0.0081"
+   },
+   {
+    "method": "Each count voted over 5, then program",
+    "Overall": 68.5,
+    "DS-D": 69.33,
+    "DS-M": 66.0,
+    "vs Single answer (baseline)": "+50 -19 p 0.0002",
+    "vs Majority vote (5 saved answers)": "+44 -22 p 0.0092"
+   },
+   {
+    "method": "Program on 2-step questions, saved vote on 1-step",
+    "Overall": 66.0,
+    "DS-D": 67.33,
+    "DS-M": 62.0,
+    "vs Single answer (baseline)": "+40 -14 p 0.0005",
+    "vs Majority vote (5 saved answers)": "+31 -14 p 0.0161"
+   },
+   {
+    "method": "Program answers + saved answers, vote of 10",
+    "Overall": 69.5,
+    "DS-D": 71.33,
+    "DS-M": 64.0,
+    "vs Single answer (baseline)": "+44 -11 p 0.0000",
+    "vs Majority vote (5 saved answers)": "+36 -12 p 0.0007"
+   },
+   {
+    "method": "Ceiling: one of the 5 program answers is right",
+    "Overall": 84.5,
+    "DS-D": 85.33,
+    "DS-M": 82.0,
+    "vs Single answer (baseline)": "",
+    "vs Majority vote (5 saved answers)": ""
+   }
+  ]
+ },
+ "checks": {
+  "questions the program could answer": {
+   "c0": "199/200",
+   "c1": "199/200",
+   "c2": "196/200",
+   "c3": "199/200",
+   "c4": "196/200"
+  },
+  "counting replies with a whole number": {
+   "c0": "410/411",
+   "c1": "410/411",
+   "c2": "407/411",
+   "c3": "410/411",
+   "c4": "407/411"
+  },
+  "inconsistent pairs of counts (e.g. more large buses than buses)": {
+   "c0": 2
+  },
+  "program answer minus truth (all passes)": {
+   "-3": 1,
+   "-2": 8,
+   "-1": 138,
+   "0": 659,
+   "1": 166,
+   "2": 17
+  },
+  "agreement of the 5 program answers (questions, right with vote of 5)": {
+   "2": {
+    "questions": 6,
+    "right": 16.67
+   },
+   "3": {
+    "questions": 35,
+    "right": 51.43
+   },
+   "4": {
+    "questions": 51,
+    "right": 58.82
+   },
+   "5": {
+    "questions": 108,
+    "right": 81.48
+   }
+  }
+ },
+ "choice": {
+  "pilot scores": {
+   "Counts + program, vote of 5": 68.5,
+   "Each count voted over 5, then program": 68.5,
+   "Program on 2-step questions, saved vote on 1-step": 66.0,
+   "Program answers + saved answers, vote of 10": 69.5
+  },
+  "final method": "Program answers + saved answers, vote of 10"
+ }
+}

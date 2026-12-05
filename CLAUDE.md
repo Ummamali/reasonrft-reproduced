@@ -24,9 +24,11 @@ University GenAI course project: reproduce the results of a published paper.
 - Follow-up 1 (one linear scorer on hidden states + probability + agreement): no gain over hidden states alone
   (+0 -5, p 0.0625). Results in `verifier/verifier_out/combine.*`.
 - Inventory method (`inventory/`): failed the smoke test twice on format (model leaves sizes out). Not run further.
-- Next step, running: `counting.ipynb` and `counting/`. The model answers only plain counts ("How many large buses
-  are there?"), a program combines them by inclusion-exclusion. Pilot (200) picks one of 4 ways of combining, test
-  (800) is run once. See `counting/README.md`.
+- Counting method (`counting.ipynb`, `counting/`), done 2026-12-05: the model answers only plain counts ("How many
+  large buses are there?"), a program combines them by inclusion-exclusion. Pilot (200) chose "program answers +
+  saved answers, vote of 10". Test 800: 67.6 vs majority vote 53.5 (+150 -37, p < 0.0001); verifier was 55.5.
+  All 1000: 68.0 (baseline 51.2). 2-step questions 32.0 -> 62.5 on test. Remaining errors are mostly off by one
+  (miscounting). Results in `counting/counting_out/`.
 - Tracker: `reason_rft_progress.html`. Reads `reason_rft_out/results.js`.
 - Backup paper: Perception-R1 (NeurIPS 2025, arXiv 2504.07954).
 
