@@ -67,6 +67,30 @@ Main comparison, test 800, final method against the majority vote: +150 -37, p <
   counts per pass. Program answers are mostly off by one when wrong (-1: 615, +1: 822, right: 3283, over 5 passes).
   One of the 5 program answers is right on 85.6% of all 1000 questions, so miscounting is now the main loss.
 
+## The other Visual Counting runs (VC-2B-RFT-ID, VC-7B-RFT-DS, VC-7B-RFT-ID)
+
+The same idea on the other Reason-RFT Visual Counting models and test sets. Decided before running any of them:
+
+- **Method fixed in advance:** *Program answers + saved answers, vote of 10*, the choice of the VC-2B-RFT-DS pilot
+  (`settings.FINAL`). Nothing is chosen on these runs, so there is no pilot: all 1000 questions are test questions.
+- **What is asked:** the original question 5 times at T=0.7 (`high0`..`high4`, as in `improvement/`), and every
+  counting question 5 times (`c0`..`c4`). The single answer is the reproduction's own (`reason_rft_out/preds/<run>.jsonl`,
+  the number in the tracker), so it is not asked again.
+- **Smoke test:** 8 questions; stop if fewer than 6 of 8 per pass can be answered.
+- **Main comparison, per run:** the final method against the majority vote of the 5 answers, overall score on all 1000
+  questions, two-sided sign test, p below 0.05. Also reported: the single answer, every other way of combining, the
+  question types (VC-ID) or DS-D / DS-M (VC-DS), and the checks on the counts.
+- **VC-ID questions (CLEVR)** describe objects by size, color, material and shape, with synonyms (big/large,
+  tiny/small, matte/rubber, shiny/metallic/metal, balls/spheres, blocks/cubes, things/objects). The counting question
+  uses one word for each: "How many small green rubber cubes are there?". 997 of 1000 questions can be planned, with
+  1804 counts; the other 3 have an unusual form ("How many were subtracted if there are1purple spheres left?",
+  "Add 6 large greens") and get the majority vote. One planned question needs no count ("Subtract all ... Subtract
+  all objects. How many objects are left?", answer 0; the dataset says 2).
+- **Checks of the program**, both vocabularies, against a direct simulation on random scenes: VC-ID 134750 questions,
+  VC-DS 172989, no difference. The simulation found one case the first version got wrong ("Subtract 1 X" then
+  "Subtract all Y" when an object can be both X and Y); such questions are now not planned. None of the 1000 VC-DS
+  questions has this form, so the VC-2B-RFT-DS plans, counts and reports are unchanged (checked: same report files).
+
 ## Files
 
 | File | What it does |
@@ -78,4 +102,6 @@ Main comparison, test 800, final method against the majority vote: +150 -37, p <
 | `report.py` | Combines, scores with the authors' function, compares. No GPU |
 | `run.py` | Entry point for the notebook |
 
-Output: `counting_out/` with the counts (`VC-2B-RFT-DS/c*.jsonl`), `choice.json`, `report_*.json` and `report_*.csv`.
+Output: `counting_out/` with, per run, the counts (`<run>/c*.jsonl`) and, for the new runs, the answers
+(`<run>/high*.jsonl`); `choice.json`; the reports `report_smoke|pilot|test.*` (VC-2B-RFT-DS) and `report_<run>_<split>.*`
+(the other runs).
