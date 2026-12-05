@@ -1,6 +1,6 @@
 # Reason-RFT reproduction
 
-Reproducing the results of Reason-RFT (NeurIPS 2025, [paper](https://arxiv.org/abs/2503.20752)) with the authors' released models, and trying an improvement. Nothing is trained.
+Reproducing the results of Reason-RFT (NeurIPS 2025, [paper](https://arxiv.org/abs/2503.20752)) with the authors' released models, and trying improvements. Only a small MLP is trained (`verifier/`); the released models are not.
 
 Every notebook in this folder has its code in a folder of the same name. Notebooks run on Kaggle or Colab and clone this repository themselves.
 
@@ -8,6 +8,7 @@ Every notebook in this folder has its code in a folder of the same name. Noteboo
 |---|---|---|
 | `reason_rft.ipynb` | `reason_rft/` | Reproduces the paper's numbers |
 | `improvement.ipynb` | `improvement/` ([README](improvement/README.md)) | Multi-view voting for Visual Counting |
+| `verifier.ipynb` | `verifier/` ([README](verifier/README.md)) | An MLP on the model's hidden states that checks its answers |
 
 Results: `reason_rft_out/` holds the answers and scores. Open `reason_rft_progress.html` to see them.
 

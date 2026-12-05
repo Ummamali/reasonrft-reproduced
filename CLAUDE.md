@@ -36,6 +36,8 @@ University GenAI course project: reproduce the results of a published paper.
   Its helper code lives in a folder with the same name as the notebook. Changes must be pushed before they can run.
 - `reason_rft.ipynb` and `reason_rft/`: the reproduction. `README.md` explains every file.
 - `improvement.ipynb` and `improvement/`: multi-view voting for Visual Counting. Uses `reason_rft/`.
+- `verifier.ipynb` and `verifier/`: an MLP on hidden states that weights the 5-answer vote. Uses the answers saved in
+  `improvement/improvement_out/`.
 - The finished core run used an earlier one-notebook version of the code.
   Keep run IDs and output files the same so its results stay usable.
 - The current `reason_rft/` code has not finished a full run with the real models.

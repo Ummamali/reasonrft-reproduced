@@ -9,6 +9,8 @@ __pycache__/
 # Large run logs. Answers, settings and scores are kept
 reason_rft_out/logs/
 improvement/improvement_out/logs/
+verifier/verifier_out/logs/
+verifier/verifier_out/features/
 
 # Secrets and local settings
 .env

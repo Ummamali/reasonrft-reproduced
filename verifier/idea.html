@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learned answer checker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: clinical, a methods figure from a paper, calm and exact.
+   IDEA: a scientific plate: one large mechanism figure with callouts, then two small supporting figures.
+   PICTURE: one VC question flows through 5 replies, the frozen model, the MLP, and two vote tallies side by side.
+   COLOUR and TYPE: white, ink, carmine for wrong, prussian for right and for the MLP; Literata throughout.
+   LAYOUT: narrow title block, full-width figure, then the training objective and the fluke checks. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e8eaf0);--mut:light-dark(#5d6472,#9aa2b2);
+  --rule:light-dark(#d9dce3,#2b313d);--red:light-dark(#c1121f,#ff7a7a);--blue:light-dark(#0b4f8a,#7fb3e6);
+  --wash:light-dark(#eef3f9,#16202d);--card:light-dark(#f6f7f9,#161a22)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Literata,Georgia,serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px);max-width:1240px;margin:0 auto}
+h1{font-size:clamp(30px,4.2vw,46px);line-height:1.08;font-weight:600;margin:0 0 14px;text-wrap:balance;max-width:22ch}
+h2{font-size:24px;line-height:1.2;font-weight:600;margin:0 0 10px;text-wrap:balance}
+p{max-width:68ch;margin:0 0 12px}
+.dek{font-size:18px;color:var(--mut);max-width:62ch}
+.rule{border-top:3px solid var(--ink);padding-top:18px}
+figure{margin:22px 0 0}
+figcaption{color:var(--mut);font-size:14.5px;max-width:80ch;margin-top:10px}
+svg.plate{width:100%;height:auto;display:block;color:var(--ink)}
+.scroll{overflow-x:auto}
+.plate text{font-family:Literata,Georgia,serif}
+.t{font-size:13px;fill:currentColor}.ts{font-size:11.5px;fill:var(--mut)}.th{font-size:14.5px;font-weight:600;fill:currentColor}
+.ln{stroke:currentColor;fill:none;stroke-width:1.3}.lm{stroke:var(--mut);fill:none;stroke-width:1.1}
+.box{fill:var(--card);stroke:var(--rule);stroke-width:1.2}
+.mlp{fill:var(--wash);stroke:var(--blue);stroke-width:1.6}
+.red{fill:var(--red)}.blue{fill:var(--blue)}.redS{stroke:var(--red)}.blueS{stroke:var(--blue)}
+.redT{fill:var(--red);font-weight:600}.blueT{fill:var(--blue);font-weight:600}
+.chip{fill:var(--bg);stroke:var(--blue);stroke-width:1.6}
+.hollow{fill:var(--bg);stroke:var(--red);stroke-width:1.6}
+.grey{fill:var(--rule)}
+.key{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:14px;color:var(--mut);margin-top:8px}
+.key span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px;vertical-align:-1px}
+.key .r::before{background:var(--blue)}.key .w::before{border:2px solid var(--red)}.key .g::before{background:var(--rule)}
+table{border-collapse:collapse;width:100%;font-size:15px;margin-top:8px}
+th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;border-bottom:2px solid var(--ink)}
+.note{font-size:13.5px;color:var(--mut)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band">
+  <h1>A small MLP decides which of Reason-RFT's 5 answers to trust</h1>
+  <p class="dek">Reason-RFT stays frozen. It already wrote 5 answers per question; an MLP reads the model's hidden state at each answer, scores it, and the vote counts each reply by its score instead of one each.</p>
+</header>
+
+<section class="band rule">
+  <h2>How one question is answered</h2>
+  <figure>
+    <div class="scroll">
+    <svg class="plate" viewBox="0 0 1120 470" role="img" aria-label="One question gets 5 replies. Majority vote picks 6, which is wrong. The MLP scores the replies that say 7 higher, so the weighted vote picks 7, which is right.">
+      <defs>
+        <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker>
+      </defs>
+
+      <!-- column headings -->
+      <text class="th" x="20" y="28">1  Question</text>
+      <text class="th" x="240" y="28">2  Five replies, T=0.7</text>
+      <text class="th" x="535" y="28">3  Read, don't generate</text>
+      <text class="th" x="770" y="28">4  Score</text>
+      <text class="th" x="900" y="28">5  Vote</text>
+
+      <!-- 1: the question -->
+      <rect class="box" x="20" y="48" width="190" height="270" rx="8"/>
+      <rect x="34" y="62" width="162" height="112" rx="4" fill="var(--wash)"/>
+      <g fill="var(--mut)">
+        <circle cx="62" cy="140" r="12"/><rect x="88" y="120" width="26" height="22" rx="3"/>
+        <circle cx="138" cy="146" r="9"/><rect x="152" y="96" width="30" height="18" rx="3"/>
+        <circle cx="70" cy="96" r="8"/><rect x="112" y="84" width="18" height="16" rx="2"/>
+      </g>
+      <text class="t" x="34" y="198">Subtract all red cubes.</text>
+      <text class="t" x="34" y="216">Add 2 small buses.</text>
+      <text class="t" x="34" y="234">How many objects</text>
+      <text class="t" x="34" y="252">are left?</text>
+      <text class="ts" x="34" y="296">Right answer: 7</text>
+
+      <!-- 2: replies -->
+      <g id="replies">
+        <!-- rows at y = 62, 118, 174, 230, 286 (height 40) -->
+        <rect class="box" x="240" y="62" width="250" height="40" rx="6"/>
+        <rect class="box" x="240" y="118" width="250" height="40" rx="6"/>
+        <rect class="box" x="240" y="174" width="250" height="40" rx="6"/>
+        <rect class="box" x="240" y="230" width="250" height="40" rx="6"/>
+        <rect class="box" x="240" y="286" width="250" height="40" rx="6"/>
+        <g class="ts">
+          <text x="252" y="87">&lt;think&gt; … &lt;/think&gt; &lt;answer&gt;</text>
+          <text x="252" y="143">&lt;think&gt; … &lt;/think&gt; &lt;answer&gt;</text>
+          <text x="252" y="199">&lt;think&gt; … &lt;/think&gt; &lt;answer&gt;</text>
+          <text x="252" y="255">&lt;think&gt; … &lt;/think&gt; &lt;answer&gt;</text>
+          <text x="252" y="311">&lt;think&gt; … &lt;/think&gt; &lt;answer&gt;</text>
+        </g>
+        <rect class="hollow" x="448" y="70" width="30" height="24" rx="4"/><text class="redT" x="463" y="87" text-anchor="middle" font-size="14">6</text>
+        <rect class="chip" x="448" y="126" width="30" height="24" rx="4"/><text class="blueT" x="463" y="143" text-anchor="middle" font-size="14">7</text>
+        <rect class="hollow" x="448" y="182" width="30" height="24" rx="4"/><text class="redT" x="463" y="199" text-anchor="middle" font-size="14">6</text>
+        <rect class="chip" x="448" y="238" width="30" height="24" rx="4"/><text class="blueT" x="463" y="255" text-anchor="middle" font-size="14">7</text>
+        <rect class="hollow" x="448" y="294" width="30" height="24" rx="4"/><text class="redT" x="463" y="311" text-anchor="middle" font-size="14">6</text>
+      </g>
+      <path class="ln" d="M210,183 H232" marker-end="url(#ar)"/>
+
+      <!-- 3: hidden state vectors -->
+      <g>
+        <path class="lm" d="M490,82 H530" marker-end="url(#ar)"/><path class="lm" d="M490,138 H530" marker-end="url(#ar)"/>
+        <path class="lm" d="M490,194 H530" marker-end="url(#ar)"/><path class="lm" d="M490,250 H530" marker-end="url(#ar)"/>
+        <path class="lm" d="M490,306 H530" marker-end="url(#ar)"/>
+      </g>
+      <g fill="var(--mut)">
+        <rect x="540" y="70" width="8" height="24"/><rect x="551" y="76" width="8" height="18"/><rect x="562" y="66" width="8" height="28"/><rect x="573" y="80" width="8" height="14"/><rect x="584" y="72" width="8" height="22"/>
+        <rect x="540" y="130" width="8" height="20"/><rect x="551" y="122" width="8" height="28"/><rect x="562" y="134" width="8" height="16"/><rect x="573" y="126" width="8" height="24"/><rect x="584" y="138" width="8" height="12"/>
+        <rect x="540" y="182" width="8" height="24"/><rect x="551" y="190" width="8" height="16"/><rect x="562" y="178" width="8" height="28"/><rect x="573" y="186" width="8" height="20"/><rect x="584" y="194" width="8" height="12"/>
+        <rect x="540" y="240" width="8" height="22"/><rect x="551" y="234" width="8" height="28"/><rect x="562" y="246" width="8" height="16"/><rect x="573" y="238" width="8" height="24"/><rect x="584" y="250" width="8" height="12"/>
+        <rect x="540" y="298" width="8" height="20"/><rect x="551" y="302" width="8" height="16"/><rect x="562" y="290" width="8" height="28"/><rect x="573" y="296" width="8" height="22"/><rect x="584" y="304" width="8" height="14"/>
+      </g>
+      <text class="ts" x="535" y="350">hidden state at the</text>
+      <text class="ts" x="535" y="365">answer token, layers</text>
+      <text class="ts" x="535" y="380">7, 14, 21, 28</text>
+      <text class="ts" x="535" y="402">frozen Reason-RFT,</text>
+      <text class="ts" x="535" y="417">one forward pass each</text>
+
+      <!-- MLP -->
+      <g class="ln"><path d="M598,82 H636" marker-end="url(#ar)"/><path d="M598,138 H636" marker-end="url(#ar)"/><path d="M598,194 H636" marker-end="url(#ar)"/><path d="M598,250 H636" marker-end="url(#ar)"/><path d="M598,306 H636" marker-end="url(#ar)"/></g>
+      <rect class="mlp" x="640" y="58" width="104" height="272" rx="10"/>
+      <text class="blueT" x="692" y="182" text-anchor="middle" font-size="18">MLP</text>
+      <text class="ts" x="692" y="204" text-anchor="middle">6144 → 256 → 1</text>
+      <text class="ts" x="692" y="350" text-anchor="middle">the only part</text>
+      <text class="ts" x="692" y="365" text-anchor="middle">that is trained</text>
+
+      <!-- 4: scores -->
+      <g class="ln"><path d="M744,82 H766" marker-end="url(#ar)"/><path d="M744,138 H766" marker-end="url(#ar)"/><path d="M744,194 H766" marker-end="url(#ar)"/><path d="M744,250 H766" marker-end="url(#ar)"/><path d="M744,306 H766" marker-end="url(#ar)"/></g>
+      <g class="t">
+        <text x="772" y="80">s −0.9</text><text class="ts" x="772" y="95">weight 0.41</text>
+        <text x="772" y="136">s  0.0</text><text class="ts" x="772" y="151">weight 1.00</text>
+        <text x="772" y="192">s −0.7</text><text class="ts" x="772" y="207">weight 0.50</text>
+        <text x="772" y="248">s +0.2</text><text class="ts" x="772" y="263">weight 1.22</text>
+        <text x="772" y="304">s −1.1</text><text class="ts" x="772" y="319">weight 0.33</text>
+      </g>
+      <text class="ts" x="772" y="350">weight = exp(s)</text>
+
+      <!-- 5: two votes -->
+      <text class="t" x="900" y="72" font-weight="600">Majority vote</text>
+      <text class="t" x="900" y="102">6</text><rect class="red" x="918" y="90" width="150" height="16" rx="2"/><text class="ts" x="1074" y="103">3</text>
+      <text class="t" x="900" y="130">7</text><rect class="blue" x="918" y="118" width="100" height="16" rx="2"/><text class="ts" x="1024" y="131">2</text>
+      <text class="redT" x="900" y="162" font-size="14">picks 6 — wrong</text>
+
+      <line x1="900" y1="190" x2="1100" y2="190" stroke="var(--rule)"/>
+
+      <text class="t" x="900" y="222" font-weight="600">MLP-weighted vote</text>
+      <text class="t" x="900" y="252">6</text><rect class="red" x="918" y="240" width="62" height="16" rx="2"/><text class="ts" x="986" y="253">1.24</text>
+      <text class="t" x="900" y="280">7</text><rect class="blue" x="918" y="268" width="111" height="16" rx="2"/><text class="ts" x="1035" y="281">2.22</text>
+      <text class="blueT" x="900" y="312" font-size="14">picks 7 — right</text>
+      <text class="ts" x="900" y="350">If every score is 0, both</text>
+      <text class="ts" x="900" y="365">votes are the same. Training</text>
+      <text class="ts" x="900" y="380">starts there.</text>
+    </svg>
+    </div>
+    <figcaption>Illustrative scores. The model often undercounts by one, so a wrong count can win the plain vote 3 to 2. If the hidden state at the answer carries a sign that the count is shaky, the MLP lowers those replies' weight and the right answer wins. Nothing new is generated: the 5 replies are the ones already saved.</figcaption>
+  </figure>
+</section>
+
+<section class="band rule">
+  <h2>What the MLP is trained to do: rank within one question</h2>
+  <p>A plain "is this reply right?" classifier mostly learns which questions are hard. That is the same for all 5 replies, so it can't pick between them. We train only on differences inside a question.</p>
+  <figure>
+    <div class="scroll">
+    <svg class="plate" viewBox="0 0 1120 300" role="img" aria-label="Left: a plain classifier separates easy questions from hard ones, which does not help choose. Right: our pairwise loss compares a right and a wrong reply to the same question; questions with all right or all wrong replies teach nothing.">
+      <defs>
+        <marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker>
+      </defs>
+      <!-- left panel -->
+      <text class="th" x="20" y="28">Plain classifier: "is this reply right?"</text>
+      <text class="t" x="20" y="78">Easy question</text>
+      <g><circle class="blue" cx="170" cy="74" r="10"/><circle class="blue" cx="200" cy="74" r="10"/><circle class="blue" cx="230" cy="74" r="10"/><circle class="blue" cx="260" cy="74" r="10"/><circle class="hollow" cx="290" cy="74" r="9"/></g>
+      <text class="t" x="20" y="138">Hard question</text>
+      <g><circle class="hollow" cx="170" cy="134" r="9"/><circle class="hollow" cx="200" cy="134" r="9"/><circle class="blue" cx="230" cy="134" r="10"/><circle class="hollow" cx="260" cy="134" r="9"/><circle class="hollow" cx="290" cy="134" r="9"/></g>
+      <path class="ln" d="M330,74 C390,74 390,134 330,134" marker-end="url(#ar2)"/>
+      <text class="t" x="392" y="100">learns "easy vs hard"</text>
+      <text class="ts" x="392" y="118">high accuracy, but it gives all 5</text>
+      <text class="ts" x="392" y="133">replies of a question the same push</text>
+      <text class="redT" x="20" y="200" font-size="14">Looks good, can't choose between answers.</text>
+
+      <line x1="560" y1="20" x2="560" y2="280" stroke="var(--rule)"/>
+
+      <!-- right panel -->
+      <text class="th" x="590" y="28">Ours: right above wrong, same question</text>
+      <text class="t" x="590" y="78">Mixed question</text>
+      <g><circle class="hollow" cx="740" cy="74" r="9"/><circle class="blue" cx="790" cy="74" r="10"/><circle class="hollow" cx="840" cy="74" r="9"/><circle class="blue" cx="890" cy="74" r="10"/><circle class="hollow" cx="940" cy="74" r="9"/></g>
+      <g class="lm"><path d="M790,90 C790,118 740,118 740,92" marker-end="url(#ar2)"/><path d="M890,90 C890,122 840,122 840,92" marker-end="url(#ar2)"/><path d="M890,90 C890,132 940,132 940,92" marker-end="url(#ar2)"/></g>
+      <text class="ts" x="740" y="150">each arrow: score(right) − score(wrong) should be &gt; 0</text>
+      <text class="t" x="590" y="208">All right</text>
+      <g><circle class="grey" cx="740" cy="204" r="9"/><circle class="grey" cx="770" cy="204" r="9"/><circle class="grey" cx="800" cy="204" r="9"/><circle class="grey" cx="830" cy="204" r="9"/><circle class="grey" cx="860" cy="204" r="9"/></g>
+      <text class="t" x="590" y="248">All wrong</text>
+      <g><circle class="grey" cx="740" cy="244" r="9"/><circle class="grey" cx="770" cy="244" r="9"/><circle class="grey" cx="800" cy="244" r="9"/><circle class="grey" cx="830" cy="244" r="9"/><circle class="grey" cx="860" cy="244" r="9"/></g>
+      <text class="ts" x="890" y="230">no pairs, teach nothing:</text>
+      <text class="ts" x="890" y="245">no choice to make there</text>
+      <text class="blueT" x="590" y="285" font-size="14">Learns only what helps choose.</text>
+    </svg>
+    </div>
+    <div class="key"><span class="r">right reply</span><span class="w">wrong reply</span><span class="g">not used in training</span></div>
+    <figcaption>Loss per pair: −log σ(s<sub>right</sub> − s<sub>wrong</sub>). Only questions with both right and wrong replies give pairs; the run prints how many there are.</figcaption>
+  </figure>
+</section>
+
+<section class="band rule">
+  <h2>How we'll know it isn't a fluke</h2>
+  <p>Decided before the run. Every score comes from an MLP that never saw that question (5-fold cross-validation by question, repeated with 3 fold splits).</p>
+  <table class="stack">
+    <thead><tr><th>Check</th><th>What it rules out</th><th>Passes if</th></tr></thead>
+    <tbody>
+      <tr><td>MLP-weighted vote vs majority vote, 1000 questions</td><td>No real gain</td><td>Sign test p &lt; 0.05</td></tr>
+      <tr><td>Confidence-weighted vote (model's own answer probability)</td><td>The MLP only rediscovers the model's confidence</td><td>The MLP beats it</td></tr>
+      <tr><td>Same MLP on labels shuffled within each question</td><td>A gain from the training setup itself</td><td>No gain over majority vote</td></tr>
+      <tr><td>Each fold split alone</td><td>A lucky split of the questions</td><td>All three agree</td></tr>
+      <tr><td>Ceiling: at least one of the 5 is right</td><td>No room to gain</td><td>At least 5 points above the vote, else stop</td></tr>
+      <tr><td>Linear scorer, each layer alone</td><td>—</td><td>Shows if the MLP's layer helps and where the signal is</td></tr>
+    </tbody>
+  </table>
+  <p class="note" style="margin-top:14px">Run: VC-2B-RFT-DS on the VC-DS benchmark. Baseline single answer 50.75 and majority vote 53.5 are from the 800 test questions already run; the rest is to be measured.</p>
+</section>
+</body>
+</html>
