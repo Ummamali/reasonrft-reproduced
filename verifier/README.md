@@ -46,6 +46,23 @@ strongest at the exact answer tokens (Orgad et al., 2024, "LLMs Know More Than T
 - **Stop early** if the ceiling (at least one of the 5 answers right) is less than 5 points above the majority vote.
 - No setting in `settings.py` is changed after seeing the results.
 
+## Follow-up 1: one scorer on all three signals
+
+The first run found three signals that each rank a right reply above a wrong one: hidden states (within-question AUC
+0.66), agreement among the 5 answers (0.59) and the model's probability of its answer (0.55). Each was used alone.
+`combine.py` trains one linear scorer on all three at once (6144 + 2 inputs). Linear, because in the first run the
+linear scorer did as well as the MLP. Same folds, seeds, settings and loss as above. It reads the saved features, so it
+runs without a GPU, but on a laptop CPU it takes hours: run it on Kaggle (Step 6 of the notebook, a few minutes).
+
+Decided before running it:
+
+- **Main comparison:** combined scorer against the hidden states alone (both linear, both trained here), overall score
+  on all 1000 questions, two-sided sign test. p below 0.05 counts as a real difference.
+- Also reported: probability + agreement alone (no hidden states), against the majority vote, the 800 test questions
+  alone, the shuffled-label control, the within-question AUC, each fold split alone.
+- The hidden-states scorer is trained again here (on a CPU), so its score may differ slightly from report.json.
+- No setting is changed after seeing the results.
+
 ## Files
 
 | File | What it does |
@@ -54,8 +71,9 @@ strongest at the exact answer tokens (Orgad et al., 2024, "LLMs Know More Than T
 | `settings.py` | Which replies, which layers, training settings. Read this first |
 | `data.py` | Reads the saved replies, scores them, computes the ceiling |
 | `features.py` | Reads the hidden states and answer probabilities, one worker per GPU. Needs a GPU |
+| `combine.py` | Follow-up 1: one linear scorer on hidden states, probability and agreement. No GPU |
 | `train.py` | Trains the MLP with cross-validation, chooses answers, compares. Fast on a GPU |
 | `run.py` | Entry point for the notebook |
 
-Output: `verifier_out/` with `labels.json`, `ceiling.json`, `report.json`, `report.csv`. `features/` (about 75 MB)
+Output: `verifier_out/` with `labels.json`, `ceiling.json`, `report.json`, `report.csv`, and `combine.json`, `combine.csv` from follow-up 1. `features/` (about 75 MB)
 is not committed.

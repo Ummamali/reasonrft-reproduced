@@ -2,7 +2,7 @@
 
   prepare   download data and model             ceiling   how much room is there above the vote
   extract   hidden states of every reply (GPU)  train     train the MLP, choose answers, compare
-  worker    used by extract
+  worker    used by extract                     combine   one scorer on all three signals (no GPU)
 """
 import argparse
 import sys
@@ -16,7 +16,7 @@ from .settings import RESULTS, RUN
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("step", choices=["prepare", "ceiling", "extract", "train", "worker"])
+    p.add_argument("step", choices=["prepare", "ceiling", "extract", "train", "combine", "worker"])
     p.add_argument("--part", type=int, default=0)
     p.add_argument("--parts", type=int, default=1)
     p.add_argument("--dtype", default="float16")
@@ -37,6 +37,9 @@ def main():
     elif o.step == "worker":
         from .features import worker
         sys.exit(worker(o.part, o.parts, o.dtype))
+    elif o.step == "combine":
+        from .combine import combine_and_report
+        combine_and_report()
     else:
         from .train import train_and_report
         train_and_report()
