@@ -5,6 +5,10 @@ list the objects in the image; a short program answers the question from that li
 
 So far: single answer 51.2, majority vote of 5 answers 54.3, hidden-state verifier 56.3 (all 1000 questions).
 
+**Status: stopped after the smoke test.** Both question versions failed on format (usable lists 5 and 3 of 8, then
+4 and 3 of 8): the model leaves sizes out or writes "medium", and copied the example line. The analysis below still
+holds; `../counting/` follows it up by asking only for counts.
+
 ## 1. What could be changed
 
 **Parts of the model and of answering a question**
