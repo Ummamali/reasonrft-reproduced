@@ -9,7 +9,7 @@ University GenAI course project: reproduce the results of a published paper.
 - Prefer a paper whose authors have publicly shared the trained model(s).
 - Target model size: 2B or 4B parameters.
 
-## Status (2026-12-01)
+## Status (2026-12-05)
 - Switched away from the previous paper, Visual-RFT (arXiv 2503.01785).
 - Chosen paper: Reason-RFT (NeurIPS 2025, arXiv 2503.20752), code at github.com/tanhuajie/Reason-RFT.
 - Goal: reproduce the numbers possible with the released trained models (Qwen2-VL-2B and 7B checkpoints).
@@ -29,7 +29,47 @@ University GenAI course project: reproduce the results of a published paper.
   saved answers, vote of 10". Test 800: 67.6 vs majority vote 53.5 (+150 -37, p < 0.0001); verifier was 55.5.
   All 1000: 68.0 (baseline 51.2). 2-step questions 32.0 -> 62.5 on test. Remaining errors are mostly off by one
   (miscounting). Results in `counting/counting_out/`.
-- Tracker: `reason_rft_progress.html`. Reads `reason_rft_out/results.js`.
+- How we got there (the story, for the report): the reproduction showed Reason-RFT 2B is weak on VC-DS 2-step
+  questions (DS-M 28.8). Voting (54.3) and the verifier (56.3) only reweight the model's own answers. Analysis of the
+  saved replies showed the model usually sees the objects but loses points in the steps (add-sub: program on the
+  model's own object list 54.4 vs its answer 22.1). Asking for a full object list (`inventory/`) failed on format, so
+  `counting/` asks only plain counts, the question type the model was trained on, and lets a program do the steps.
+  It is a fixed decomposition (program-aided), not agentic tool use: the model never decides to call anything.
+- Extending the counting method to the other Reason-RFT VC runs (commit 181b1b5):
+  - VC-2B-RFT-ID, VC-7B-RFT-DS, VC-7B-RFT-ID. The method is fixed in advance (`settings.FINAL`, the vote of 10), so
+    there is no pilot and all 1000 questions are test questions (split "all").
+  - Main comparison per run: the vote of 10 vs the majority vote of 5, overall on all 1000, sign test.
+  - Baseline: the reproduction's own answer (`reason_rft_out/preds/<run>.jsonl`). Only `high0-4` (5 answers at
+    T=0.7) and `c0-4` (counts) are generated.
+  - `program.py` now also reads CLEVR (VC-ID) questions: size, color, material and shape, with synonyms. It plans 997
+    of 1000, using 1804 counts. Checked against a simulation on random scenes with no mismatches. A bug found
+    ("Subtract 1 X" then "Subtract all Y") was fixed; VC-DS plans and the 2B-DS reports are unchanged (byte-identical).
+  - Notebook: set `RUN` in the Settings cell. Steps 5 and 6 are for VC-2B-RFT-DS only and are skipped for other runs.
+  - Reports: `counting_out/report_<run>_all.json`.
+  - In-domain baselines are already high (2B 96.5, 7B 95.2), so expect little gain there.
+- RUNNING NOW (started 2026-12-05): VC-2B-RFT-ID on Kaggle, interactive session in the open tab "reason-rft-counting"
+  (kaggle.com/code/vision7446/reason-rft-counting/edit), Run All, RUN = "VC-2B-RFT-ID". About 2 hours.
+  - Note: the first Run All stopped after "Get the code" (clicked while the session was starting); run again.
+  - Smoke test passed at 16:35 (Kaggle clock): 8/8 questions answerable per pass, 15/15 whole-number counts. Step 4
+    (all 1000) started right after.
+  - The tab's address bar may show `reason-rft-inventory/edit` after clicking the table of contents; the open notebook
+    is still reason-rft-counting.
+  - When done:
+    - download `counting_out.zip` from the Output panel and unzip it into `counting/counting_out/`;
+    - report the vote of 10 vs the majority vote;
+    - add a "Counts + program" value for the VC-ID column in the IMPROVEMENTS list of `reason_rft_progress.html`;
+    - stop the Kaggle session.
+    - Commit only when the user asks.
+- Next: VC-7B-RFT-DS and VC-7B-RFT-ID, about 6 hours each. Run each one in its own *Save Version → Save & Run All*
+  session (12 h limit). If a session stops, attach its output as an input: finished replies are restored.
+  GPU quota is 30 h a week.
+- Kaggle tips:
+  - Import an updated notebook with File → Import Notebook; it replaces the cells.
+  - Download single output files with the "⋮" next to each file in the Output panel.
+  - Open only one editor tab per notebook. A second tab disrupted the user's session.
+- Tracker: `reason_rft_progress.html`. Reads `reason_rft_out/results.js`. The main results table has rows for our
+  improvements under 2B Reason-RFT (IMPROVEMENTS list in the script). Unfilled cells show "not run".
+- One-number summary so far (VC-2B-RFT DS, all 1000): baseline 51.2, counting method 68.0.
 - Backup paper: Perception-R1 (NeurIPS 2025, arXiv 2504.07954).
 
 ## Why Visual-RFT was dropped
