@@ -100,6 +100,11 @@ University GenAI course project: reproduce the results of a published paper.
   in the repo). All 600: single answer 67.5, big 61.7, marks 58.3 (+96 -245 vs single); marks lose on all three sets.
   Upscaling alone hurts (off the training distribution); marks find 3 of 261 moves, false moves 16 -> 30. Idea page
   marked Unpromising. Results in `mark/mark_out/`.
+- Colour-matched objects (`colour.ipynb`, `colour/`, CPU only, run 2026-12-06): improves Stronger detector by naming and
+  pairing the detector boxes by colour + position (`mark/draw.py` labelling). Pilot, main variant `pair`: all 600 74.1 vs
+  Stronger detector 72.3 (+106 -57, p 0.0002) vs single answer 67.5; ID 87.4, DS-L 67.9, DS-R 66.9; beats both on all three
+  sets (GO ON). Exact moves 82 -> 135. Colour naming alone (`rename`) 73.0. Test split not run (ask first).
+  Results in `colour/colour_out/`.
 - Next: VC-7B-RFT-ID, about 5-6 hours (set `RUN` in the Settings cell). Run each one in its own *Save Version → Save & Run All*
   session (12 h limit). If a session stops, attach its output as an input: finished replies are restored.
   GPU quota is 30 h a week.
