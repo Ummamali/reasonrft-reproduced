@@ -22,23 +22,23 @@ from mark.draw import PALETTE, boxes_found, color_distance, color_of, pixels, st
 from mark.settings import MAX_COST, POSITION_SCALE
 from reason_rft.scoring import author_scorer
 
-from .settings import MAIN, RESULTS, VARIANTS
+from .settings import CHECK_MAIN, MAIN, RESULTS, VARIANTS
 
 REFERENCE = "Stronger detector"
 
 
-def move_pair(start, final_image, final_boxes, h, colours):
-    """(object id, offset, size) or None. start: {object id: box} in the starting image; colours: {object id: colour
-    the object should have in the final image}. Final boxes are paired one to one with the numbered starting boxes;
-    cost = distance on the floor (after mapping and removing the scene's median shift) / POSITION_SCALE + colour
+def pair_objects(start, final_image, final_boxes, h, colours):
+    """{object id: (final box, offset on the floor)}. start: {object id: box} in the starting image; colours: {object id:
+    colour the object should have in the final image}. Final boxes are paired one to one with the numbered starting
+    boxes; cost = distance on the floor (after mapping and removing the scene's median shift) / POSITION_SCALE + colour
     difference. Pairs costing more than the limit are dropped (a box missed in one image is not a move)."""
     ids = list(start)
     if not ids or not final_boxes:
-        return None
+        return {}
     s = np.array([geo.foot(start[k]) for k in ids])
     f = geo.apply(h, np.array([geo.foot(b) for b in final_boxes]))
     if not np.all(np.isfinite(f)):
-        return None
+        return {}
     seen = [color_of(final_image, b) for b in final_boxes]
     colour = np.array([[color_distance(PALETTE[colours[k]], c) if colours.get(k) in PALETTE else 0.0 for c in seen]
                        for k in ids])
@@ -51,12 +51,61 @@ def move_pair(start, final_image, final_boxes, h, colours):
         f = f - np.median(f[cols] - s[rows], axis=0)
         rows, cols = linear_sum_assignment(costs(f))
     c = costs(f)
-    kept = [(r, k) for r, k in zip(rows, cols) if c[r, k] < MAX_COST + 1]
-    if not kept:
+    return {ids[r]: (final_boxes[k], f[k] - s[r]) for r, k in zip(rows, cols) if c[r, k] < MAX_COST + 1}
+
+
+def move_pair(start, final_image, final_boxes, h, colours):
+    """(object id, offset, size) or None: the paired object with the largest offset."""
+    pairs = pair_objects(start, final_image, final_boxes, h, colours)
+    if not pairs:
         return None
-    r, k = max(kept, key=lambda x: np.linalg.norm(f[x[1]] - s[x[0]]))
-    offset = f[k] - s[r]
-    return ids[r], offset, float(np.linalg.norm(offset))
+    k = max(pairs, key=lambda k: np.linalg.norm(pairs[k][1]))
+    return k, pairs[k][1], float(np.linalg.norm(pairs[k][1]))
+
+
+def height(box):
+    return max(box[3] - box[1], 1.0)
+
+
+def size_heights(questions, records, threshold):
+    """{size: median box height (0-1000 units)} of the numbered objects in the starting images. No answers used."""
+    found = {}
+    for items in questions.values():
+        for q, objects, hs, hf, names, single in items:
+            if q["images"][0].exists():
+                start = start_labels(objects, names["init"], boxes_found(records[hs], threshold), pixels(q["images"][0]))
+                for k, box in start.items():
+                    found.setdefault(objects[k]["size"], []).append(height(box))
+    return {size: float(np.median(v)) for size, v in found.items()}
+
+
+def check_steps(saved_steps, objects, start, pairs, final_image, sizes, kinds):
+    """Saved attribute steps without the ones the images contradict (steps are only dropped, never added).
+    colour: change_color(k, new) is dropped if the paired final box looks more like the listed colour than the new one.
+    size:   change_size(k, new) is dropped if k's final/starting box height, relative to the scene's median ratio, is
+            closer to no change than to the change the step says (log scale, size heights from size_heights). The
+            object with the largest offset (the move) is not checked: its distance to the camera changed."""
+    moved = max(pairs, key=lambda k: np.linalg.norm(pairs[k][1])) if pairs else None
+    ratios = {k: np.log(height(pairs[k][0]) / height(start[k])) for k in pairs if k in start}
+    others = [v for k, v in ratios.items() if k != moved]
+    scene = float(np.median(others)) if len(others) >= 2 else 0.0
+    kept, dropped = [], []
+    for step in saved_steps:
+        function, k, value = step
+        drop = False
+        if k in pairs and k in objects:
+            if "colour" in kinds and function == "change_color" and value in PALETTE:
+                seen = color_of(final_image, pairs[k][0])
+                old = objects[k]["color"]
+                drop = old in PALETTE and color_distance(PALETTE[old], seen) < color_distance(PALETTE[value], seen)
+            if "size" in kinds and function == "change_size" and k != moved and k in ratios:
+                old = objects[k]["size"]
+                if old in sizes and value in sizes and old != value:
+                    expected = np.log(sizes[value] / sizes[old])
+                    observed = ratios[k] - scene
+                    drop = abs(observed) < abs(observed - expected)
+        (dropped if drop else kept).append(step)
+    return kept, dropped
 
 
 def floor_maps(questions, maps, records, threshold):
@@ -69,7 +118,10 @@ def floor_maps(questions, maps, records, threshold):
     return out
 
 
-def evaluate(questions, h, records, threshold, variant, scorer):
+CHECKS = {"check": ("colour", "size"), "check colour": ("colour",), "check size": ("size",)}
+
+
+def evaluate(questions, h, records, threshold, variant, scorer, sizes=None):
     result, pooled, missing = {}, [], 0
     for run, items in questions.items():
         per_q = []
@@ -78,10 +130,19 @@ def evaluate(questions, h, records, threshold, variant, scorer):
             saved_steps = [x for x in own if x[0] != MOVE]
             gold_steps = [x for x in gold if x[0] != MOVE]
             top = {v: None for v in VERSIONS}
+            dropped = []
             if all(p.exists() for p in q["images"]):
                 si, fi = pixels(q["images"][0]), pixels(q["images"][1])
                 start = start_labels(objects, names["init"], boxes_found(records[hs], threshold), si)
-                if variant == "pair":
+                if variant in CHECKS:  # moves of pair, attribute steps checked
+                    final_boxes = boxes_found(records[hf], threshold)
+                    after = {"orig": objects, "pred": apply_steps(objects, saved_steps), "gold": apply_steps(objects, gold_steps)}
+                    for v in VERSIONS:
+                        top[v] = move_pair(start, fi, final_boxes, h[run], {k: o["color"] for k, o in after[v].items()})
+                    # pairs for the check by floor position only: the colours of the saved steps would bias it to agree
+                    pairs = pair_objects(start, fi, final_boxes, h[run], {})
+                    saved_steps, dropped = check_steps(saved_steps, objects, start, pairs, fi, sizes, CHECKS[variant])
+                elif variant == "pair":
                     after = {"orig": objects, "pred": apply_steps(objects, saved_steps), "gold": apply_steps(objects, gold_steps)}
                     for v in VERSIONS:
                         top[v] = move_pair(start, fi, boxes_found(records[hf], threshold), h[run],
@@ -93,7 +154,7 @@ def evaluate(questions, h, records, threshold, variant, scorer):
             else:
                 missing += 1
             per_q.append({"run": run, "i": q["i"], "answer": q["answer"], "single": single,
-                          "saved_steps": saved_steps, "gold_steps": gold_steps,
+                          "saved_steps": saved_steps, "gold_steps": gold_steps, "dropped": dropped,
                           "moves": {k: v for f, k, v in gold if f == MOVE},
                           "objects": len(objects), "located": len(objects), "top": top})
         result[run] = score_set(per_q, scorer)
@@ -106,6 +167,17 @@ def compare(a, b):
     better = sum(x > y + 1e-9 for x, y in zip(a, b))
     worse = sum(x < y - 1e-9 for x, y in zip(a, b))
     return {"better": better, "worse": worse, "p": round(sign_test(better, worse), 4)}
+
+
+def drop_breakdown(pooled):
+    """Dropped attribute steps: right to drop (not in the truth) or wrong (a real change), by step type."""
+    out = {}
+    for p in pooled:
+        gold = {(f, k) for f, k, v in steps(p["answer"])}
+        for f, k, v in p.get("dropped", []):
+            row = out.setdefault(f, {"right to drop": 0, "real change dropped": 0})
+            row["real change dropped" if (f, k) in gold else "right to drop"] += 1
+    return out
 
 
 def move_breakdown(pooled):
@@ -146,8 +218,11 @@ def report(split):
     ref, ref_pooled = detect_evaluate(questions, maps, records, threshold, "fixed", "detector", scorer)
     results[REFERENCE] = ref
     per_question[REFERENCE] = ref_pooled
+    sizes = size_heights(questions, records, threshold)
+    print("Median box height of the numbered starting objects by size (no answers used):",
+          {k: round(v, 1) for k, v in sorted(sizes.items())}, flush=True)
     for variant in VARIANTS:
-        result, pooled, missing = evaluate(questions, h, records, threshold, variant, scorer)
+        result, pooled, missing = evaluate(questions, h, records, threshold, variant, scorer, sizes)
         if missing:
             print(f"WARNING {variant}: {missing} questions without both images (no move for them)", flush=True)
         results[variant], per_question[variant] = result, pooled
@@ -155,14 +230,14 @@ def report(split):
     print_report({"results": {k: {c: v[c] for c in list(RUNS) + ["Pooled"]} for k, v in results.items()}, "best": MAIN})
 
     out = {"split": split, "detector": detector, "threshold": threshold, "main": MAIN, "reference": REFERENCE,
-           "results": results, "comparisons": {}, "moves": {}}
+           "size heights": sizes, "results": results, "comparisons": {}, "moves": {}, "dropped steps": {}}
     print(f"\n{'':34}" + "".join(f"{r.replace('ST-2B-RFT-', ''):>18}" for r in RUNS) + f"{'Pooled':>18}")
     for variant in VARIANTS:
-        for against in ["single", REFERENCE]:
+        for against in ["single", REFERENCE] + (["pair"] if variant in CHECKS else []):
             row = {}
             for run in list(RUNS) + [None]:
                 mine = [p for p in per_question[variant] if run in (None, p["run"])]
-                other = [p for p in per_question[REFERENCE] if run in (None, p["run"])]
+                other = [p for p in per_question[REFERENCE if against == "single" else against] if run in (None, p["run"])]
                 assert [p["i"] for p in mine] == [p["i"] for p in other]
                 a = [p["points"]["method"] for p in mine]
                 b = [p["points"]["single"] for p in mine] if against == "single" else [p["points"]["method"] for p in other]
@@ -175,6 +250,13 @@ def report(split):
         out["moves"][name] = {run: move_breakdown([p for p in pooled if p["run"] == run]) for run in RUNS}
         out["moves"][name]["Pooled"] = move_breakdown(pooled)
         print(f"  {name:18}", out["moves"][name]["Pooled"])
+    print("\nAttribute steps dropped by the checks (all test sets):")
+    for name in CHECKS:
+        if name in per_question:
+            out["dropped steps"][name] = {run: drop_breakdown([p for p in per_question[name] if p["run"] == run])
+                                          for run in RUNS}
+            out["dropped steps"][name]["Pooled"] = drop_breakdown(per_question[name])
+            print(f"  {name:14}", out["dropped steps"][name]["Pooled"])
 
     main, reference = results[MAIN], results[REFERENCE]
     key = "Saved steps + program move"
@@ -183,11 +265,17 @@ def report(split):
     out["go on"] = all(wins)
     print(f"\nMain variant ({MAIN}) beats the single answer and {REFERENCE} on {sum(wins)} of 3 test sets: "
           + ("GO ON" if all(wins) else "stop"))
+    if CHECK_MAIN in results:
+        c, pr = results[CHECK_MAIN], results[MAIN]
+        ok = {r: c[r]["scores"][key] - pr[r]["scores"][key] for r in RUNS}
+        out["check go on"] = ok["ST-2B-RFT-DSL"] > 0 and ok["ST-2B-RFT-DSR"] > 0 and ok["ST-2B-RFT-ID"] >= 0
+        print(f"Check attribute steps ({CHECK_MAIN}) vs {MAIN}: " + ", ".join(f"{r[-3:]} {d:+.2f}" for r, d in ok.items())
+              + (" GO ON" if out["check go on"] else " stop") + " (better on DS-L and DS-R, not worse on ID)")
     RESULTS.mkdir(parents=True, exist_ok=True)
     (RESULTS / f"report_{split}.json").write_text(json.dumps(out, indent=1, default=str), encoding="utf-8")
     for name, pooled in per_question.items():
         file = name.lower().replace(" ", "-")
         (RESULTS / f"report_{split}_{file}_questions.jsonl").write_text(
-            "".join(json.dumps({k: p.get(k) for k in ["run", "i", "program", "points"]}, default=str) + "\n"
+            "".join(json.dumps({k: p.get(k) for k in ["run", "i", "program", "points", "dropped"]}, default=str) + "\n"
                     for p in pooled), encoding="utf-8")
     print("Saved", RESULTS / f"report_{split}.json")

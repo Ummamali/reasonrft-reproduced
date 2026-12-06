@@ -23,10 +23,20 @@ RESULTS = Path(os.environ.get("COLOUR_OUT", OUT.parent / "colour_out")).resolve(
 # rename  the move as in Stronger detector (box that left, box that arrived), named by the colour-matched id of the box
 #         that left instead of the nearest Reason-RFT box. Shows how much is naming alone.
 # The reference is Stronger detector's main variant (owlv2-large, fixed, detector map), computed again here.
-VARIANTS = ["pair", "rename"]
+VARIANTS = ["pair", "rename", "check", "check colour", "check size"]
 MAIN = "pair"
 # Go on if MAIN beats both the single answer and Stronger detector on all three test sets (pilot); then the 800 test
 # questions, only if the user agrees.
+
+# ---------------------------------------------------------------- second cheap test: Check attribute steps
+# After pair, Reason-RFT's own attribute steps cost more than the moves: on DS-L and DS-R it adds 134 and 151 steps that
+# are not in the truth, mostly on objects that did not change. The pairs of pair are used to check its steps against
+# the pixels; steps are only dropped, never added (rules in report.check_steps, fixed before any score was seen):
+# check         colour and size steps checked (main)
+# check colour  colour steps only (diagnostic)
+# check size    size steps only (diagnostic)
+# Moves are those of pair. Go on if check beats pair on DS-L and DS-R and is not worse on ID (pilot).
+CHECK_MAIN = "check"
 
 # Detector, score threshold and floor mapping: those of detect/'s pilot report (chosen without answers).
 # Colour and position costs: those of mark/settings.py.
