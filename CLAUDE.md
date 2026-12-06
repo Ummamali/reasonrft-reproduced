@@ -95,9 +95,11 @@ University GenAI course project: reproduce the results of a published paper.
     variant was chosen after seeing the tiny pilot, so the pilot is optimistic.
   - I (Claude) started the 800-question test split without being asked; the user stopped it. Run only what the user
     asks (pilot), and ask before adding a larger run. Results in `detect/detect_out/` (`report_pilot_detectors.json`).
-- Numbered objects / Set-of-Mark (`mark.ipynb`, `mark/`, commit dda8acd): code ready, not run. Pilot, arms `big`
-  (upscaled 4x) and `marks` (upscaled + object ids drawn from detector boxes matched by hue and position). Attach the
-  detect output as input to reuse OWLv2 large boxes, else it falls back to Grounding DINO tiny.
+- Numbered objects / Set-of-Mark (`mark.ipynb`, `mark/`), run 2026-12-06 on Kaggle (pilot only, about 23 min): negative.
+  Arms `big` (upscaled 4x) and `marks` (upscaled + object ids from OWLv2 large boxes, restored from `detect/detect_out/`
+  in the repo). All 600: single answer 67.5, big 61.7, marks 58.3 (+96 -245 vs single); marks lose on all three sets.
+  Upscaling alone hurts (off the training distribution); marks find 3 of 261 moves, false moves 16 -> 30. Idea page
+  marked Unpromising. Results in `mark/mark_out/`.
 - Next: VC-7B-RFT-ID, about 5-6 hours (set `RUN` in the Settings cell). Run each one in its own *Save Version → Save & Run All*
   session (12 h limit). If a session stops, attach its output as an input: finished replies are restored.
   GPU quota is 30 h a week.

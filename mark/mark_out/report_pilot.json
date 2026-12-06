@@ -1,0 +1,179 @@
+{
+ "split": "pilot",
+ "main arm": "marks",
+ "runs": {
+  "ST-2B-RFT-ID": {
+   "questions": 200,
+   "scores": {
+    "single": 76.12,
+    "big": 64.99,
+    "marks": 63.73
+   },
+   "big vs single": {
+    "better": 12,
+    "worse": 75,
+    "p": 0.0
+   },
+   "marks vs single": {
+    "better": 18,
+    "worse": 85,
+    "p": 0.0
+   },
+   "marks vs big": {
+    "better": 26,
+    "worse": 31,
+    "p": 0.5966
+   },
+   "moves": {
+    "single": {
+     "moves in the correct answers": 87,
+     "correct move given (object and direction)": 0,
+     "moved object named, wrong direction": 4,
+     "move given for an object that did not move": 8
+    },
+    "big": {
+     "moves in the correct answers": 87,
+     "correct move given (object and direction)": 0,
+     "moved object named, wrong direction": 1,
+     "move given for an object that did not move": 10
+    },
+    "marks": {
+     "moves in the correct answers": 87,
+     "correct move given (object and direction)": 2,
+     "moved object named, wrong direction": 4,
+     "move given for an object that did not move": 12
+    }
+   }
+  },
+  "ST-2B-RFT-DSL": {
+   "questions": 200,
+   "scores": {
+    "single": 64.92,
+    "big": 60.25,
+    "marks": 58.12
+   },
+   "big vs single": {
+    "better": 36,
+    "worse": 67,
+    "p": 0.0029
+   },
+   "marks vs single": {
+    "better": 38,
+    "worse": 78,
+    "p": 0.0003
+   },
+   "marks vs big": {
+    "better": 25,
+    "worse": 43,
+    "p": 0.0385
+   },
+   "moves": {
+    "single": {
+     "moves in the correct answers": 87,
+     "correct move given (object and direction)": 0,
+     "moved object named, wrong direction": 2,
+     "move given for an object that did not move": 4
+    },
+    "big": {
+     "moves in the correct answers": 87,
+     "correct move given (object and direction)": 0,
+     "moved object named, wrong direction": 2,
+     "move given for an object that did not move": 10
+    },
+    "marks": {
+     "moves in the correct answers": 87,
+     "correct move given (object and direction)": 0,
+     "moved object named, wrong direction": 3,
+     "move given for an object that did not move": 7
+    }
+   }
+  },
+  "ST-2B-RFT-DSR": {
+   "questions": 200,
+   "scores": {
+    "single": 61.42,
+    "big": 59.75,
+    "marks": 53.18
+   },
+   "big vs single": {
+    "better": 49,
+    "worse": 64,
+    "p": 0.1876
+   },
+   "marks vs single": {
+    "better": 40,
+    "worse": 82,
+    "p": 0.0002
+   },
+   "marks vs big": {
+    "better": 29,
+    "worse": 61,
+    "p": 0.001
+   },
+   "moves": {
+    "single": {
+     "moves in the correct answers": 87,
+     "correct move given (object and direction)": 0,
+     "moved object named, wrong direction": 2,
+     "move given for an object that did not move": 4
+    },
+    "big": {
+     "moves in the correct answers": 87,
+     "correct move given (object and direction)": 1,
+     "moved object named, wrong direction": 0,
+     "move given for an object that did not move": 5
+    },
+    "marks": {
+     "moves in the correct answers": 87,
+     "correct move given (object and direction)": 1,
+     "moved object named, wrong direction": 2,
+     "move given for an object that did not move": 11
+    }
+   }
+  }
+ },
+ "pooled": {
+  "questions": 600,
+  "scores": {
+   "single": 67.49,
+   "big": 61.67,
+   "marks": 58.34
+  },
+  "big vs single": {
+   "better": 97,
+   "worse": 206,
+   "p": 0.0
+  },
+  "marks vs single": {
+   "better": 96,
+   "worse": 245,
+   "p": 0.0
+  },
+  "marks vs big": {
+   "better": 80,
+   "worse": 135,
+   "p": 0.0002
+  }
+ },
+ "go on": false,
+ "moves pooled": {
+  "single": {
+   "moves in the correct answers": 261,
+   "correct move given (object and direction)": 0,
+   "moved object named, wrong direction": 8,
+   "move given for an object that did not move": 16
+  },
+  "big": {
+   "moves in the correct answers": 261,
+   "correct move given (object and direction)": 1,
+   "moved object named, wrong direction": 3,
+   "move given for an object that did not move": 25
+  },
+  "marks": {
+   "moves in the correct answers": 261,
+   "correct move given (object and direction)": 3,
+   "moved object named, wrong direction": 9,
+   "move given for an object that did not move": 30
+  }
+ }
+}

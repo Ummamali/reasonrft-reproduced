@@ -1,0 +1,7 @@
+{
+ "detector": "owlv2-large",
+ "threshold": 0.2,
+ "listed objects": 3744,
+ "numbered in start": 3279,
+ "numbered in final": 3199
+}
