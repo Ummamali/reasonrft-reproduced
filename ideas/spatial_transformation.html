@@ -30,13 +30,21 @@
   .edge { fill:none; stroke:var(--muted); stroke-width:1.6; } .elabel { fill:var(--muted); font-size:11px; }
   #tip { position:fixed; z-index:10; display:none; max-width:580px; overflow-x:hidden; max-height:calc(100vh - 16px); overflow-y:auto; background:var(--card); color:var(--text); border:1px solid var(--line);
     border-radius:10px; padding:12px 14px; box-shadow:0 8px 24px rgba(0,0,0,.25); font-size:13px; pointer-events:none; }
-  #tip h3 { margin:0 0 4px; font-size:15px; } #tip b { display:block; margin-top:8px; color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:.04em; }
+  #tip h3, #side h3 { margin:0 0 4px; font-size:15px; } #side h3 { font-size:17px; padding-right:36px; } #tip b, #side b { display:block; margin-top:8px; color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:.04em; }
   .pbar { height:8px; border-radius:4px; background:var(--line); margin:4px 0 6px; overflow:hidden; } .pfill { height:100%; border-radius:4px; }
   table.exp { border-collapse:collapse; width:100%; margin-top:4px; font-variant-numeric:tabular-nums; }
   .exp th { text-align:right; font-weight:600; color:var(--muted); font-size:11px; padding:2px 6px; border-bottom:1px solid var(--line); } .exp th:first-child { text-align:left; padding-left:0; }
   .exp td { padding:3px 6px; border-bottom:1px solid var(--line); vertical-align:top; } .exp td:first-child { padding-left:0; min-width:150px; } .exp td.r { text-align:right; white-space:nowrap; }
   .exp .muted, .exp small { color:var(--muted); } .exp small { font-size:10px; display:block; } .exp .up { color:var(--pro); font-weight:600; } .exp .down { color:var(--unp); font-weight:600; }
-  #tip ul { margin:2px 0 0; padding-left:18px; } #tip p { margin:2px 0 0; }
+  #tip ul, #side ul { margin:2px 0 0; padding-left:18px; } #tip p, #side p { margin:2px 0 0; } #side p { line-height:1.5; }
+  #side { position:fixed; top:0; right:0; height:100%; width:min(620px, 100vw); box-sizing:border-box; z-index:20; overflow-y:auto;
+    background:var(--card); color:var(--text); border-left:1px solid var(--line); box-shadow:-8px 0 24px rgba(0,0,0,.3);
+    padding:18px 20px; font-size:13px; transform:translateX(100%); visibility:hidden; transition:transform .25s ease, visibility 0s .25s; }
+  #side.open { transform:none; visibility:visible; transition:transform .25s ease; }
+  #side b { margin-top:14px; }
+  #sideclose { position:absolute; top:12px; right:12px; width:32px; height:32px; font-size:20px; line-height:1; border:1px solid var(--line);
+    background:var(--bg); color:var(--text); border-radius:6px; cursor:pointer; }
+  .node.sel rect { stroke-width:4; }
   .pill { display:inline-block; padding:1px 9px; border-radius:99px; font-size:12px; font-weight:600; }
   .v-pro { color:var(--pro); background:var(--pro-bg); } .v-neu { color:var(--neu); background:var(--neu-bg); }
   .v-unp { color:var(--unp); background:var(--unp-bg); } .v-base { color:var(--base); background:var(--base-bg); }
@@ -57,17 +65,18 @@
 <div id="wrap"><svg id="g" role="img" aria-label="Graph of ideas tried on Spatial Transformation"></svg></div>
 <header class="panel" id="top">
   <h1>Spatial Transformation: idea graph</h1>
-  <p class="sub">Arrow = parent idea to the idea that grew out of it. Hover a node for its summary. Scroll to zoom, drag to pan. Add ideas in the <code>IDEAS</code> list.</p>
+  <p class="sub">Arrow = parent idea to the idea that grew out of it. Click a node for its details. Scroll to zoom, drag to pan. Add ideas in the <code>IDEAS</code> list.</p>
   <div class="bar">
     <span><i style="color:var(--pro);background:var(--pro-bg)"></i>Promising: iterate on it</span>
     <span><i style="color:var(--neu);background:var(--neu-bg)"></i>Neutral: explore more</span>
     <span><i style="color:var(--unp);background:var(--unp-bg)"></i>Unpromising: negative results</span>
     <span><i style="color:var(--base);background:var(--base-bg)"></i>Baseline</span>
-    <span>Hover a node to see how much of the benchmark (6 runs × 1000 questions) it has been tested on: short bar = cheap test, full bar = mature run.</span>
+    <span>Click a node to see how much of the benchmark (6 runs × 1000 questions) it has been tested on: short bar = cheap test, full bar = mature run.</span>
   </div>
 </header>
 <div class="panel zoom"><button id="zi" title="Zoom in" aria-label="Zoom in">+</button><span id="zl">100%</span><button id="zo" title="Zoom out" aria-label="Zoom out">−</button><button id="zr" title="Fit the whole graph">Fit</button></div>
 <div id="tip" role="tooltip"></div>
+<aside id="side" aria-label="Idea details"><button id="sideclose" title="Close (Esc)" aria-label="Close">×</button><div id="sidebody"></div></aside>
 <script>
 // verdict: pro (Promising) | neu (Neutral) | unp (Unpromising) | base (the reference run, not an idea).
 //  Unpromising = current empirical results are negative on the benchmark.
@@ -135,7 +144,9 @@ IDEAS.forEach(n => n.parents.forEach(pid => { const p = byId[pid];
 // tooltip (built with DOM calls, no innerHTML)
 const tip = document.getElementById("tip");
 const add = (p, tag, text, cls) => { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; p.appendChild(e); return e; };
+const side = document.getElementById("side"), sideBody = document.getElementById("sidebody");
 function fillTip(n) {
+  const tip = sideBody;
   tip.replaceChildren();
   const h = add(tip, "h3", n.title + " "); add(h, "span", LABEL[n.verdict], "pill v-" + n.verdict);
   add(tip, "b", "Tested so far");
@@ -143,11 +154,11 @@ function fillTip(n) {
   fill.style.width = Math.max(n.tested > 0 ? 1 : 0, 100 * n.tested / TOTAL) + "%"; fill.style.background = `var(${COLOR[n.verdict][0]})`;
   add(tip, "p", `${n.stage}: ${n.tested.toLocaleString()} of ${TOTAL.toLocaleString()} questions (${(100 * n.tested / TOTAL).toFixed(1)}%). ${n.scope}`);
   add(tip, "b", "The idea"); add(tip, "p", n.summary);
-  add(tip, "b", "Experiments"); expTable(n.experiments);
+  add(tip, "b", "Experiments"); expTable(tip, n.experiments);
   add(tip, "b", "Final verdict"); add(tip, "p", n.final);
 }
 // experiment row: [label, score, reference score, reference name, wins-losses, p, delta override]
-function expTable(rows) {
+function expTable(tip, rows) {
   const t = add(tip, "table", null, "exp"), hr = add(add(t, "thead"), "tr");
   ["Experiment", "Score", "vs", "Δ", "+ / −", "p"].forEach(h => add(hr, "th", h));
   const tb = add(t, "tbody");
@@ -187,16 +198,25 @@ function titleLines(text, title, max) {
   while (two.getComputedTextLength() > max && rest.length > 1) { rest = rest.slice(0, -1); two.textContent = rest.trimEnd() + "…"; }
   return 2;
 }
+// details panel: opens on a click on a node, closes with ×, Esc or a click on the empty canvas
+let selected = null;
+function openSide(n, g) {
+  fillTip(n); sideBody.scrollTop = 0; side.scrollTop = 0; side.classList.add("open");
+  if (selected) selected.classList.remove("sel"); selected = g; g.classList.add("sel");
+}
+function closeSide() {
+  side.classList.remove("open");
+  if (selected) { selected.classList.remove("sel"); selected.focus({ preventScroll:true }); selected = null; }
+}
+document.getElementById("sideclose").onclick = closeSide;
+addEventListener("keydown", e => { if (e.key === "Escape" && side.classList.contains("open")) closeSide(); });
 const nodes = {};
 IDEAS.forEach(n => { const g = el("g", { class:"node", tabindex:0, role:"button", "aria-label":`${n.title}, ${LABEL[n.verdict]}` });
   el("rect", { x:n.x, y:n.y, width:W, height:H, rx:10, fill:`var(${COLOR[n.verdict][1]})`, stroke:`var(${COLOR[n.verdict][0]})` }, g);
   const lines = titleLines(el("text", { class:"t", x:n.x + 12, y:n.y + 30 }, g), n.title, W - 24);
   el("text", { class:"m", x:n.x + 12, y:n.y + (lines > 1 ? 62 : 52) }, g).textContent = LABEL[n.verdict] + " · " + n.date;
-  g.addEventListener("mouseenter", e => { fillTip(n); tip.style.display = "block"; placeTip(e.clientX, e.clientY); });
-  g.addEventListener("mousemove", e => placeTip(e.clientX, e.clientY));
-  g.addEventListener("mouseleave", () => tip.style.display = "none");
-  g.addEventListener("focus", () => { fillTip(n); tip.style.display = "block"; const b = g.getBoundingClientRect(); placeTip(b.right, b.top); });
-  g.addEventListener("blur", () => tip.style.display = "none");
+  g.addEventListener("click", () => { if (!moved) openSide(n, g); });
+  g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openSide(n, g); } });
   nodes[n.id] = g; });
 
 // zoom and pan through the viewBox
@@ -220,6 +240,7 @@ addEventListener("pointermove", e => { if (!drag) return; const r = svg.getBound
   if (Math.abs(dx) + Math.abs(dy) > 4) { moved = true; svg.classList.add("drag"); tip.style.display = "none"; }
   if (moved) { vb.x = drag.vx - dx / r.width * vb.w; vb.y = drag.vy - dy / r.height * vb.h; apply(); } });
 addEventListener("pointerup", () => { drag = null; svg.classList.remove("drag"); setTimeout(() => moved = false, 0); });
+svg.addEventListener("click", e => { if (!moved && !e.target.closest(".node")) closeSide(); });
 addEventListener("resize", fit);
 
 fit();
