@@ -22,7 +22,7 @@ from mark.draw import PALETTE, boxes_found, color_distance, color_of, pixels, st
 from mark.settings import MAX_COST, POSITION_SCALE
 from reason_rft.scoring import author_scorer
 
-from .settings import CHECK_MAIN, MAIN, RESULTS, VARIANTS
+from .settings import ALIGN_MAIN, ALIGN_MIN_OTHERS, CHECK_MAIN, MAIN, RESULTS, VARIANTS
 
 REFERENCE = "Stronger detector"
 
@@ -61,6 +61,33 @@ def move_pair(start, final_image, final_boxes, h, colours):
         return None
     k = max(pairs, key=lambda k: np.linalg.norm(pairs[k][1]))
     return k, pairs[k][1], float(np.linalg.norm(pairs[k][1]))
+
+
+def move_aligned(start, final_image, final_boxes, h, colours):
+    """(object id, offset, size) or None. Pairs as in move_pair; each object's offset is measured after a correction
+    fitted on the OTHER pairs of the scene (leave one out): an affine map from the mapped final positions to the starting
+    positions if there are ALIGN_MIN_OTHERS or more other pairs, else only their median shift. The moved object cannot
+    distort its own fit, and the camera error shared by the scene cancels out."""
+    pairs = pair_objects(start, final_image, final_boxes, h, colours)
+    if not pairs:
+        return None
+    ids = list(pairs)
+    s = np.array([geo.foot(start[k]) for k in ids])
+    f = geo.apply(h, np.array([geo.foot(pairs[k][0]) for k in ids]))
+    offsets = {}
+    for j, k in enumerate(ids):
+        others = [i for i in range(len(ids)) if i != j]
+        if len(others) >= ALIGN_MIN_OTHERS:
+            a = np.c_[f[others], np.ones(len(others))]
+            m, *_ = np.linalg.lstsq(a, s[others], rcond=None)  # 3x2 affine map
+            predicted = np.r_[f[j], 1.0] @ m
+        elif others:
+            predicted = f[j] - np.median(f[others] - s[others], axis=0)
+        else:
+            predicted = f[j]
+        offsets[k] = predicted - s[j]
+    k = max(offsets, key=lambda k: np.linalg.norm(offsets[k]))
+    return k, offsets[k], float(np.linalg.norm(offsets[k]))
 
 
 def height(box):
@@ -142,6 +169,11 @@ def evaluate(questions, h, records, threshold, variant, scorer, sizes=None):
                     # pairs for the check by floor position only: the colours of the saved steps would bias it to agree
                     pairs = pair_objects(start, fi, final_boxes, h[run], {})
                     saved_steps, dropped = check_steps(saved_steps, objects, start, pairs, fi, sizes, CHECKS[variant])
+                elif variant == "align":
+                    after = {"orig": objects, "pred": apply_steps(objects, saved_steps), "gold": apply_steps(objects, gold_steps)}
+                    for v in VERSIONS:
+                        top[v] = move_aligned(start, fi, boxes_found(records[hf], threshold), h[run],
+                                              {k: o["color"] for k, o in after[v].items()})
                 elif variant == "pair":
                     after = {"orig": objects, "pred": apply_steps(objects, saved_steps), "gold": apply_steps(objects, gold_steps)}
                     for v in VERSIONS:
@@ -233,7 +265,7 @@ def report(split):
            "size heights": sizes, "results": results, "comparisons": {}, "moves": {}, "dropped steps": {}}
     print(f"\n{'':34}" + "".join(f"{r.replace('ST-2B-RFT-', ''):>18}" for r in RUNS) + f"{'Pooled':>18}")
     for variant in VARIANTS:
-        for against in ["single", REFERENCE] + (["pair"] if variant in CHECKS else []):
+        for against in ["single", REFERENCE] + (["pair"] if variant in CHECKS or variant == ALIGN_MAIN else []):
             row = {}
             for run in list(RUNS) + [None]:
                 mine = [p for p in per_question[variant] if run in (None, p["run"])]
@@ -265,6 +297,12 @@ def report(split):
     out["go on"] = all(wins)
     print(f"\nMain variant ({MAIN}) beats the single answer and {REFERENCE} on {sum(wins)} of 3 test sets: "
           + ("GO ON" if all(wins) else "stop"))
+    if ALIGN_MAIN in results:
+        a, pr = results[ALIGN_MAIN], results[MAIN]
+        d = {r: a[r]["scores"][key] - pr[r]["scores"][key] for r in list(RUNS) + ["Pooled"]}
+        out["align go on"] = d["Pooled"] > 0 and d["ST-2B-RFT-DSL"] > 0 and d["ST-2B-RFT-DSR"] > 0 and d["ST-2B-RFT-ID"] >= 0
+        print(f"Per-scene alignment ({ALIGN_MAIN}) vs {MAIN}: " + ", ".join(f"{r[-6:]} {v:+.2f}" for r, v in d.items())
+              + (" GO ON" if out["align go on"] else " stop") + " (better overall and on DS-L and DS-R, not worse on ID)")
     if CHECK_MAIN in results:
         c, pr = results[CHECK_MAIN], results[MAIN]
         ok = {r: c[r]["scores"][key] - pr[r]["scores"][key] for r in RUNS}

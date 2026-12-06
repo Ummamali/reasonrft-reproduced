@@ -23,7 +23,7 @@ RESULTS = Path(os.environ.get("COLOUR_OUT", OUT.parent / "colour_out")).resolve(
 # rename  the move as in Stronger detector (box that left, box that arrived), named by the colour-matched id of the box
 #         that left instead of the nearest Reason-RFT box. Shows how much is naming alone.
 # The reference is Stronger detector's main variant (owlv2-large, fixed, detector map), computed again here.
-VARIANTS = ["pair", "rename", "check", "check colour", "check size"]
+VARIANTS = ["pair", "rename", "check", "check colour", "check size", "align"]
 MAIN = "pair"
 # Go on if MAIN beats both the single answer and Stronger detector on all three test sets (pilot); then the 800 test
 # questions, only if the user agrees.
@@ -37,6 +37,15 @@ MAIN = "pair"
 # check size    size steps only (diagnostic)
 # Moves are those of pair. Go on if check beats pair on DS-L and DS-R and is not worse on ID (pilot).
 CHECK_MAIN = "check"
+
+# ---------------------------------------------------------------- third cheap test: Per-scene alignment
+# After pair, missed moves cost the most of the moves (3.3 points; DS-L 35 missed): one floor mapping per view leaves
+# unmoved objects shifted by tens of units, so the move threshold is high (125-185 on DS-L). align: pairs of pair; each
+# object's offset measured after an affine correction fitted on the other pairs of the scene (leave one out; with fewer
+# than ALIGN_MIN_OTHERS other pairs, only their median shift). Fixed before any score was seen.
+# Go on if align beats pair over all 600 and on DS-L and DS-R, and is not worse on ID (pilot).
+ALIGN_MAIN = "align"
+ALIGN_MIN_OTHERS = 4  # an affine map has 6 numbers: 4 pairs (8 numbers) is the fewest that are not fitted exactly
 
 # Detector, score threshold and floor mapping: those of detect/'s pilot report (chosen without answers).
 # Colour and position costs: those of mark/settings.py.
