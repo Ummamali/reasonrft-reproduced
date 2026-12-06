@@ -11,6 +11,7 @@ PACKAGES = [
     "vllm==0.7.3", "torch==2.5.1", "torchvision==0.20.1", "transformers==4.50.0",
     "math-verify==0.3.3", "latex2sympy2_extended==0.9.3", "antlr4-python3-runtime==4.13.2",
     "accelerate", "pandas", "pyarrow", "pillow", "huggingface-hub", "tqdm", "setuptools<81",
+    "scipy",  # detect/: OWLv2 image processor, Hungarian matching
 ]
 
 
@@ -24,6 +25,8 @@ def clean_env(**extra):
         HF_HOME=str(WORK / "hf"), RRFT_WORK=str(WORK), RRFT_OUT=str(OUT),
         PYTHONUNBUFFERED="1", PYTHONUTF8="1",
     )
+    env.setdefault("HF_HUB_DOWNLOAD_TIMEOUT", "120")  # the default 10 s timed out on Kaggle (2026-12-06)
+    env.setdefault("HF_HUB_ETAG_TIMEOUT", "60")
     env.update({k: str(v) for k, v in extra.items()})
     return env
 
