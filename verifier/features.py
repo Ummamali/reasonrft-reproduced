@@ -13,7 +13,7 @@ from improvement.generate import large_image_folder, make_large_image_folder
 from improvement.settings import LIMITS, find_run
 from reason_rft.config import ROOT
 from reason_rft.environment import clean_env
-from reason_rft.gpu import check_gpus, gpus_needed, pick_dtype
+from reason_rft.gpu import check_gpus, pick_dtype
 
 from .data import answered, key, questions
 from .settings import CHUNK, FEATURES, LAYERS, RUN
@@ -24,26 +24,22 @@ def chunk_file(k):
 
 
 def extract():
-    """Start one worker per GPU (2B) or one worker on both GPUs (7B), and wait. Saved chunks are skipped."""
+    """Start one worker per GPU and wait for them. Chunks that are already saved are skipped."""
     gpus = check_gpus("hf")
     dtype = pick_dtype("auto", gpus)
     job, _ = find_run(RUN)
-    n = gpus_needed(job["size"], gpus)
-    if not n:
-        sys.exit("This model does not fit on this machine. On Kaggle choose GPU T4 x2.")
-    groups = [[g["id"] for g in gpus[k:k + n]] for k in range(0, len(gpus) - n + 1, n)]
     make_large_image_folder(job)  # the same image size limit as when the replies were written
     FEATURES.mkdir(parents=True, exist_ok=True)
     logs = FEATURES.parent / "logs"
     logs.mkdir(parents=True, exist_ok=True)
 
     workers = []
-    for part, ids in enumerate(groups):
-        command = [sys.executable, "-m", "verifier.run", "worker", "--part", str(part), "--parts", str(len(groups)),
+    for part, gpu in enumerate(gpus):
+        command = [sys.executable, "-m", "verifier.run", "worker", "--part", str(part), "--parts", str(len(gpus)),
                    "--dtype", dtype]
         log = logs / f"extract-{part}.log"
         process = subprocess.Popen(command, stdout=open(log, "w"), stderr=subprocess.STDOUT, cwd=ROOT,
-                                   env=clean_env(CUDA_VISIBLE_DEVICES=",".join(ids)))
+                                   env=clean_env(CUDA_VISIBLE_DEVICES=gpu["id"]))
         workers.append((process, log))
 
     while any(process.poll() is None for process, _ in workers):
@@ -77,9 +73,8 @@ def worker(part, parts, dtype):
     processor = AutoProcessor.from_pretrained(folder)
     if processor.image_processor.max_pixels != LIMITS["pixels"]:
         sys.exit(f"Images would be resized to {processor.image_processor.max_pixels} pixels, not as in the replies.")
-    # One GPU (2B) or spread over the visible GPUs (7B). The numbers are the same either way.
     model = Qwen2VLForConditionalGeneration.from_pretrained(
-        folder, torch_dtype=getattr(torch, dtype), attn_implementation="sdpa", device_map="auto").eval()
+        folder, torch_dtype=getattr(torch, dtype), attn_implementation="sdpa").to("cuda").eval()
     by_i = {q["i"]: q for q in questions()}
 
     for k, chunk in todo:
@@ -108,17 +103,16 @@ def read_reply(model, processor, question, reply):
     last = max(j for j, (s, _) in enumerate(offsets) if s < end)
     answer_tokens = [j for j, (s, e) in enumerate(offsets) if s < end and e > start]
 
-    device = model.device  # where the inputs go (the first GPU if the model is spread over two)
-    ids = torch.cat([prompt["input_ids"], torch.tensor([tokens["input_ids"]])], dim=1).to(device)
+    ids = torch.cat([prompt["input_ids"], torch.tensor([tokens["input_ids"]])], dim=1).to("cuda")
     with torch.inference_mode():
         out = model(input_ids=ids, attention_mask=torch.ones_like(ids),
-                    pixel_values=prompt["pixel_values"].to(device, model.dtype),
-                    image_grid_thw=prompt["image_grid_thw"].to(device), output_hidden_states=True)
+                    pixel_values=prompt["pixel_values"].to("cuda", model.dtype),
+                    image_grid_thw=prompt["image_grid_thw"].to("cuda"), output_hidden_states=True)
     before = prompt["input_ids"].shape[1]
-    hidden = torch.stack([out.hidden_states[layer][0, before + last].cpu() for layer in LAYERS]).half().numpy()  # layers may sit on different GPUs
+    hidden = torch.stack([out.hidden_states[layer][0, before + last] for layer in LAYERS]).cpu().half().numpy()
     logprob = 0.0
     for j in answer_tokens:  # the token at position p is predicted by the logits at p - 1
-        logprob += torch.log_softmax(out.logits[0, before + j - 1].float(), dim=-1)[int(ids[0, before + j])].item()
+        logprob += torch.log_softmax(out.logits[0, before + j - 1].float(), dim=-1)[ids[0, before + j]].item()
     return hidden, logprob
 
 

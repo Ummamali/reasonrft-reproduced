@@ -62,6 +62,11 @@ University GenAI course project: reproduce the results of a published paper.
   stays the reported method because it was fixed in advance. Counts are a whole number in about 97% of replies, and the
   program can answer 90-95% of questions per pass. Ceiling 86.7. Results in `counting/counting_out/VC-7B-RFT-DS/` and
   `report_VC-7B-RFT-DS_*`. Added to the tracker as 7B improvement rows (majority vote, counts + program).
+- Verifier on VC-2B-RFT-ID (2026-12-06): `verifier.ipynb` has `RUNS = ["VC-2B-RFT-ID"]` in Settings. It uses the
+  counting/ answers (high0-4) and the reproduction's answer as the single answer. All 1000 are test questions. The
+  ceiling step checks single answer and majority vote against the counting report. Output `verifier_out/VC-2B-RFT-ID/`,
+  download `verifier_out_small.zip`. The VC-2B-RFT-DS ceiling is unchanged. Not yet run on Kaggle.
+  The user decided: no hidden-state verifier on the 7B models.
 - Tracker charts: one bar chart per task, below the main table (paper, reproduction, improvements). A gray stub
   means not run. Colors were validated with the dataviz palette script.
 - Next: VC-7B-RFT-ID, about 5-6 hours (set `RUN` in the Settings cell). Run each one in its own *Save Version → Save & Run All*
