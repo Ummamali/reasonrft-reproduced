@@ -28,13 +28,13 @@
   .hit { fill:none; stroke:transparent; stroke-width:16; cursor:pointer; pointer-events:stroke; }
   .edge.on { stroke:var(--text); stroke-width:3; }
   .edge { fill:none; stroke:var(--muted); stroke-width:1.6; } .elabel { fill:var(--muted); font-size:11px; }
-  #tip { position:fixed; z-index:10; display:none; max-width:520px; background:var(--card); color:var(--text); border:1px solid var(--line);
+  #tip { position:fixed; z-index:10; display:none; max-width:580px; overflow-x:hidden; max-height:calc(100vh - 16px); overflow-y:auto; background:var(--card); color:var(--text); border:1px solid var(--line);
     border-radius:10px; padding:12px 14px; box-shadow:0 8px 24px rgba(0,0,0,.25); font-size:13px; pointer-events:none; }
   #tip h3 { margin:0 0 4px; font-size:15px; } #tip b { display:block; margin-top:8px; color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:.04em; }
   .pbar { height:8px; border-radius:4px; background:var(--line); margin:4px 0 6px; overflow:hidden; } .pfill { height:100%; border-radius:4px; }
   table.exp { border-collapse:collapse; width:100%; margin-top:4px; font-variant-numeric:tabular-nums; }
   .exp th { text-align:right; font-weight:600; color:var(--muted); font-size:11px; padding:2px 6px; border-bottom:1px solid var(--line); } .exp th:first-child { text-align:left; padding-left:0; }
-  .exp td { padding:3px 6px; border-bottom:1px solid var(--line); vertical-align:top; } .exp td:first-child { padding-left:0; } .exp td.r { text-align:right; white-space:nowrap; }
+  .exp td { padding:3px 6px; border-bottom:1px solid var(--line); vertical-align:top; } .exp td:first-child { padding-left:0; min-width:150px; } .exp td.r { text-align:right; white-space:nowrap; }
   .exp .muted, .exp small { color:var(--muted); } .exp small { font-size:10px; display:block; } .exp .up { color:var(--pro); font-weight:600; } .exp .down { color:var(--unp); font-weight:600; }
   #tip ul { margin:2px 0 0; padding-left:18px; } #tip p { margin:2px 0 0; }
   .pill { display:inline-block; padding:1px 9px; border-radius:99px; font-size:12px; font-weight:600; }
@@ -92,7 +92,7 @@ const IDEAS = [
     final:"Negative. The count is now right in 90% of images, but the extra low-score boxes are often on the wrong spot, so every scene gets a large offset and false moves rise from 23 to 85. Worse than the fixed threshold on all three test sets. The detector's boxes, not the count, are the limit.", folder:"detect/detect_out/" },
   { id:"stronger", tested:600, stage:"Cheap test", scope:"ST-2B-RFT, the same 200-question pilot per test set; four detectors on the same 800 images. Move threshold and direction vectors chosen on one half, scored on the other. Run on Kaggle, 2026-12-06 (pilot detections about 1 h; OWLv2 large 3.5 s per image). The 800 test questions were not used: the test run was started and stopped.", title:"Stronger detector, detector floor map", verdict:"pro", parents:["detect"], edge:"objects missed, camera mapping off", edgeWhy:"The tiny detector found the listed number of objects in 16–22% of images (they are 160x120 pixels), and the DS-L/DS-R floor mapping was fitted on Reason-RFT's imprecise boxes.", date:"2026-12-06",
     summary:"Grounding DINO tiny and base, OWLv2 base and large. Per detector, the score threshold at which the number of boxes equals the number of listed objects in the most images; the main detector is the one with the highest such share (no answers used): OWLv2 large, 59.6% (tiny 25.6%). New: the floor mapping of DS-L and DS-R is fitted again on the detector's own boxes (boxes that are each other's nearest neighbour after the first mapping). Everything else as in Moves from a detector.",
-    experiments:[["ID, 200 q: OWLv2 large, detector map", 86.1, 76.1, "single answer", "+77 −8", "<0.001", null], ["DS-L, 200 q", 67.4, 64.9, "single answer", "+34 −24", "0.24", null], ["DS-R, 200 q", 63.5, 61.4, "single answer", "+40 −25", "0.082", null], ["All 600 q", 72.3, 67.5, "single answer", "+151 −57", "<0.001", null], ["…same, Reason-RFT floor map", 70.9, 67.5, "single answer", "+99 −28", "<0.001", null], ["…Grounding DINO tiny, detector map", 71.9, 67.5, "single answer", "+160 −62", "<0.001", null], ["…Grounding DINO base, detector map", 72.3, 67.5, "single answer", "+156 −45", "<0.001", null], ["Exact move added / false moves / missed", "82 / 37 / 78", null, "of 255 moves (tiny with old map: 36 / 23 / 147)", "", "", null]],
+    experiments:[["ID, 200 q: OWLv2 large, detector map", 86.1, 76.1, "single answer", "+77 −8", "<0.001", null], ["DS-L, 200 q", 67.4, 64.9, "single answer", "+34 −24", "0.24", null], ["DS-R, 200 q", 63.5, 61.4, "single answer", "+40 −25", "0.082", null], ["All 600 q", 72.3, 67.5, "single answer", "+151 −57", "<0.001", null], ["…same, Reason-RFT floor map", 70.9, 67.5, "single answer", "+99 −28", "<0.001", null], ["…Grounding DINO tiny, detector map", 71.9, 67.5, "single answer", "+160 −62", "<0.001", null], ["…Grounding DINO base, detector map", 72.3, 67.5, "single answer", "+156 −45", "<0.001", null], ["Exact move added / false moves / missed", "82 / 37 / 78", null, "of 255 moves", "", "", null], ["…tiny, Reason-RFT floor map (before)", "36 / 23 / 147", null, "of 255 moves", "", "", null]],
     final:"Beats the single answer on all three test sets (pilot), +4.8 points over all 600. Most of the gain comes from fitting the floor mapping on the detector's boxes (DS-L/DS-R separation 0.61 → 0.83), not from the detector: every detector lands at 71.6–72.3. Caveat: the detector-map variant was chosen after the tiny detector's pilot numbers were seen, so the pilot result is optimistic; it needs the 800 test questions to confirm. DS-L (p 0.24) and DS-R (p 0.08) gains are not yet significant. Grounding DINO base scores the same as OWLv2 large and is 4.5x faster.", folder:"detect/detect_out/" },
   { id:"mark", tested:0, stage:"Planned", scope:"Code ready (mark.ipynb, mark/, commit dda8acd), not run. Pilot only: 200 questions per test set, 2 arms x 600 answers, one arm per GPU.", title:"Numbered objects (Set-of-Mark)", verdict:"neu", parents:["stronger"], edge:"the model cannot match objects across images", edgeWhy:"The images reach the model as about 24 visual tokens each, and it has to tell by eye which object in the final image is which. Reason-RFT gets 0 of 261 pilot moves right.", date:"2026-12-06",
     summary:"Both images upscaled 4x; every object carries its listed id number in both images, plus one sentence in the question. Reason-RFT answers as usual (same prompt, T=0.1): the model, not a program, decides the steps. Numbers placed without answers: detector boxes tied to the listed objects by colour (hue) and Reason-RFT's box position, final boxes by floor position and colour; an object without a confident match gets no number. Control arm: upscaled only.",
@@ -110,7 +110,7 @@ const IDEAS = [
 const LABEL = { pro:"Promising", neu:"Neutral", unp:"Unpromising", base:"Baseline" };
 const COLOR = { pro:["--pro","--pro-bg"], neu:["--neu","--neu-bg"], unp:["--unp","--unp-bg"], base:["--base","--base-bg"] };
 const TOTAL = 6000; // 6 Spatial Transformation runs x 1000 questions
-const W = 200, H = 64, GX = 70, GY = 34, PAD = 20;
+const W = 200, H = 74, GX = 70, GY = 34, PAD = 20;
 const byId = Object.fromEntries(IDEAS.map(n => [n.id, n]));
 const depth = n => n.depth ?? (n.depth = n.parents.length ? 1 + Math.max(...n.parents.map(p => depth(byId[p]))) : 0);
 IDEAS.forEach(depth);
@@ -172,11 +172,26 @@ function placeTip(x, y) {
   if (l + r.width > innerWidth - 8) l = x - r.width - 16; if (t + r.height > innerHeight - 8) t = innerHeight - r.height - 8;
   tip.style.left = Math.max(8, l) + "px"; tip.style.top = Math.max(8, t) + "px";
 }
+// A title wider than the node is wrapped onto two lines (the second cut with "…" if still too long).
+function titleLines(text, title, max) {
+  text.textContent = title;
+  if (text.getComputedTextLength() <= max) return 1;
+  text.textContent = "";
+  const words = title.split(" "), x = text.getAttribute("x"), y = +text.getAttribute("y");
+  const one = el("tspan", { x, y:y - 7 }, text), two = el("tspan", { x, y:y + 10 }, text);
+  let k = 1;
+  for (; k < words.length; k++) { one.textContent = words.slice(0, k + 1).join(" "); if (one.getComputedTextLength() > max) break; }
+  one.textContent = words.slice(0, k).join(" ");
+  let rest = words.slice(k).join(" ");
+  two.textContent = rest;
+  while (two.getComputedTextLength() > max && rest.length > 1) { rest = rest.slice(0, -1); two.textContent = rest.trimEnd() + "…"; }
+  return 2;
+}
 const nodes = {};
 IDEAS.forEach(n => { const g = el("g", { class:"node", tabindex:0, role:"button", "aria-label":`${n.title}, ${LABEL[n.verdict]}` });
   el("rect", { x:n.x, y:n.y, width:W, height:H, rx:10, fill:`var(${COLOR[n.verdict][1]})`, stroke:`var(${COLOR[n.verdict][0]})` }, g);
-  el("text", { class:"t", x:n.x + 12, y:n.y + 26 }, g).textContent = n.title;
-  el("text", { class:"m", x:n.x + 12, y:n.y + 46 }, g).textContent = LABEL[n.verdict] + " · " + n.date;
+  const lines = titleLines(el("text", { class:"t", x:n.x + 12, y:n.y + 30 }, g), n.title, W - 24);
+  el("text", { class:"m", x:n.x + 12, y:n.y + (lines > 1 ? 62 : 52) }, g).textContent = LABEL[n.verdict] + " · " + n.date;
   g.addEventListener("mouseenter", e => { fillTip(n); tip.style.display = "block"; placeTip(e.clientX, e.clientY); });
   g.addEventListener("mousemove", e => placeTip(e.clientX, e.clientY));
   g.addEventListener("mouseleave", () => tip.style.display = "none");
