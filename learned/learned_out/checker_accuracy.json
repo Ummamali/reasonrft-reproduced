@@ -1,0 +1,10 @@
+{
+ "held-out accuracy": {
+  "shape": 0.9476,
+  "size": 0.9387,
+  "color": 0.9221,
+  "material": 0.9464
+ },
+ "train crops": 7234,
+ "held-out crops": 783
+}

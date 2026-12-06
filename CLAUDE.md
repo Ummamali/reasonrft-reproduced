@@ -115,6 +115,11 @@ University GenAI course project: reproduce the results of a published paper.
 - Robust per-scene alignment (variant `robust` in `colour/`, CPU, run 2026-12-06): trimmed similarity fit per scene.
   Negative: all 600 72.8 vs pair 74.1 (+34 -53); ID 84.4, DS-L 68.3, DS-R 65.7. Per-scene fits add more noise than they
   remove (AUC 0.877 -> 0.834). Idea page: Unpromising. Colour-matched objects (`pair`, 74.1) is still the best.
+- Learned attribute checker (`learned.ipynb`, `learned/`, Kaggle GPU T4 x2, 2026-12-06, about 1.5 h): ResNet-18 on object
+  crops from 1500 TRANCE training questions (centre view, labels from the true answers), drops Reason-RFT attribute steps
+  it contradicts (p >= 0.8). Pilot, all 600: `learned` 75.5 vs pair 74.1 (+85 -39, p < 0.001); ID 86.9 (-0.4, +12 -12),
+  DS-L 69.6, DS-R 70.0. `learned add` 76.2. Go-on rule fixed in advance NOT met (ID slightly worse), so idea page:
+  Neutral; best marker left on Colour-matched. Drops 158 invented steps vs 25 real. Results in `learned/learned_out/`.
 - Next: VC-7B-RFT-ID, about 5-6 hours (set `RUN` in the Settings cell). Run each one in its own *Save Version → Save & Run All*
   session (12 h limit). If a session stops, attach its output as an input: finished replies are restored.
   GPU quota is 30 h a week.

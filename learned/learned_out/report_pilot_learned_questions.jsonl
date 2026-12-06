@@ -1,0 +1,600 @@
+{"run": "ST-2B-RFT-ID", "i": 0, "program": ["change_position", "1", "front"], "points": {"single": 0.5, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 5, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 10, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 15, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 20, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 25, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 30, "program": ["change_position", "4", "behind"], "points": {"single": 0.25, "method": 0.125}, "dropped": [["change_color", "4", "green"], ["change_material", "2", "glass"]], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 35, "program": null, "points": {"single": 0.6667, "method": 1.0}, "dropped": [["change_color", "3", "brown"]], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 40, "program": null, "points": {"single": 0.5, "method": 0.5}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 45, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 50, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 55, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 60, "program": ["change_position", "4", "left"], "points": {"single": 0.5, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 65, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 70, "program": ["change_position", "0", "front"], "points": {"single": 0.5, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 75, "program": ["change_position", "0", "behind"], "points": {"single": 0.5, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 80, "program": ["change_position", "5", "behind"], "points": {"single": 0.3333, "method": 0.4167}, "dropped": [["change_shape", "3", "cylinder"]], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 85, "program": null, "points": {"single": 0.75, "method": 0.75}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 90, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 95, "program": null, "points": {"single": 0.5, "method": 0.5}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 100, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 105, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 110, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 115, "program": ["change_position", "2", "behind"], "points": {"single": 0.5, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 120, "program": ["change_position", "3", "front"], "points": {"single": 1.0, "method": 0.5}, "dropped": [["change_color", "3", "cyan"]], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 125, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 130, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 135, "program": ["change_position", "1", "front"], "points": {"single": 0.3333, "method": 0.5}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 140, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 145, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 150, "program": ["change_position", "2", "behind_left"], "points": {"single": 0.5, "method": 0.75}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 155, "program": null, "points": {"single": 0.5, "method": 0.5}, "dropped": [["change_size", "0", "large"]], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 160, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 165, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 170, "program": ["change_position", "0", "behind_right"], "points": {"single": 0.5, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 175, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 180, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 185, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 190, "program": null, "points": {"single": 0.5, "method": 0.5}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 195, "program": ["change_position", "1", "behind_right"], "points": {"single": 0.5, "method": 1.0}, "dropped": [["change_shape", "9", "cylinder"]], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 200, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 205, "program": ["change_position", "1", "right"], "points": {"single": 0.5, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 210, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 215, "program": ["change_position", "3", "front"], "points": {"single": 0.5, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 220, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 225, "program": ["change_position", "2", "front_right"], "points": {"single": 1.0, "method": 0.6667}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 230, "program": ["change_position", "0", "front"], "points": {"single": 0.5, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 235, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 240, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 245, "program": ["change_position", "3", "behind_right"], "points": {"single": 0.5, "method": 0.5}, "dropped": [["change_size", "3", "small"]], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 250, "program": ["change_position", "8", "left"], "points": {"single": 0.0, "method": 0.25}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 255, "program": null, "points": {"single": 0.5, "method": 0.5}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 260, "program": null, "points": {"single": 0.5, "method": 0.5}, "dropped": [["change_color", "5", "green"]], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 265, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 270, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 275, "program": ["change_position", "2", "behind_right"], "points": {"single": 0.125, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 280, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 285, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 290, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 295, "program": null, "points": {"single": 0.25, "method": 0.0}, "dropped": [["change_color", "1", "cyan"]], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 300, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 305, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 310, "program": ["change_position", "0", "front_left"], "points": {"single": 0.0, "method": 0.5}, "dropped": [["change_shape", "4", "sphere"]], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 315, "program": ["change_position", "3", "right"], "points": {"single": 0.0, "method": 0.5}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 320, "program": null, "points": {"single": 0.0, "method": 0.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 325, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 330, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 335, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 340, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 345, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 350, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 355, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 360, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 365, "program": ["change_position", "2", "behind_right"], "points": {"single": 0.25, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 370, "program": ["change_position", "0", "behind"], "points": {"single": 0.25, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 375, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 380, "program": null, "points": {"single": 1.0, "method": 0.0}, "dropped": [["change_color", "3", "blue"]], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 385, "program": ["change_position", "5", "front_left"], "points": {"single": 0.0, "method": 1.0}, "dropped": [["change_shape", "5", "cube"]], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 390, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 395, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 400, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 405, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 410, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 415, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 420, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 425, "program": null, "points": {"single": 0.0, "method": 0.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 430, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 435, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 440, "program": ["change_position", "3", "front"], "points": {"single": 0.0, "method": 0.5}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 445, "program": ["change_position", "6", "behind_right"], "points": {"single": 0.125, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 450, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 455, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 460, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 465, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 470, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 475, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 480, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 485, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 490, "program": ["change_position", "1", "right"], "points": {"single": 0.25, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 495, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 500, "program": ["change_position", "3", "front"], "points": {"single": 0.5, "method": 0.75}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 505, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 510, "program": null, "points": {"single": 0.5, "method": 0.5}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 515, "program": ["change_position", "0", "front"], "points": {"single": 0.625, "method": 0.375}, "dropped": [["change_shape", "3", "sphere"], ["change_color", "2", "cyan"]], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 520, "program": ["change_position", "4", "right"], "points": {"single": 0.75, "method": 0.875}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 525, "program": ["change_position", "3", "right"], "points": {"single": 0.75, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 530, "program": ["change_position", "1", "front"], "points": {"single": 0.75, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 535, "program": ["change_position", "1", "right"], "points": {"single": 0.75, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 540, "program": ["change_position", "2", "left"], "points": {"single": 0.75, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 545, "program": ["change_position", "3", "left"], "points": {"single": 0.75, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 550, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 555, "program": null, "points": {"single": 0.75, "method": 0.75}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 560, "program": ["change_position", "6", "behind"], "points": {"single": 0.75, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 565, "program": ["change_position", "6", "behind_right"], "points": {"single": 0.75, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 570, "program": ["change_position", "5", "behind"], "points": {"single": 0.75, "method": 0.875}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 575, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 580, "program": null, "points": {"single": 0.75, "method": 0.5}, "dropped": [["change_shape", "6", "cube"]], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 585, "program": ["change_position", "1", "behind_right"], "points": {"single": 0.75, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 590, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 595, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 600, "program": ["change_position", "7", "front_left"], "points": {"single": 0.625, "method": 0.6}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 605, "program": null, "points": {"single": 0.75, "method": 0.75}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 610, "program": ["change_position", "2", "right"], "points": {"single": 0.75, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 615, "program": ["change_position", "3", "behind"], "points": {"single": 0.75, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 620, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 625, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 630, "program": null, "points": {"single": 0.75, "method": 0.75}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 635, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 640, "program": null, "points": {"single": 0.75, "method": 0.75}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 645, "program": null, "points": {"single": 0.75, "method": 0.75}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 650, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 655, "program": ["change_position", "0", "left"], "points": {"single": 0.75, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 660, "program": null, "points": {"single": 0.5, "method": 0.5}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 665, "program": ["change_position", "1", "right"], "points": {"single": 0.75, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 670, "program": ["change_position", "1", "right"], "points": {"single": 0.625, "method": 0.75}, "dropped": [["change_shape", "7", "sphere"]], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 675, "program": ["change_position", "1", "right"], "points": {"single": 0.75, "method": 0.8}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 680, "program": ["change_position", "1", "behind"], "points": {"single": 0.75, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 685, "program": null, "points": {"single": 0.875, "method": 0.875}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 690, "program": ["change_position", "1", "behind_right"], "points": {"single": 0.75, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 695, "program": ["change_position", "6", "behind"], "points": {"single": 0.75, "method": 1.0}, "dropped": [["change_size", "1", "medium"]], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 700, "program": ["change_position", "4", "behind_right"], "points": {"single": 0.75, "method": 0.5}, "dropped": [["change_color", "3", "cyan"], ["change_shape", "4", "cylinder"]], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 705, "program": ["change_position", "1", "left"], "points": {"single": 0.75, "method": 0.875}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 710, "program": ["change_position", "1", "right"], "points": {"single": 0.75, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 715, "program": ["change_position", "6", "front"], "points": {"single": 0.75, "method": 0.75}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 720, "program": ["change_position", "1", "right"], "points": {"single": 0.75, "method": 1.0}, "dropped": [["change_size", "3", "large"]], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 725, "program": ["change_position", "0", "front"], "points": {"single": 1.0, "method": 0.8}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 730, "program": ["change_position", "5", "right"], "points": {"single": 0.5, "method": 0.625}, "dropped": [["change_size", "0", "large"]], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 735, "program": null, "points": {"single": 0.25, "method": 0.125}, "dropped": [["change_shape", "2", "sphere"]], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 740, "program": ["change_position", "8", "right"], "points": {"single": 0.5, "method": 0.75}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 745, "program": ["change_position", "2", "right"], "points": {"single": 0.75, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 750, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 755, "program": ["change_position", "5", "left"], "points": {"single": 0.6667, "method": 0.8333}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 760, "program": ["change_position", "1", "front"], "points": {"single": 0.6667, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 765, "program": ["change_position", "3", "behind"], "points": {"single": 0.6667, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 770, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 775, "program": ["change_position", "1", "right"], "points": {"single": 0.6667, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 780, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 785, "program": ["change_position", "8", "right"], "points": {"single": 0.6667, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 790, "program": ["change_position", "1", "behind_left"], "points": {"single": 0.6667, "method": 0.8333}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 795, "program": ["change_position", "0", "right"], "points": {"single": 0.6667, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 800, "program": ["change_position", "1", "front"], "points": {"single": 0.6667, "method": 0.8333}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 805, "program": ["change_position", "1", "behind"], "points": {"single": 0.3333, "method": 0.6667}, "dropped": [["change_size", "4", "medium"]], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 810, "program": ["change_position", "0", "behind"], "points": {"single": 0.6667, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 815, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 820, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 825, "program": ["change_position", "5", "behind"], "points": {"single": 0.6667, "method": 0.5}, "dropped": [["change_material", "5", "glass"]], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 830, "program": ["change_position", "1", "front"], "points": {"single": 0.6667, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 835, "program": ["change_position", "3", "right"], "points": {"single": 0.6667, "method": 0.6667}, "dropped": [["change_material", "4", "glass"]], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 840, "program": null, "points": {"single": 0.6667, "method": 0.6667}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 845, "program": ["change_position", "2", "left"], "points": {"single": 0.6667, "method": 0.8333}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 850, "program": ["change_position", "2", "right"], "points": {"single": 0.6667, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 855, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 860, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 865, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 870, "program": ["change_position", "0", "behind"], "points": {"single": 0.6667, "method": 1.0}, "dropped": [["change_material", "6", "metal"]], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 875, "program": ["change_position", "6", "behind_right"], "points": {"single": 0.3333, "method": 0.6667}, "dropped": [["change_size", "6", "small"]], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 880, "program": ["change_position", "2", "front"], "points": {"single": 0.6667, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 885, "program": ["change_position", "2", "right"], "points": {"single": 0.6667, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 890, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 895, "program": null, "points": {"single": 0.75, "method": 0.75}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 900, "program": ["change_position", "1", "left"], "points": {"single": 0.6667, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 905, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 910, "program": null, "points": {"single": 0.3333, "method": 0.3333}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 915, "program": ["change_position", "0", "left"], "points": {"single": 0.3333, "method": 0.6667}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 920, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 925, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 930, "program": null, "points": {"single": 0.75, "method": 1.0}, "dropped": [["change_size", "3", "medium"]], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 935, "program": ["change_position", "1", "front"], "points": {"single": 1.0, "method": 0.75}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 940, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 945, "program": ["change_position", "2", "front"], "points": {"single": 0.5, "method": 0.8333}, "dropped": [["change_size", "1", "small"]], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 950, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 955, "program": null, "points": {"single": 0.6667, "method": 0.6667}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 960, "program": ["change_position", "4", "right"], "points": {"single": 0.6667, "method": 1.0}, "dropped": [["change_material", "3", "glass"]], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 965, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 970, "program": ["change_position", "2", "right"], "points": {"single": 0.6667, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 975, "program": null, "points": {"single": 0.6667, "method": 0.6667}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 980, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 985, "program": ["change_position", "4", "left"], "points": {"single": 0.6667, "method": 0.8333}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 990, "program": ["change_position", "4", "behind_right"], "points": {"single": 0.6667, "method": 0.6667}, "dropped": [["change_color", "4", "gray"]], "added": []}
+{"run": "ST-2B-RFT-ID", "i": 995, "program": null, "points": {"single": 0.6667, "method": 0.6667}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 0, "program": ["change_position", "1", "front"], "points": {"single": 0.5, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 5, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 10, "program": null, "points": {"single": 0.6667, "method": 1.0}, "dropped": [["change_material", "3", "metal"]], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 15, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 20, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 25, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 30, "program": ["change_position", "2", "right"], "points": {"single": 0.125, "method": 0.3333}, "dropped": [["change_color", "7", "green"], ["change_shape", "4", "cube"]], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 35, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 40, "program": null, "points": {"single": 0.625, "method": 0.625}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 45, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 50, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 55, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 60, "program": null, "points": {"single": 0.5, "method": 0.5}, "dropped": [["change_shape", "1", "sphere"]], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 65, "program": null, "points": {"single": 0.375, "method": 0.5}, "dropped": [["change_color", "0", "brown"], ["change_material", "0", "glass"], ["change_shape", "6", "cylinder"]], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 70, "program": ["change_position", "0", "front"], "points": {"single": 0.5, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 75, "program": ["change_position", "0", "behind"], "points": {"single": 0.5, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 80, "program": ["change_position", "0", "left"], "points": {"single": 0.3333, "method": 0.3125}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 85, "program": null, "points": {"single": 0.75, "method": 0.75}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 90, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 95, "program": null, "points": {"single": 0.5, "method": 0.5}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 100, "program": null, "points": {"single": 0.6667, "method": 1.0}, "dropped": [["change_size", "2", "small"]], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 105, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 110, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 115, "program": ["change_position", "2", "behind"], "points": {"single": 0.5, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 120, "program": ["change_position", "1", "behind"], "points": {"single": 0.3333, "method": 0.0}, "dropped": [["change_color", "3", "cyan"], ["change_shape", "2", "cylinder"]], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 125, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 130, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 135, "program": ["change_position", "5", "right"], "points": {"single": 0.25, "method": 0.375}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 140, "program": null, "points": {"single": 0.75, "method": 0.75}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 145, "program": ["change_position", "1", "behind_left"], "points": {"single": 1.0, "method": 0.6667}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 150, "program": null, "points": {"single": 0.5, "method": 0.5}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 155, "program": null, "points": {"single": 0.25, "method": 0.25}, "dropped": [["change_size", "0", "large"]], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 160, "program": null, "points": {"single": 0.6667, "method": 0.6667}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 165, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 170, "program": ["change_position", "0", "behind_right"], "points": {"single": 0.5, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 175, "program": ["change_position", "1", "behind"], "points": {"single": 1.0, "method": 0.6667}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 180, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 185, "program": ["change_position", "1", "behind_left"], "points": {"single": 1.0, "method": 0.6667}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 190, "program": null, "points": {"single": 0.5, "method": 0.5}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 195, "program": ["change_position", "1", "behind_left"], "points": {"single": 0.0, "method": 0.1667}, "dropped": [["change_color", "7", "gray"]], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 200, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 205, "program": ["change_position", "1", "right"], "points": {"single": 0.5, "method": 0.6667}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 210, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 215, "program": ["change_position", "3", "front"], "points": {"single": 0.5, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 220, "program": null, "points": {"single": 0.6667, "method": 0.6667}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 225, "program": ["change_position", "4", "right"], "points": {"single": 0.5, "method": 0.375}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 230, "program": null, "points": {"single": 0.5, "method": 0.5}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 235, "program": null, "points": {"single": 0.5, "method": 0.5}, "dropped": [["change_shape", "0", "sphere"], ["change_size", "0", "medium"]], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 240, "program": null, "points": {"single": 0.3333, "method": 0.5}, "dropped": [["change_shape", "5", "sphere"], ["change_shape", "6", "cube"]], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 245, "program": ["change_position", "3", "behind_right"], "points": {"single": 0.5, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 250, "program": ["change_position", "8", "front_right"], "points": {"single": 0.0, "method": 0.25}, "dropped": [["change_material", "5", "metal"]], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 255, "program": ["change_position", "1", "behind"], "points": {"single": 0.5, "method": 0.3333}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 260, "program": ["change_position", "1", "left"], "points": {"single": 1.0, "method": 0.0}, "dropped": [["change_color", "5", "green"]], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 265, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 270, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 275, "program": null, "points": {"single": 0.125, "method": 0.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 280, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 285, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 290, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 295, "program": null, "points": {"single": 0.5, "method": 1.0}, "dropped": [["change_material", "6", "rubber"]], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 300, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 305, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 310, "program": ["change_position", "0", "behind_right"], "points": {"single": 0.0, "method": 0.5}, "dropped": [["change_shape", "4", "cube"]], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 315, "program": ["change_position", "3", "right"], "points": {"single": 0.0, "method": 0.5}, "dropped": [["change_shape", "1", "cube"], ["change_size", "7", "small"]], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 320, "program": ["change_position", "5", "behind_left"], "points": {"single": 0.0, "method": 0.125}, "dropped": [["change_size", "5", "small"]], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 325, "program": null, "points": {"single": 0.3333, "method": 0.5}, "dropped": [["change_color", "2", "yellow"]], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 330, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 335, "program": null, "points": {"single": 0.5, "method": 0.5}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 340, "program": null, "points": {"single": 0.5, "method": 0.5}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 345, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 350, "program": null, "points": {"single": 0.5, "method": 0.5}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 355, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 360, "program": null, "points": {"single": 0.0, "method": 0.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 365, "program": ["change_position", "2", "behind_left"], "points": {"single": 0.0, "method": 0.25}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 370, "program": null, "points": {"single": 0.0, "method": 0.0}, "dropped": [["change_material", "1", "metal"]], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 375, "program": null, "points": {"single": 0.5, "method": 0.5}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 380, "program": null, "points": {"single": 0.125, "method": 0.0}, "dropped": [["change_color", "5", "green"]], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 385, "program": ["change_position", "5", "front_left"], "points": {"single": 0.0, "method": 0.3333}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 390, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 395, "program": null, "points": {"single": 0.3333, "method": 0.3333}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 400, "program": null, "points": {"single": 0.25, "method": 0.25}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 405, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 410, "program": null, "points": {"single": 0.3333, "method": 0.5}, "dropped": [["change_size", "6", "medium"]], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 415, "program": null, "points": {"single": 0.3333, "method": 0.5}, "dropped": [["change_material", "5", "metal"]], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 420, "program": ["change_position", "2", "left"], "points": {"single": 0.5, "method": 0.3333}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 425, "program": null, "points": {"single": 0.0, "method": 0.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 430, "program": null, "points": {"single": 0.5, "method": 0.5}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 435, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 440, "program": null, "points": {"single": 0.0, "method": 0.0}, "dropped": [["change_shape", "0", "sphere"]], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 445, "program": ["change_position", "2", "front"], "points": {"single": 0.0, "method": 0.0833}, "dropped": [["change_color", "2", "purple"]], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 450, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 455, "program": ["change_position", "6", "behind_right"], "points": {"single": 0.25, "method": 0.0}, "dropped": [["change_shape", "5", "sphere"]], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 460, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 465, "program": null, "points": {"single": 0.5, "method": 1.0}, "dropped": [["change_color", "0", "purple"]], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 470, "program": null, "points": {"single": 0.5, "method": 1.0}, "dropped": [["change_color", "0", "yellow"]], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 475, "program": null, "points": {"single": 0.5, "method": 1.0}, "dropped": [["change_color", "5", "gray"]], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 480, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 485, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 490, "program": null, "points": {"single": 0.25, "method": 0.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 495, "program": null, "points": {"single": 0.25, "method": 0.25}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 500, "program": ["change_position", "6", "left"], "points": {"single": 0.5, "method": 0.75}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 505, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 510, "program": null, "points": {"single": 0.375, "method": 0.375}, "dropped": [["change_color", "0", "brown"]], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 515, "program": ["change_position", "0", "front"], "points": {"single": 0.75, "method": 0.625}, "dropped": [["change_shape", "3", "sphere"]], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 520, "program": null, "points": {"single": 0.75, "method": 0.75}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 525, "program": ["change_position", "3", "right"], "points": {"single": 0.75, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 530, "program": ["change_position", "1", "front"], "points": {"single": 0.75, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 535, "program": ["change_position", "1", "right"], "points": {"single": 0.75, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 540, "program": ["change_position", "2", "left"], "points": {"single": 0.75, "method": 0.8}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 545, "program": ["change_position", "3", "left"], "points": {"single": 0.75, "method": 0.75}, "dropped": [["change_material", "0", "rubber"], ["change_material", "4", "rubber"]], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 550, "program": null, "points": {"single": 0.75, "method": 0.75}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 555, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 560, "program": ["change_position", "6", "behind"], "points": {"single": 0.625, "method": 0.75}, "dropped": [["change_size", "4", "large"]], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 565, "program": ["change_position", "6", "behind_left"], "points": {"single": 0.5, "method": 0.625}, "dropped": [["change_size", "2", "medium"], ["change_size", "6", "medium"]], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 570, "program": null, "points": {"single": 0.75, "method": 0.75}, "dropped": [["change_shape", "4", "cube"]], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 575, "program": ["change_position", "3", "front_left"], "points": {"single": 0.75, "method": 0.6}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 580, "program": ["change_position", "0", "left"], "points": {"single": 1.0, "method": 0.5}, "dropped": [["change_color", "6", "cyan"], ["change_shape", "6", "cube"]], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 585, "program": null, "points": {"single": 0.75, "method": 0.75}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 590, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 595, "program": ["change_position", "2", "behind_left"], "points": {"single": 1.0, "method": 0.8}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 600, "program": null, "points": {"single": 0.5, "method": 0.5}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 605, "program": null, "points": {"single": 0.75, "method": 0.75}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 610, "program": null, "points": {"single": 0.5, "method": 0.5}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 615, "program": ["change_position", "3", "left"], "points": {"single": 0.75, "method": 0.875}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 620, "program": null, "points": {"single": 0.5, "method": 0.375}, "dropped": [["change_color", "3", "red"], ["change_shape", "3", "sphere"]], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 625, "program": ["change_position", "4", "behind"], "points": {"single": 1.0, "method": 0.8}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 630, "program": null, "points": {"single": 0.75, "method": 0.75}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 635, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 640, "program": null, "points": {"single": 0.8, "method": 1.0}, "dropped": [["change_shape", "2", "cylinder"]], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 645, "program": ["change_position", "6", "behind_left"], "points": {"single": 0.75, "method": 0.75}, "dropped": [["change_material", "1", "rubber"]], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 650, "program": null, "points": {"single": 0.875, "method": 0.875}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 655, "program": ["change_position", "0", "left"], "points": {"single": 0.5, "method": 0.75}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 660, "program": null, "points": {"single": 0.5, "method": 0.5}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 665, "program": ["change_position", "1", "right"], "points": {"single": 0.75, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 670, "program": ["change_position", "5", "front"], "points": {"single": 0.375, "method": 0.3125}, "dropped": [["change_shape", "7", "cylinder"]], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 675, "program": ["change_position", "4", "behind"], "points": {"single": 0.625, "method": 0.55}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 680, "program": ["change_position", "1", "behind"], "points": {"single": 0.75, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 685, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 690, "program": ["change_position", "1", "behind_right"], "points": {"single": 0.625, "method": 0.875}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 695, "program": null, "points": {"single": 0.625, "method": 0.625}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 700, "program": ["change_position", "3", "left"], "points": {"single": 0.625, "method": 0.5}, "dropped": [["change_color", "3", "cyan"]], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 705, "program": ["change_position", "1", "behind"], "points": {"single": 0.75, "method": 0.8125}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 710, "program": ["change_position", "1", "right"], "points": {"single": 0.625, "method": 0.75}, "dropped": [["change_color", "7", "green"]], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 715, "program": null, "points": {"single": 0.75, "method": 0.75}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 720, "program": null, "points": {"single": 0.75, "method": 0.5}, "dropped": [["change_material", "1", "rubber"]], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 725, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 730, "program": ["change_position", "5", "right"], "points": {"single": 0.5, "method": 0.625}, "dropped": [["change_size", "0", "large"]], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 735, "program": null, "points": {"single": 0.375, "method": 0.375}, "dropped": [["change_shape", "2", "sphere"]], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 740, "program": ["change_position", "8", "right"], "points": {"single": 0.75, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 745, "program": null, "points": {"single": 0.5, "method": 0.5}, "dropped": [["change_shape", "0", "sphere"]], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 750, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 755, "program": ["change_position", "5", "front_left"], "points": {"single": 0.6667, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 760, "program": ["change_position", "1", "behind_left"], "points": {"single": 0.6667, "method": 0.625}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 765, "program": null, "points": {"single": 0.6667, "method": 0.6667}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 770, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 775, "program": ["change_position", "1", "right"], "points": {"single": 0.6667, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 780, "program": ["change_position", "3", "front_right"], "points": {"single": 0.3333, "method": 0.3333}, "dropped": [["change_size", "0", "medium"], ["change_size", "5", "medium"]], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 785, "program": ["change_position", "8", "right"], "points": {"single": 0.1875, "method": 0.5833}, "dropped": [["change_shape", "8", "sphere"], ["change_color", "1", "purple"]], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 790, "program": ["change_position", "1", "behind_left"], "points": {"single": 0.3333, "method": 0.5}, "dropped": [["change_shape", "4", "cube"]], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 795, "program": ["change_position", "0", "right"], "points": {"single": 0.6667, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 800, "program": null, "points": {"single": 0.6667, "method": 0.6667}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 805, "program": ["change_position", "2", "right"], "points": {"single": 0.3333, "method": 0.4167}, "dropped": [["change_size", "4", "medium"]], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 810, "program": null, "points": {"single": 0.6667, "method": 0.6667}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 815, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 820, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 825, "program": ["change_position", "1", "front_left"], "points": {"single": 0.6667, "method": 0.4167}, "dropped": [["change_material", "5", "glass"]], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 830, "program": null, "points": {"single": 0.6667, "method": 0.6667}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 835, "program": null, "points": {"single": 0.6667, "method": 0.3333}, "dropped": [["change_material", "4", "glass"]], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 840, "program": null, "points": {"single": 0.6667, "method": 0.6667}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 845, "program": ["change_position", "2", "front_left"], "points": {"single": 0.6667, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 850, "program": null, "points": {"single": 0.6667, "method": 0.6667}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 855, "program": ["change_position", "2", "behind_left"], "points": {"single": 1.0, "method": 0.75}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 860, "program": ["change_position", "0", "front"], "points": {"single": 0.75, "method": 0.6}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 865, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 870, "program": null, "points": {"single": 0.6667, "method": 0.6667}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 875, "program": ["change_position", "6", "behind_left"], "points": {"single": 0.1667, "method": 0.1667}, "dropped": [["change_material", "0", "rubber"]], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 880, "program": ["change_position", "2", "behind_left"], "points": {"single": 0.6667, "method": 0.8333}, "dropped": [["change_size", "1", "medium"]], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 885, "program": ["change_position", "2", "behind_left"], "points": {"single": 0.6667, "method": 0.8333}, "dropped": [["change_size", "0", "medium"]], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 890, "program": ["change_position", "5", "behind_left"], "points": {"single": 0.5, "method": 0.375}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 895, "program": ["change_position", "5", "behind"], "points": {"single": 0.8333, "method": 0.625}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 900, "program": null, "points": {"single": 0.6667, "method": 0.6667}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 905, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 910, "program": ["change_position", "2", "behind"], "points": {"single": 0.3333, "method": 0.3333}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 915, "program": ["change_position", "8", "left"], "points": {"single": 0.375, "method": 0.5}, "dropped": [["change_color", "1", "yellow"]], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 920, "program": null, "points": {"single": 0.8333, "method": 0.8333}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 925, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 930, "program": null, "points": {"single": 0.75, "method": 1.0}, "dropped": [["change_shape", "0", "sphere"]], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 935, "program": null, "points": {"single": 0.3333, "method": 0.3333}, "dropped": [["change_material", "0", "metal"]], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 940, "program": null, "points": {"single": 0.75, "method": 1.0}, "dropped": [["change_color", "0", "purple"]], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 945, "program": ["change_position", "2", "front"], "points": {"single": 0.6667, "method": 1.0}, "dropped": [["change_size", "1", "small"]], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 950, "program": null, "points": {"single": 0.75, "method": 0.75}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 955, "program": null, "points": {"single": 0.6667, "method": 0.6667}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 960, "program": null, "points": {"single": 0.6667, "method": 0.6667}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 965, "program": ["change_position", "7", "behind_left"], "points": {"single": 0.6, "method": 0.5}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 970, "program": ["change_position", "2", "behind_right"], "points": {"single": 0.6667, "method": 0.625}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 975, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 980, "program": null, "points": {"single": 0.75, "method": 0.75}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 985, "program": ["change_position", "4", "front_left"], "points": {"single": 0.6667, "method": 0.75}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 990, "program": ["change_position", "4", "behind_right"], "points": {"single": 0.6667, "method": 0.6667}, "dropped": [["change_shape", "3", "sphere"], ["change_color", "4", "gray"]], "added": []}
+{"run": "ST-2B-RFT-DSL", "i": 995, "program": ["change_position", "8", "front_left"], "points": {"single": 0.4167, "method": 0.4167}, "dropped": [["change_size", "4", "small"]], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 0, "program": ["change_position", "1", "front"], "points": {"single": 0.5, "method": 1.0}, "dropped": [["change_size", "1", "small"]], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 5, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 10, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 15, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 20, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 25, "program": ["change_position", "2", "behind_right"], "points": {"single": 0.5, "method": 0.4}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 30, "program": ["change_position", "2", "front_right"], "points": {"single": 0.5, "method": 0.75}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 35, "program": null, "points": {"single": 0.5, "method": 0.5}, "dropped": [["change_color", "3", "brown"]], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 40, "program": null, "points": {"single": 0.3333, "method": 0.0}, "dropped": [["change_material", "7", "glass"], ["change_shape", "7", "sphere"], ["change_material", "4", "glass"]], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 45, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 50, "program": null, "points": {"single": 0.6667, "method": 1.0}, "dropped": [["change_size", "1", "medium"]], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 55, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 60, "program": ["change_position", "4", "left"], "points": {"single": 0.5, "method": 1.0}, "dropped": [["change_size", "5", "medium"]], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 65, "program": ["change_position", "5", "behind_left"], "points": {"single": 0.5, "method": 0.4}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 70, "program": ["change_position", "0", "front"], "points": {"single": 0.3333, "method": 0.5}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 75, "program": ["change_position", "0", "behind"], "points": {"single": 0.3333, "method": 1.0}, "dropped": [["change_size", "2", "small"], ["change_size", "1", "medium"]], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 80, "program": null, "points": {"single": 0.0, "method": 0.0}, "dropped": [["change_size", "5", "medium"], ["change_size", "6", "small"], ["change_shape", "3", "cylinder"]], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 85, "program": ["change_position", "4", "front_right"], "points": {"single": 0.6667, "method": 0.5}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 90, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 95, "program": null, "points": {"single": 0.5, "method": 0.5}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 100, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 105, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 110, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 115, "program": ["change_position", "2", "behind_left"], "points": {"single": 0.5, "method": 0.5}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 120, "program": ["change_position", "1", "behind"], "points": {"single": 0.6667, "method": 0.5}, "dropped": [["change_color", "3", "cyan"], ["change_color", "2", "red"]], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 125, "program": ["change_position", "5", "behind_left"], "points": {"single": 0.6667, "method": 0.5}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 130, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 135, "program": ["change_position", "5", "right"], "points": {"single": 0.25, "method": 0.375}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 140, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 145, "program": null, "points": {"single": 0.6667, "method": 1.0}, "dropped": [["change_size", "1", "medium"]], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 150, "program": null, "points": {"single": 0.5, "method": 0.5}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 155, "program": null, "points": {"single": 0.0, "method": 0.0}, "dropped": [["change_size", "0", "large"], ["change_size", "2", "medium"]], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 160, "program": null, "points": {"single": 0.6667, "method": 1.0}, "dropped": [["change_color", "2", "purple"]], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 165, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 170, "program": ["change_position", "0", "behind_right"], "points": {"single": 0.5, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 175, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 180, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 185, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 190, "program": null, "points": {"single": 0.5, "method": 0.5}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 195, "program": ["change_position", "5", "behind_left"], "points": {"single": 0.125, "method": 0.1667}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 200, "program": null, "points": {"single": 0.3333, "method": 0.3333}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 205, "program": ["change_position", "1", "right"], "points": {"single": 0.5, "method": 0.6667}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 210, "program": null, "points": {"single": 0.5, "method": 0.5}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 215, "program": ["change_position", "3", "front"], "points": {"single": 0.5, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 220, "program": null, "points": {"single": 0.5, "method": 0.5}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 225, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 230, "program": null, "points": {"single": 0.5, "method": 0.5}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 235, "program": null, "points": {"single": 0.5, "method": 0.5}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 240, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 245, "program": ["change_position", "3", "behind_right"], "points": {"single": 0.5, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 250, "program": ["change_position", "8", "behind"], "points": {"single": 0.0, "method": 0.125}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 255, "program": null, "points": {"single": 0.5, "method": 0.5}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 260, "program": ["change_position", "5", "right"], "points": {"single": 0.5, "method": 0.0}, "dropped": [["change_color", "5", "green"]], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 265, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 270, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 275, "program": ["change_position", "2", "right"], "points": {"single": 0.0, "method": 0.5}, "dropped": [["change_shape", "3", "sphere"]], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 280, "program": null, "points": {"single": 0.5, "method": 0.5}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 285, "program": ["change_position", "0", "behind"], "points": {"single": 1.0, "method": 0.5}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 290, "program": null, "points": {"single": 0.5, "method": 0.5}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 295, "program": null, "points": {"single": 0.5, "method": 0.5}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 300, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 305, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 310, "program": null, "points": {"single": 0.0, "method": 0.0}, "dropped": [["change_size", "4", "small"]], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 315, "program": ["change_position", "3", "right"], "points": {"single": 0.0, "method": 0.5}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 320, "program": ["change_position", "7", "right"], "points": {"single": 0.0, "method": 0.25}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 325, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 330, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 335, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 340, "program": ["change_position", "5", "behind_left"], "points": {"single": 0.3333, "method": 0.3333}, "dropped": [["change_material", "1", "metal"]], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 345, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 350, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 355, "program": null, "points": {"single": 0.3333, "method": 0.3333}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 360, "program": null, "points": {"single": 0.0, "method": 0.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 365, "program": ["change_position", "2", "behind_right"], "points": {"single": 0.25, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 370, "program": null, "points": {"single": 0.25, "method": 0.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 375, "program": null, "points": {"single": 0.3333, "method": 0.5}, "dropped": [["change_shape", "4", "cube"]], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 380, "program": null, "points": {"single": 0.0, "method": 0.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 385, "program": ["change_position", "5", "front_left"], "points": {"single": 0.0, "method": 0.3333}, "dropped": [["change_shape", "5", "sphere"]], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 390, "program": null, "points": {"single": 0.25, "method": 0.25}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 395, "program": null, "points": {"single": 0.5, "method": 1.0}, "dropped": [["change_shape", "6", "cube"]], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 400, "program": null, "points": {"single": 0.0, "method": 0.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 405, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 410, "program": null, "points": {"single": 0.5, "method": 0.5}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 415, "program": ["change_position", "0", "front"], "points": {"single": 1.0, "method": 0.5}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 420, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 425, "program": ["change_position", "5", "behind_right"], "points": {"single": 0.0, "method": 0.5}, "dropped": [["change_color", "5", "cyan"], ["change_size", "5", "small"], ["change_shape", "8", "cylinder"]], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 430, "program": null, "points": {"single": 0.25, "method": 0.3333}, "dropped": [["change_shape", "5", "sphere"]], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 435, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 440, "program": ["change_position", "4", "behind"], "points": {"single": 0.0, "method": 0.25}, "dropped": [["change_shape", "5", "cube"]], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 445, "program": ["change_position", "6", "behind_right"], "points": {"single": 0.0, "method": 1.0}, "dropped": [["change_material", "3", "metal"]], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 450, "program": ["change_position", "1", "right"], "points": {"single": 0.25, "method": 0.0}, "dropped": [["change_color", "2", "green"], ["change_color", "1", "green"]], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 455, "program": ["change_position", "5", "behind_left"], "points": {"single": 0.1667, "method": 0.1667}, "dropped": [["change_size", "1", "small"]], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 460, "program": null, "points": {"single": 0.5, "method": 0.5}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 465, "program": null, "points": {"single": 0.3333, "method": 0.5}, "dropped": [["change_color", "0", "gray"]], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 470, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 475, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 480, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 485, "program": ["change_position", "2", "right"], "points": {"single": 0.0, "method": 0.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 490, "program": ["change_position", "1", "right"], "points": {"single": 0.0, "method": 0.5}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 495, "program": ["change_position", "5", "right"], "points": {"single": 0.0, "method": 0.0}, "dropped": [["change_shape", "5", "cylinder"]], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 500, "program": ["change_position", "6", "left"], "points": {"single": 0.5, "method": 0.75}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 505, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 510, "program": ["change_position", "4", "behind"], "points": {"single": 0.25, "method": 0.25}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 515, "program": ["change_position", "0", "front"], "points": {"single": 0.625, "method": 0.625}, "dropped": [["change_color", "2", "cyan"]], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 520, "program": null, "points": {"single": 0.75, "method": 0.5}, "dropped": [["change_shape", "0", "sphere"]], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 525, "program": ["change_position", "3", "right"], "points": {"single": 0.75, "method": 1.0}, "dropped": [["change_size", "0", "medium"]], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 530, "program": ["change_position", "1", "front"], "points": {"single": 0.75, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 535, "program": ["change_position", "1", "right"], "points": {"single": 0.5, "method": 0.75}, "dropped": [["change_shape", "0", "cube"]], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 540, "program": null, "points": {"single": 0.5625, "method": 0.5}, "dropped": [["change_material", "1", "glass"]], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 545, "program": ["change_position", "5", "front_right"], "points": {"single": 0.75, "method": 0.8125}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 550, "program": null, "points": {"single": 0.75, "method": 0.75}, "dropped": [["change_material", "1", "metal"]], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 555, "program": null, "points": {"single": 0.5, "method": 0.5}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 560, "program": ["change_position", "6", "behind"], "points": {"single": 0.5, "method": 0.75}, "dropped": [["change_material", "5", "metal"]], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 565, "program": ["change_position", "6", "behind"], "points": {"single": 0.75, "method": 0.875}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 570, "program": null, "points": {"single": 0.75, "method": 0.75}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 575, "program": ["change_position", "4", "right"], "points": {"single": 0.75, "method": 0.6}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 580, "program": ["change_position", "0", "left"], "points": {"single": 0.75, "method": 0.5}, "dropped": [["change_shape", "6", "cube"]], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 585, "program": ["change_position", "1", "behind_right"], "points": {"single": 0.75, "method": 0.8}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 590, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 595, "program": null, "points": {"single": 0.75, "method": 0.75}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 600, "program": ["change_position", "7", "front"], "points": {"single": 0.5, "method": 0.5625}, "dropped": [["change_size", "3", "medium"]], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 605, "program": ["change_position", "4", "front_left"], "points": {"single": 0.75, "method": 0.75}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 610, "program": ["change_position", "2", "behind_right"], "points": {"single": 0.5, "method": 0.625}, "dropped": [["change_material", "2", "glass"], ["change_material", "4", "glass"]], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 615, "program": ["change_position", "3", "behind"], "points": {"single": 0.75, "method": 1.0}, "dropped": [["change_material", "1", "rubber"]], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 620, "program": ["change_position", "4", "behind"], "points": {"single": 0.75, "method": 0.75}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 625, "program": ["change_position", "0", "front_right"], "points": {"single": 1.0, "method": 0.8}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 630, "program": null, "points": {"single": 0.75, "method": 0.75}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 635, "program": null, "points": {"single": 0.75, "method": 0.75}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 640, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 645, "program": null, "points": {"single": 0.75, "method": 0.75}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 650, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 655, "program": ["change_position", "0", "left"], "points": {"single": 0.75, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 660, "program": ["change_position", "6", "front"], "points": {"single": 0.5, "method": 0.5625}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 665, "program": null, "points": {"single": 0.75, "method": 0.75}, "dropped": [["change_material", "4", "glass"]], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 670, "program": ["change_position", "1", "right"], "points": {"single": 0.5, "method": 0.625}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 675, "program": ["change_position", "1", "right"], "points": {"single": 0.625, "method": 0.875}, "dropped": [["change_shape", "3", "cube"]], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 680, "program": ["change_position", "6", "right"], "points": {"single": 0.625, "method": 0.5625}, "dropped": [["change_material", "6", "metal"]], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 685, "program": null, "points": {"single": 0.75, "method": 0.75}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 690, "program": ["change_position", "1", "behind_right"], "points": {"single": 0.75, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 695, "program": ["change_position", "6", "behind"], "points": {"single": 0.75, "method": 1.0}, "dropped": [["change_shape", "8", "cylinder"]], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 700, "program": null, "points": {"single": 0.75, "method": 0.75}, "dropped": [["change_color", "3", "cyan"]], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 705, "program": ["change_position", "1", "left"], "points": {"single": 0.75, "method": 0.875}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 710, "program": ["change_position", "8", "left"], "points": {"single": 0.75, "method": 0.8125}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 715, "program": null, "points": {"single": 0.8125, "method": 0.75}, "dropped": [["change_size", "5", "medium"]], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 720, "program": ["change_position", "1", "right"], "points": {"single": 0.75, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 725, "program": null, "points": {"single": 0.6, "method": 0.75}, "dropped": [["change_shape", "5", "sphere"]], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 730, "program": ["change_position", "5", "front"], "points": {"single": 0.5, "method": 0.625}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 735, "program": null, "points": {"single": 0.5, "method": 0.375}, "dropped": [["change_material", "0", "glass"], ["change_shape", "2", "sphere"]], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 740, "program": ["change_position", "8", "right"], "points": {"single": 0.4375, "method": 0.625}, "dropped": [["change_material", "2", "rubber"], ["change_color", "0", "blue"]], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 745, "program": ["change_position", "2", "right"], "points": {"single": 0.75, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 750, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 755, "program": ["change_position", "5", "front_left"], "points": {"single": 0.6667, "method": 1.0}, "dropped": [["change_shape", "7", "cube"]], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 760, "program": ["change_position", "1", "front"], "points": {"single": 0.5, "method": 0.8333}, "dropped": [["change_shape", "5", "cube"]], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 765, "program": ["change_position", "3", "behind"], "points": {"single": 0.6667, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 770, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 775, "program": ["change_position", "1", "right"], "points": {"single": 0.6667, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 780, "program": null, "points": {"single": 0.6667, "method": 0.6667}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 785, "program": ["change_position", "8", "right"], "points": {"single": 0.6667, "method": 0.75}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 790, "program": ["change_position", "1", "behind_left"], "points": {"single": 0.6667, "method": 0.8333}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 795, "program": ["change_position", "0", "right"], "points": {"single": 0.3333, "method": 0.6667}, "dropped": [["change_color", "6", "purple"]], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 800, "program": ["change_position", "1", "front"], "points": {"single": 0.6667, "method": 0.8333}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 805, "program": ["change_position", "1", "behind"], "points": {"single": 0.3333, "method": 0.6667}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 810, "program": null, "points": {"single": 0.6667, "method": 0.6667}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 815, "program": ["change_position", "7", "behind_left"], "points": {"single": 0.625, "method": 0.625}, "dropped": [["change_material", "3", "glass"]], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 820, "program": null, "points": {"single": 0.6667, "method": 0.6667}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 825, "program": null, "points": {"single": 0.6667, "method": 0.6667}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 830, "program": ["change_position", "1", "front"], "points": {"single": 0.6667, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 835, "program": ["change_position", "3", "right"], "points": {"single": 0.6667, "method": 0.6667}, "dropped": [["change_material", "4", "glass"]], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 840, "program": null, "points": {"single": 0.6667, "method": 0.6667}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 845, "program": ["change_position", "2", "front_left"], "points": {"single": 0.3333, "method": 0.6667}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 850, "program": ["change_position", "2", "right"], "points": {"single": 0.5, "method": 1.0}, "dropped": [["change_size", "5", "small"], ["change_shape", "0", "cube"]], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 855, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 860, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 865, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 870, "program": null, "points": {"single": 0.5, "method": 0.6667}, "dropped": [["change_material", "6", "rubber"], ["change_shape", "3", "sphere"]], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 875, "program": ["change_position", "9", "front_right"], "points": {"single": 0.1667, "method": 0.25}, "dropped": [["change_size", "0", "small"]], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 880, "program": ["change_position", "2", "front"], "points": {"single": 0.6667, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 885, "program": ["change_position", "2", "behind_right"], "points": {"single": 0.6667, "method": 0.8333}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 890, "program": ["change_position", "5", "behind_left"], "points": {"single": 0.5, "method": 0.375}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 895, "program": null, "points": {"single": 0.5, "method": 0.5}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 900, "program": ["change_position", "1", "left"], "points": {"single": 0.6667, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 905, "program": null, "points": {"single": 0.5, "method": 0.5}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 910, "program": ["change_position", "8", "behind"], "points": {"single": 0.5, "method": 0.5}, "dropped": [["change_shape", "1", "cylinder"]], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 915, "program": null, "points": {"single": 0.6667, "method": 0.6667}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 920, "program": null, "points": {"single": 0.75, "method": 1.0}, "dropped": [["change_material", "2", "metal"]], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 925, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 930, "program": null, "points": {"single": 0.75, "method": 1.0}, "dropped": [["change_shape", "0", "sphere"]], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 935, "program": ["change_position", "5", "front_right"], "points": {"single": 0.3333, "method": 0.25}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 940, "program": ["change_position", "6", "behind_right"], "points": {"single": 0.45, "method": 0.375}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 945, "program": ["change_position", "2", "front"], "points": {"single": 0.5, "method": 0.6667}, "dropped": [["change_size", "1", "small"], ["change_material", "1", "rubber"]], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 950, "program": null, "points": {"single": 1.0, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 955, "program": null, "points": {"single": 0.6667, "method": 0.6667}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 960, "program": ["change_position", "4", "right"], "points": {"single": 0.3333, "method": 0.6667}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 965, "program": null, "points": {"single": 0.75, "method": 1.0}, "dropped": [["change_material", "4", "glass"]], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 970, "program": ["change_position", "2", "right"], "points": {"single": 0.3333, "method": 0.6667}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 975, "program": null, "points": {"single": 0.6667, "method": 0.6667}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 980, "program": null, "points": {"single": 0.6667, "method": 0.6667}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 985, "program": ["change_position", "4", "front_left"], "points": {"single": 0.6667, "method": 1.0}, "dropped": [], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 990, "program": ["change_position", "4", "behind_right"], "points": {"single": 0.6667, "method": 0.6667}, "dropped": [["change_color", "4", "gray"]], "added": []}
+{"run": "ST-2B-RFT-DSR", "i": 995, "program": null, "points": {"single": 0.4375, "method": 0.5833}, "dropped": [["change_color", "4", "purple"]], "added": []}
