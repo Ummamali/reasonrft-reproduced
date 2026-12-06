@@ -112,6 +112,9 @@ University GenAI course project: reproduce the results of a published paper.
 - Per-scene alignment (variant `align` in `colour/`, CPU, run 2026-12-06): leave-one-out affine correction per scene.
   Negative: all 600 72.5 vs pair 74.1 (+35 -78); ID 84.2, DS-L 67.1, DS-R 66.2. Missed moves 57 -> 44, but wrong object
   31 -> 82: the moved object is inside the fit when other objects are measured. Idea page: Unpromising.
+- Robust per-scene alignment (variant `robust` in `colour/`, CPU, run 2026-12-06): trimmed similarity fit per scene.
+  Negative: all 600 72.8 vs pair 74.1 (+34 -53); ID 84.4, DS-L 68.3, DS-R 65.7. Per-scene fits add more noise than they
+  remove (AUC 0.877 -> 0.834). Idea page: Unpromising. Colour-matched objects (`pair`, 74.1) is still the best.
 - Next: VC-7B-RFT-ID, about 5-6 hours (set `RUN` in the Settings cell). Run each one in its own *Save Version → Save & Run All*
   session (12 h limit). If a session stops, attach its output as an input: finished replies are restored.
   GPU quota is 30 h a week.
