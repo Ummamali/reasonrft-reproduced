@@ -5,9 +5,10 @@ from improvement.report import final_answer
 from improvement.settings import find_run
 from reason_rft.predictions import read_predictions
 from reason_rft.questions import core_questions
+from reason_rft.config import ROOT
 from reason_rft.scoring import author_scorer, percent
 
-from .settings import ALL_PASSES, RESULTS, RUN, REPLIES, VOTE_PASSES
+from .settings import ALL_PASSES, FIRST_RUN, RESULTS, RUN, VOTE_PASSES, reply_file
 
 
 def questions():
@@ -17,7 +18,7 @@ def questions():
 
 def replies():
     """{pass: {question i: saved record}} for the six passes."""
-    found = {name: read_predictions(REPLIES / f"{name}.jsonl") for name in ALL_PASSES}
+    found = {name: read_predictions(reply_file(name)) for name in ALL_PASSES}
     for name, records in found.items():
         if len(records) != 1000:
             raise SystemExit(f"{name}.jsonl has {len(records)} answers, expected 1000.")
@@ -64,6 +65,13 @@ def ceiling():
     out = {"questions": len(ids), "single answer": percent(single), "majority vote": percent(voted),
            "at least one of 5 right (ceiling)": percent(oracle)}
     print(json.dumps(out, indent=1))
+    if RUN != FIRST_RUN:  # the same answers were scored by counting/: the two must agree
+        report = ROOT / "counting" / "counting_out" / f"report_{RUN}_all.json"
+        rows = {r["method"]: r["Overall"] for r in json.loads(report.read_text(encoding="utf-8"))["results"]["all 1000"]}
+        expected = {"single answer": rows["Single answer (baseline)"], "majority vote": rows["Majority vote (5 saved answers)"]}
+        if any(abs(out[k] - v) > 1e-9 for k, v in expected.items()):
+            raise SystemExit(f"Scores differ from {report.name}: {expected}. Stop and check the saved answers.")
+        print(f"Single answer and majority vote match {report.name}.")
     room = out["at least one of 5 right (ceiling)"] - out["majority vote"]
     print(f"Room above the vote: {room:.1f} points." +
           ("  Little room: the MLP cannot gain much here." if room < 5 else "  Enough room to continue."))

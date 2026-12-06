@@ -63,6 +63,21 @@ Decided before running it:
 - The hidden-states scorer is trained again here (on a CPU), so its score may differ slightly from report.json.
 - No setting is changed after seeing the results.
 
+## The other runs (VC-2B-RFT-ID, VC-7B-RFT-DS, VC-7B-RFT-ID)
+
+The same verifier, unchanged, on the other Reason-RFT Visual Counting runs. Set `RUNS` in the notebook's Settings cell.
+
+- **Replies:** the 5 answers at T=0.7 saved by `counting/` (`counting/counting_out/<run>/high0-4.jsonl`) and, as the
+  single answer, the reproduction's own answer (`reason_rft_out/preds/<run>.jsonl`, the number in the tracker).
+- **Nothing is chosen on these runs.** Every setting was fixed on VC-2B-RFT-DS, so all 1000 questions are test questions
+  and only "all 1000" is reported. The main comparison is the same: MLP-weighted vote against majority vote, sign test.
+- **Check:** the ceiling step stops if the single answer or the majority vote differs from `counting/`'s report of the
+  same answers.
+- **7B:** the model does not fit on one T4, so the hidden states are read by one worker spread over both GPUs. Its
+  hidden states have 3584 numbers per layer (4 x 3584 inputs to the MLP). It also has 28 layers, so the same layers are read.
+- **Columns:** VC-DS as DS-D and DS-M; VC-ID by question type (addition, adversarial, sub-multi, subtraction).
+- Output: `verifier_out/<run>/` with the same files. Follow-up 1 (`combine`) is not run on them.
+
 ## Files
 
 | File | What it does |
@@ -70,7 +85,7 @@ Decided before running it:
 | `../verifier.ipynb` | The notebook for Kaggle or Colab |
 | `settings.py` | Which replies, which layers, training settings. Read this first |
 | `data.py` | Reads the saved replies, scores them, computes the ceiling |
-| `features.py` | Reads the hidden states and answer probabilities, one worker per GPU. Needs a GPU |
+| `features.py` | Reads the hidden states and answer probabilities, one worker per GPU (7B: one on both). Needs a GPU |
 | `combine.py` | Follow-up 1: one linear scorer on hidden states, probability and agreement. No GPU |
 | `train.py` | Trains the MLP with cross-validation, chooses answers, compares. Fast on a GPU |
 | `run.py` | Entry point for the notebook |

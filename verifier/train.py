@@ -14,8 +14,8 @@ from reason_rft.scoring import percent
 
 from .data import key, labels, questions, replies
 from .features import load_features
-from .settings import (DROPOUT, FOLDS, HIDDEN, LAYERS, LEARNING_RATE, MAX_EPOCHS, RESULTS, SEEDS, SPLITS, VALIDATION,
-                       VOTE_PASSES, WEIGHT_DECAY)
+from .settings import (DROPOUT, FIRST_RUN, FOLDS, HIDDEN, LAYERS, LEARNING_RATE, MAX_EPOCHS, RESULTS, RUN, SEEDS, SPLITS,
+                       VALIDATION, VOTE_PASSES, WEIGHT_DECAY)
 
 BASELINE = "Single answer (baseline)"
 MAJORITY = "Majority vote"
@@ -149,13 +149,29 @@ def weighted_vote(records, weights):
     return next(n for n, r in enumerate(records) if final_answer(r) is not None and totals[final_answer(r)] == best)
 
 
-def compare(points, ids, mixed):
+def columns_of(questions):
+    """{column: question numbers}, as in the tracker. VC-DS: DS-D (1 step) and DS-M (add-sub, 2 steps).
+    VC-ID: one column per question type."""
+    groups = sorted({q["group"] for q in questions})
+    if "add-sub" in groups:
+        return {"DS-D": {q["i"] for q in questions if q["group"] != "add-sub"},
+                "DS-M": {q["i"] for q in questions if q["group"] == "add-sub"}}
+    return {g: {q["i"] for q in questions if q["group"] == g} for g in groups}
+
+
+def question_splits():
+    """The first run also reports its 800 test questions (its vote was chosen on the other 200). The other runs
+    use settings fixed in advance, so all 1000 questions are test questions."""
+    found = [("all 1000", lambda i: True)]
+    return found + [("test 800", lambda i: i % 5 != 0)] if RUN == FIRST_RUN else found
+
+
+def compare(points, ids, columns):
     """Score each method on the given questions, with sign tests against the baseline and the majority vote."""
     rows = []
     for method, p in points.items():
-        row = {"method": method, "Overall": percent([p[i] for i in ids]),
-               "DS-D": percent([p[i] for i in ids if i not in mixed]),
-               "DS-M": percent([p[i] for i in ids if i in mixed])}
+        row = {"method": method, "Overall": percent([p[i] for i in ids])}
+        row.update({name: percent([p[i] for i in ids if i in members]) for name, members in columns.items()})
         for against in (BASELINE, MAJORITY):
             if method not in (against, CEILING):
                 better = sum(p[i] > points[against][i] for i in ids)
@@ -232,11 +248,11 @@ def train_and_report():
         vote([found[n][q["i"]] for n in VOTE_PASSES]))])] for q in all_q}
     assert check == points[MAJORITY], "majority vote differs from improvement/report.py"
 
-    mixed = {q["i"] for q in all_q if q["group"] == "add-sub"}
+    columns = columns_of(all_q)
     results = {}
-    for split, keep in (("all 1000", lambda i: True), ("test 800", lambda i: i % 5 != 0)):
+    for split, keep in question_splits():
         ids = [q["i"] for q in all_q if keep(q["i"])]
-        results[split] = compare(points, ids, mixed)
+        results[split] = compare(points, ids, columns)
         print(f"\n{split} questions:")
         for row in results[split]:
             print("  " + " | ".join(f"{k} {v}" for k, v in row.items()))
@@ -245,7 +261,7 @@ def train_and_report():
     stability = [percent([point_by_score(q["i"], dict(zip(keys, s))) for q in all_q]) for s in runs["MLP"][1]]
     print(f"\n{MAIN} on all 1000 questions, each fold split alone: {stability}")
 
-    data = {"run": "VC-2B-RFT-DS", "replies": len(keys), "questions with mixed replies": mixed_questions,
+    data = {"run": RUN, "replies": len(keys), "questions with mixed replies": mixed_questions,
             "signal (within-question AUC)": signal, "results": results, "fold splits alone": stability,
             "settings": {"layers": LAYERS, "folds": FOLDS, "splits": SPLITS, "seeds": SEEDS, "hidden": HIDDEN,
                          "dropout": DROPOUT, "learning rate": LEARNING_RATE, "weight decay": WEIGHT_DECAY}}

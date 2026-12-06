@@ -20,8 +20,8 @@ from reason_rft.scoring import percent
 from .data import key, labels, replies
 from .features import load_features
 from .settings import RESULTS, RUN, VOTE_PASSES
-from .train import (BASELINE, CEILING, MAJORITY, compare, cross_validated_scores, shuffled_within_questions,
-                    weighted_vote, within_question_auc)
+from .train import (BASELINE, CEILING, MAJORITY, columns_of, compare, cross_validated_scores, question_splits,
+                    shuffled_within_questions, weighted_vote, within_question_auc)
 
 HIDDEN_ONLY = "Hidden states (linear, as in report.json)"
 CHEAP = "Probability + agreement (linear, no hidden states)"
@@ -80,11 +80,11 @@ def combine_and_report():
         points[name] = {q["i"]: point(q["i"], score[name]) for q in all_q}
     points[CEILING] = {q["i"]: max(right[key(q["i"], n)] for n in VOTE_PASSES) for q in all_q}
 
-    mixed = {q["i"] for q in all_q if q["group"] == "add-sub"}
+    columns = columns_of(all_q)
     results, main = {}, {}
-    for split, keep in (("all 1000", lambda i: True), ("test 800", lambda i: i % 5 != 0)):
+    for split, keep in question_splits():
         ids = [q["i"] for q in all_q if keep(q["i"])]
-        results[split] = compare(points, ids, mixed)
+        results[split] = compare(points, ids, columns)
         main[split] = {}
         for against in (HIDDEN_ONLY, CHEAP):  # the comparisons decided before running
             better = sum(points[COMBINED][i] > points[against][i] for i in ids)
