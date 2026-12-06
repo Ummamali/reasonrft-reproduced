@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Spatial Transformation: idea graph</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { --bg:#f6f7f9; --card:#fff; --text:#1b2330; --muted:#5d6878; --line:#dfe3ea;
+    --pro:#17683a; --pro-bg:#dcf3e4; --neu:#8a5a00; --neu-bg:#fff1d1; --unp:#a3232b; --unp-bg:#fde3e4; --base:#5d6878; --base-bg:#eceff3; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#12161d; --card:#1a2029; --text:#e6eaf0; --muted:#9aa6b6; --line:#2d3643;
+    --pro:#86dba6; --pro-bg:#163a25; --neu:#ffd27a; --neu-bg:#43340f; --unp:#ff9ea3; --unp-bg:#47191c; --base:#aab4c2; --base-bg:#2a323d; } }
+  :root { --canvas:#e3e7ee; --dots:#c3cad6; }
+  @media (prefers-color-scheme: dark) { :root { --canvas:#07090d; --dots:#1a212b; } }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:15px/1.5 Inter,"Segoe UI",system-ui,sans-serif; }
+  main { max-width:1100px; margin:0 auto; padding:24px 20px 48px; }
+  h1 { font-size:22px; margin:0 0 4px; } p.sub { margin:0 0 16px; color:var(--muted); }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px; }
+  .bar { display:flex; gap:14px; flex-wrap:wrap; align-items:center; font-size:13px; color:var(--muted); margin:0 0 10px; }
+  .bar i { display:inline-block; width:12px; height:12px; border-radius:3px; margin-right:5px; vertical-align:-1px; border:2px solid; }
+  .zoom { margin-left:auto; display:flex; gap:6px; align-items:center; }
+  .zoom button { font:inherit; min-width:34px; height:30px; border:1px solid var(--line); background:var(--bg); color:var(--text); border-radius:6px; cursor:pointer; }
+  .zoom button:hover { border-color:var(--muted); } .zoom span { min-width:44px; text-align:center; }
+  #wrap { position:relative; overflow:hidden; border:1px solid var(--line); border-radius:8px; }
+  svg { width:100%; height:420px; display:block; cursor:grab; touch-action:none; } svg.drag { cursor:grabbing; }
+  .node { cursor:pointer; outline:none; } .node rect { stroke-width:2; }  .node:focus rect { stroke-width:4; }
+  .node text { fill:var(--text); font-size:13px; pointer-events:none; } .node .t { font-weight:600; } .node .m { fill:var(--muted); font-size:12px; }
+  .hit { fill:none; stroke:transparent; stroke-width:16; cursor:pointer; pointer-events:stroke; }
+  .edge.on { stroke:var(--text); stroke-width:3; }
+  .edge { fill:none; stroke:var(--muted); stroke-width:1.6; } .elabel { fill:var(--muted); font-size:11px; }
+  #tip { position:fixed; z-index:10; display:none; max-width:520px; background:var(--card); color:var(--text); border:1px solid var(--line);
+    border-radius:10px; padding:12px 14px; box-shadow:0 8px 24px rgba(0,0,0,.25); font-size:13px; pointer-events:none; }
+  #tip h3 { margin:0 0 4px; font-size:15px; } #tip b { display:block; margin-top:8px; color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:.04em; }
+  .pbar { height:8px; border-radius:4px; background:var(--line); margin:4px 0 6px; overflow:hidden; } .pfill { height:100%; border-radius:4px; }
+  table.exp { border-collapse:collapse; width:100%; margin-top:4px; font-variant-numeric:tabular-nums; }
+  .exp th { text-align:right; font-weight:600; color:var(--muted); font-size:11px; padding:2px 6px; border-bottom:1px solid var(--line); } .exp th:first-child { text-align:left; padding-left:0; }
+  .exp td { padding:3px 6px; border-bottom:1px solid var(--line); vertical-align:top; } .exp td:first-child { padding-left:0; } .exp td.r { text-align:right; white-space:nowrap; }
+  .exp .muted, .exp small { color:var(--muted); } .exp small { font-size:10px; display:block; } .exp .up { color:var(--pro); font-weight:600; } .exp .down { color:var(--unp); font-weight:600; }
+  #tip ul { margin:2px 0 0; padding-left:18px; } #tip p { margin:2px 0 0; }
+  .pill { display:inline-block; padding:1px 9px; border-radius:99px; font-size:12px; font-weight:600; }
+  .v-pro { color:var(--pro); background:var(--pro-bg); } .v-neu { color:var(--neu); background:var(--neu-bg); }
+  .v-unp { color:var(--unp); background:var(--unp-bg); } .v-base { color:var(--base); background:var(--base-bg); }
+  code { background:var(--base-bg); padding:0 4px; border-radius:4px; }
+
+  html, body { height:100%; overflow:hidden; }
+  #wrap { position:fixed; inset:0; border:0; border-radius:0; background:var(--canvas);
+    background-image:radial-gradient(var(--dots) 1px, transparent 1px); background-size:24px 24px; }
+  svg { width:100%; height:100%; }
+  .panel { position:fixed; z-index:5; background:var(--card); border:1px solid var(--line); border-radius:10px; box-shadow:0 4px 16px rgba(0,0,0,.15); }
+  #top { top:14px; left:14px; max-width:520px; padding:12px 16px; }
+  #top h1 { font-size:18px; } #top p.sub { margin:0 0 8px; font-size:13px; } #top .bar { margin:0; gap:6px 14px; }
+  .zoom { top:14px; right:14px; flex-direction:column; align-items:center; padding:6px; display:flex; }
+  .zoom span { min-width:0; font-size:12px; color:var(--muted); }
+</style>
+</head>
+<body>
+<div id="wrap"><svg id="g" role="img" aria-label="Graph of ideas tried on Spatial Transformation"></svg></div>
+<header class="panel" id="top">
+  <h1>Spatial Transformation: idea graph</h1>
+  <p class="sub">Arrow = parent idea to the idea that grew out of it. Hover a node for its summary. Scroll to zoom, drag to pan. Add ideas in the <code>IDEAS</code> list.</p>
+  <div class="bar">
+    <span><i style="color:var(--pro);background:var(--pro-bg)"></i>Promising: iterate on it</span>
+    <span><i style="color:var(--neu);background:var(--neu-bg)"></i>Neutral: explore more</span>
+    <span><i style="color:var(--unp);background:var(--unp-bg)"></i>Unpromising: negative results</span>
+    <span><i style="color:var(--base);background:var(--base-bg)"></i>Baseline</span>
+    <span>Hover a node to see how much of the benchmark (6 runs × 1000 questions) it has been tested on: short bar = cheap test, full bar = mature run.</span>
+  </div>
+</header>
+<div class="panel zoom"><button id="zi" title="Zoom in" aria-label="Zoom in">+</button><span id="zl">100%</span><button id="zo" title="Zoom out" aria-label="Zoom out">−</button><button id="zr" title="Fit the whole graph">Fit</button></div>
+<div id="tip" role="tooltip"></div>
+<script>
+// verdict: pro (Promising) | neu (Neutral) | unp (Unpromising) | base (the reference run, not an idea).
+//  Unpromising = current empirical results are negative on the benchmark.
+//  Neutral     = there is a chance, but it needs more exploration.
+//  Promising   = iterate on it and see whether an advanced version does better.
+const IDEAS = [
+  { id:"base", tested:6000, stage:"Full run", scope:"All 6 Spatial Transformation runs of Reason-RFT (2B and 7B; ID, DS-L, DS-R), 1000 questions each. The analysis below uses the saved replies; no GPU needed.", title:"Reproduction", verdict:"base", parents:[], date:"2026-11",
+    summary:"Run the released Reason-RFT checkpoints, one answer per question. The model sees the starting scene, the final scene and a list of the starting objects (id, shape, size, color, material). It answers with 1 to 4 steps such as change_color(5, blue) or change_position(3, front). The authors' scorer gives partial credit per step and divides by the longer of the two step lists.",
+    experiments:[["2B ID, 1000 q", 74.9, null, "", "", "", null], ["2B DS-L / DS-R, 1000 q each", "64.0 / 63.7", null, "", "", "", null], ["2B: moves found (change_position)", "1%", null, "attributes 78–94%", "", "", null], ["2B ID with perfect moves (oracle)", 91.2, 74.9, "single answer", "", "", null], ["2B DS-L with perfect moves (oracle)", 77.6, 64.0, "single answer", "", "", null], ["7B DS-L: wrong extra steps removed (oracle)", 66.2, 55.1, "single answer", "", "", null]],
+    final:"Reference point. Two weaknesses: the model almost never finds the moved object (45% of questions have one move), and on the left and right views it adds attribute changes that did not happen.", folder:"reason_rft/" },
+  { id:"locate", tested:0, stage:"Cheap test, ready to run", scope:"Not run yet. Planned: ST-2B-RFT, every 5th question (200) of ID, DS-L and DS-R; boxes only, combined with the saved single answer.", title:"Locate and align", verdict:"neu", parents:["base"], edge:"the model misses moves", edgeWhy:"Moves are worth up to +16 points and the model finds 1% of them. Asking it again cannot help, so the move is computed from object positions instead.", date:"2026-12-06",
+    summary:"The model only draws a box around each listed object, in the starting image and in the final image (Qwen2-VL's built-in grounding). A program aligns the two images on the objects that did not move (a ground-plane mapping; for ID the camera is the same), finds the object that is far from where it should be, and turns its offset into one of the 8 directions. Fixed decomposition, as in the counting method: the model never decides to call anything. Box finder: the Reason-RFT checkpoint and the base Qwen2-VL-2B, compared.",
+    experiments:[["Cheap test, 3 × 200 q", "not run", null, "single answer", "", "", null]],
+    final:"Not tested yet. Main risk: whether the boxes are good enough on small, partly hidden objects.", folder:"locate/" },
+  { id:"vote", tested:0, stage:"Planned", scope:"Not run yet. Needs 5 answers at T=0.7 per question.", title:"Vote on steps", verdict:"neu", parents:["base"], edge:"too many steps on other views", edgeWhy:"On DS-L and DS-R the answers are often longer than the truth, and the scorer divides by the longer list. Steps that only one of several answers contains are likely wrong.", date:"2026-12-06",
+    summary:"Sample 5 answers at T=0.7. Keep the attribute steps that most answers agree on, or pick the answer with the best expected score against the others under the authors' scorer (minimum Bayes risk).",
+    experiments:[["Not run", "—", null, "", "", "", null]],
+    final:"Not tested yet. Expected to help mostly on DS-L and DS-R.", folder:"locate/ (later)" },
+  { id:"lav", tested:0, stage:"Planned", scope:"Not run yet. Pilot 200 / test 800 on each ST-2B-RFT test set, if the cheap test of Locate and align works.", title:"Locate, Align, Vote", verdict:"neu", parents:["locate", "vote"], edge:"combine", edgeWhy:"The two ideas fix different errors: moves and extra attribute steps.", date:"2026-12-06",
+    summary:"Final answer = voted attribute steps + the move found by Locate and align. Thresholds and the direction mapping chosen on the pilot, then fixed for the 800 test questions. Main comparison: against the majority vote of 5, sign test.",
+    experiments:[["Not run", "—", null, "", "", "", null]],
+    final:"Not tested yet.", folder:"locate/ (later)" }
+];
+const LABEL = { pro:"Promising", neu:"Neutral", unp:"Unpromising", base:"Baseline" };
+const COLOR = { pro:["--pro","--pro-bg"], neu:["--neu","--neu-bg"], unp:["--unp","--unp-bg"], base:["--base","--base-bg"] };
+const TOTAL = 6000; // 6 Spatial Transformation runs x 1000 questions
+const W = 200, H = 64, GX = 70, GY = 34, PAD = 20;
+const byId = Object.fromEntries(IDEAS.map(n => [n.id, n]));
+const depth = n => n.depth ?? (n.depth = n.parents.length ? 1 + Math.max(...n.parents.map(p => depth(byId[p]))) : 0);
+IDEAS.forEach(depth);
+const cols = {}; IDEAS.forEach(n => (cols[n.depth] ??= []).push(n));
+const maxDepth = Math.max(...IDEAS.map(n => n.depth)), maxRows = Math.max(...Object.values(cols).map(c => c.length));
+IDEAS.forEach(n => { const c = cols[n.depth]; n.x = PAD + n.depth * (W + GX); n.y = PAD + (c.indexOf(n) + (maxRows - c.length) / 2) * (H + GY); });
+const svg = document.getElementById("g"), NS = "http://www.w3.org/2000/svg";
+const FW = PAD * 2 + (maxDepth + 1) * W + maxDepth * GX, FH = PAD * 2 + maxRows * H + (maxRows - 1) * GY;
+const el = (t, a, p = svg) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); p.appendChild(e); return e; };
+const defs = el("defs", {}), mk = el("marker", { id:"ar", viewBox:"0 0 10 10", refX:9, refY:5, markerWidth:8, markerHeight:8, orient:"auto-start-reverse" }, defs);
+el("path", { d:"M0 0L10 5L0 10z", fill:"var(--muted)" }, mk);
+IDEAS.forEach(n => n.parents.forEach(pid => { const p = byId[pid];
+  const x1 = p.x + W, y1 = p.y + H / 2, x2 = n.x, y2 = n.y + H / 2, mx = (x1 + x2) / 2;
+  const d = `M${x1} ${y1} C${mx} ${y1} ${mx} ${y2} ${x2 - 2} ${y2}`;
+  const g = el("g", { class:"edgeg" });
+  const line = el("path", { class:"edge", d, "marker-end":"url(#ar)" }, g);
+  el("path", { class:"hit", d }, g);  // wide invisible path so the thin line is easy to hover
+  g.addEventListener("mouseenter", e => { line.classList.add("on"); fillEdgeTip(p, n); tip.style.display = "block"; placeTip(e.clientX, e.clientY); });
+  g.addEventListener("mousemove", e => placeTip(e.clientX, e.clientY));
+  g.addEventListener("mouseleave", () => { line.classList.remove("on"); tip.style.display = "none"; }); }));
+
+// tooltip (built with DOM calls, no innerHTML)
+const tip = document.getElementById("tip");
+const add = (p, tag, text, cls) => { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; p.appendChild(e); return e; };
+function fillTip(n) {
+  tip.replaceChildren();
+  const h = add(tip, "h3", n.title + " "); add(h, "span", LABEL[n.verdict], "pill v-" + n.verdict);
+  add(tip, "b", "Tested so far");
+  const bar = add(tip, "div", null, "pbar"), fill = add(bar, "div", null, "pfill");
+  fill.style.width = Math.max(n.tested > 0 ? 1 : 0, 100 * n.tested / TOTAL) + "%"; fill.style.background = `var(${COLOR[n.verdict][0]})`;
+  add(tip, "p", `${n.stage}: ${n.tested.toLocaleString()} of ${TOTAL.toLocaleString()} questions (${(100 * n.tested / TOTAL).toFixed(1)}%). ${n.scope}`);
+  add(tip, "b", "The idea"); add(tip, "p", n.summary);
+  add(tip, "b", "Experiments"); expTable(n.experiments);
+  add(tip, "b", "Final verdict"); add(tip, "p", n.final);
+}
+// experiment row: [label, score, reference score, reference name, wins-losses, p, delta override]
+function expTable(rows) {
+  const t = add(tip, "table", null, "exp"), hr = add(add(t, "thead"), "tr");
+  ["Experiment", "Score", "vs", "Δ", "+ / −", "p"].forEach(h => add(hr, "th", h));
+  const tb = add(t, "tbody");
+  rows.forEach(([label, score, ref, refName, wl, pv, delta]) => {
+    const tr = add(tb, "tr"), num = typeof score === "number" && typeof ref === "number";
+    const d = delta != null ? delta : num ? (score - ref >= 0 ? "+" : "−") + Math.abs(score - ref).toFixed(1) : "";
+    add(tr, "td", label);
+    add(tr, "td", typeof score === "number" ? score.toFixed(1) : score, "r");
+    const v = add(tr, "td", typeof ref === "number" ? ref.toFixed(1) + " " : "", "r muted"); if (refName) add(v, "small", refName);
+    add(tr, "td", d, "r " + (/^\+[0-9.]*[1-9]/.test(d) ? "up" : /^[−-]/.test(d) ? "down" : ""));
+    add(tr, "td", wl, "r"); add(tr, "td", pv, "r");
+  });
+}
+function fillEdgeTip(p, n) {
+  tip.replaceChildren();
+  add(tip, "h3", p.title + " → " + n.title);
+  if (n.edge) add(tip, "b", n.edge);
+  add(tip, "b", "Why this idea followed"); add(tip, "p", n.edgeWhy || "No explanation written yet.");
+}
+function placeTip(x, y) {
+  const r = tip.getBoundingClientRect(); let l = x + 16, t = y + 16;
+  if (l + r.width > innerWidth - 8) l = x - r.width - 16; if (t + r.height > innerHeight - 8) t = innerHeight - r.height - 8;
+  tip.style.left = Math.max(8, l) + "px"; tip.style.top = Math.max(8, t) + "px";
+}
+const nodes = {};
+IDEAS.forEach(n => { const g = el("g", { class:"node", tabindex:0, role:"button", "aria-label":`${n.title}, ${LABEL[n.verdict]}` });
+  el("rect", { x:n.x, y:n.y, width:W, height:H, rx:10, fill:`var(${COLOR[n.verdict][1]})`, stroke:`var(${COLOR[n.verdict][0]})` }, g);
+  el("text", { class:"t", x:n.x + 12, y:n.y + 26 }, g).textContent = n.title;
+  el("text", { class:"m", x:n.x + 12, y:n.y + 46 }, g).textContent = LABEL[n.verdict] + " · " + n.date;
+  g.addEventListener("mouseenter", e => { fillTip(n); tip.style.display = "block"; placeTip(e.clientX, e.clientY); });
+  g.addEventListener("mousemove", e => placeTip(e.clientX, e.clientY));
+  g.addEventListener("mouseleave", () => tip.style.display = "none");
+  g.addEventListener("focus", () => { fillTip(n); tip.style.display = "block"; const b = g.getBoundingClientRect(); placeTip(b.right, b.top); });
+  g.addEventListener("blur", () => tip.style.display = "none");
+  nodes[n.id] = g; });
+
+// zoom and pan through the viewBox
+let vb = { x:0, y:0, w:FW, h:FH }, moved = false;
+const zl = document.getElementById("zl");
+function fit() { const r = svg.getBoundingClientRect(), top = 130, bot = 40, side = 60;
+  const k = Math.min((r.width - 2 * side) / FW, (r.height - top - bot) / FH, 1.5);
+  vb = { w:r.width / k, h:r.height / k }; vb.base = vb.w; vb.x = FW / 2 - vb.w / 2; vb.y = FH / 2 - vb.h / 2 + (top - bot) / 2 / k * -1; apply(); }
+function apply() { svg.setAttribute("viewBox", `${vb.x} ${vb.y} ${vb.w} ${vb.h}`); zl.textContent = Math.round(vb.base / vb.w * 100) + "%"; }
+function zoom(f, cx, cy) { const nw = Math.min(vb.base * 4, Math.max(vb.base / 4, vb.w * f)), k = nw / vb.w;
+  vb.x = cx - (cx - vb.x) * k; vb.y = cy - (cy - vb.y) * k; vb.w = nw; vb.h *= k; apply(); }
+const toSvg = (cx, cy) => { const r = svg.getBoundingClientRect(); return [vb.x + (cx - r.left) / r.width * vb.w, vb.y + (cy - r.top) / r.height * vb.h]; };
+const mid = () => [vb.x + vb.w / 2, vb.y + vb.h / 2];
+document.getElementById("zi").onclick = () => zoom(1 / 1.25, ...mid());
+document.getElementById("zo").onclick = () => zoom(1.25, ...mid());
+document.getElementById("zr").onclick = fit;
+svg.addEventListener("wheel", e => { e.preventDefault(); zoom(e.deltaY < 0 ? 1 / 1.15 : 1.15, ...toSvg(e.clientX, e.clientY)); }, { passive:false });
+let drag = null;
+svg.addEventListener("pointerdown", e => { drag = { x:e.clientX, y:e.clientY, vx:vb.x, vy:vb.y }; moved = false; });
+addEventListener("pointermove", e => { if (!drag) return; const r = svg.getBoundingClientRect(), dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+  if (Math.abs(dx) + Math.abs(dy) > 4) { moved = true; svg.classList.add("drag"); tip.style.display = "none"; }
+  if (moved) { vb.x = drag.vx - dx / r.width * vb.w; vb.y = drag.vy - dy / r.height * vb.h; apply(); } });
+addEventListener("pointerup", () => { drag = null; svg.classList.remove("drag"); setTimeout(() => moved = false, 0); });
+addEventListener("resize", fit);
+
+fit();
+</script>
+</body>
+</html>
