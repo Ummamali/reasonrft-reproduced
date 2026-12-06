@@ -131,9 +131,9 @@
     <p class="foot"><b class="best">Green:</b> best of the three methods in that column, for the same model size, separately for paper and ours.
       <span class="d far" style="display:inline">Red:</span> more than 2 points from the paper. ID is in-domain, DS is domain-shift (D direct, M mixed, L left view, R right view).
       <b>AVG</b> is the mean of the task's columns. † The paper prints 33.74, which is the mean of DS-L and DS-R only. The mean of all three is 36.54, and our difference is taken from that.</p>
-    <p class="foot"><b>Our improvements</b> (rows under 2B Reason-RFT) change only how the released model is asked and how answers are combined, nothing is trained.
-      Their small number is the change from our Reason-RFT 2B run, not from the paper. Scores are on all 1000 Super-CLEVR questions; the 800 held-out test questions are in each row's note.
-      <span class="nr">not run</span> means the method has not been tried on that benchmark or model yet: so far only Visual Counting with the 2B model (the verifier on DS only).</p>
+    <p class="foot"><b>Our improvements</b> (rows under 2B and 7B Reason-RFT) change only how the released model is asked and how answers are combined, nothing is trained.
+      Their small number is the change from our Reason-RFT run of the same size, not from the paper. Scores are on all 1000 Super-CLEVR questions; for 2B DS the 800 held-out test questions are in each row's note.
+      <span class="nr">not run</span> means the method has not been tried on that benchmark or model yet: so far only Visual Counting: with the 2B model (the verifier on DS only), and DS with the 7B model.</p>
   </div>
 
   <h3>Reason-RFT: paper, our reproduction, and our improvement</h3>
@@ -180,7 +180,7 @@
 <!-- Written by the Kaggle notebook. It is in the downloaded output folder. -->
 <script src="reason_rft_out/results.js"></script>
 <script>
-const UPDATED = "2026-12-05";
+const UPDATED = "2026-12-06";
 
 // ---- Results come from results.js. Entries here override it (for example to mark a run "blocked").
 // Key = run ID shown in the table. Anything missing is "pending".
@@ -350,7 +350,11 @@ const IMPROVEMENTS = [
   { size: "2B", base: "RFT", name: "Hidden-state verifier", what: "an MLP on the hidden states weights the 5-answer vote",
     overall: 56.3, test: "55.5 on test, +38 -22 vs majority vote, p 0.052", ours: { "VC-DS|DS-D": 62.93, "VC-DS|DS-M": 36.4 } },
   { size: "2B", base: "RFT", name: "Counts + program", what: "the model answers plain counts, a program adds and subtracts them; vote of 10 with the saved answers",
-    overall: 68.0, test: "67.6 on test, +150 -37 vs majority vote, p &lt; 0.0001. ID (method fixed in advance, all 1000): 96.4, +14 -20 vs majority vote, p 0.39: no gain", ours: { "VC-ID|Overall": 96.4, "VC-DS|DS-D": 69.73, "VC-DS|DS-M": 62.8 } }
+    overall: 68.0, test: "67.6 on test, +150 -37 vs majority vote, p &lt; 0.0001. ID (method fixed in advance, all 1000): 96.4, +14 -20 vs majority vote, p 0.39: no gain", ours: { "VC-ID|Overall": 96.4, "VC-DS|DS-D": 69.73, "VC-DS|DS-M": 62.8 } },
+  { size: "7B", base: "RFT", name: "Majority vote of 5", what: "5 answers at T=0.7, the most common one wins",
+    overall: 54.1, test: "+99 -72 vs single answer, p 0.047", ours: { "VC-DS|DS-D": 59.73, "VC-DS|DS-M": 37.2 } },
+  { size: "7B", base: "RFT", name: "Counts + program", what: "the model answers plain counts, a program adds and subtracts them; vote of 10 with the saved answers",
+    overall: 68.9, test: "method fixed in advance from the 2B pilot, so all 1000 are test questions: +191 -43 vs majority vote, p &lt; 0.0001", ours: { "VC-DS|DS-D": 69.6, "VC-DS|DS-M": 66.8 } }
 ];
 const mean = (size, m, task, key) => {
   const v = COLS.filter(c => !isAvg(c) && taskOf(c) === task).map(c => value(size, m, c, key));

@@ -1,0 +1,100 @@
+{
+ "run": "VC-7B-RFT-DS",
+ "split": "smoke",
+ "passes": {
+  "c0": [
+   0.7,
+   0
+  ],
+  "c1": [
+   0.7,
+   1
+  ]
+ },
+ "results": {
+  "smoke 8": [
+   {
+    "method": "Single answer (baseline)",
+    "Overall": 37.5,
+    "DS-D": 50.0,
+    "DS-M": 0.0,
+    "vs Single answer (baseline)": "",
+    "vs Majority vote (5 saved answers)": "+0 -1 p 1.0000"
+   },
+   {
+    "method": "Majority vote (5 saved answers)",
+    "Overall": 50.0,
+    "DS-D": 66.67,
+    "DS-M": 0.0,
+    "vs Single answer (baseline)": "+1 -0 p 1.0000",
+    "vs Majority vote (5 saved answers)": ""
+   },
+   {
+    "method": "Counts + program, vote of 5",
+    "Overall": 87.5,
+    "DS-D": 83.33,
+    "DS-M": 100.0,
+    "vs Single answer (baseline)": "+4 -0 p 0.1250",
+    "vs Majority vote (5 saved answers)": "+3 -0 p 0.2500"
+   },
+   {
+    "method": "Each count voted over 5, then program",
+    "Overall": 87.5,
+    "DS-D": 83.33,
+    "DS-M": 100.0,
+    "vs Single answer (baseline)": "+4 -0 p 0.1250",
+    "vs Majority vote (5 saved answers)": "+3 -0 p 0.2500"
+   },
+   {
+    "method": "Program on 2-step questions, saved vote on 1-step",
+    "Overall": 87.5,
+    "DS-D": 83.33,
+    "DS-M": 100.0,
+    "vs Single answer (baseline)": "+4 -0 p 0.1250",
+    "vs Majority vote (5 saved answers)": "+3 -0 p 0.2500"
+   },
+   {
+    "method": "Program answers + saved answers, vote of 10",
+    "Overall": 62.5,
+    "DS-D": 66.67,
+    "DS-M": 50.0,
+    "vs Single answer (baseline)": "+2 -0 p 0.5000",
+    "vs Majority vote (5 saved answers)": "+1 -0 p 1.0000"
+   },
+   {
+    "method": "Ceiling: one of the 5 program answers is right",
+    "Overall": 87.5,
+    "DS-D": 83.33,
+    "DS-M": 100.0,
+    "vs Single answer (baseline)": "",
+    "vs Majority vote (5 saved answers)": ""
+   }
+  ]
+ },
+ "checks": {
+  "questions the program could answer": {
+   "c0": "8/8",
+   "c1": "8/8"
+  },
+  "counting replies with a whole number": {
+   "c0": "17/17",
+   "c1": "17/17"
+  },
+  "inconsistent pairs of counts (e.g. more large buses than buses)": {},
+  "program answer minus truth (all passes)": {
+   "-1": 3,
+   "0": 12,
+   "1": 1
+  },
+  "agreement of the 5 program answers (questions, right with vote of 5)": {
+   "1": {
+    "questions": 2,
+    "right": 100.0
+   },
+   "2": {
+    "questions": 6,
+    "right": 83.33
+   }
+  }
+ }
+}

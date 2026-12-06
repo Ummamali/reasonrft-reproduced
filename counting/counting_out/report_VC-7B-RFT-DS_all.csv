@@ -1,0 +1,8 @@
+questions,method,Overall,DS-D,DS-M,vs Single answer (baseline),vs Majority vote (5 saved answers)
+all 1000,Single answer (baseline),51.4,57.87,32.0,,+72 -99 p 0.0465
+all 1000,Majority vote (5 saved answers),54.1,59.73,37.2,+99 -72 p 0.0465,
+all 1000,"Counts + program, vote of 5",70.2,70.93,68.0,+277 -89 p 0.0000,+251 -90 p 0.0000
+all 1000,"Each count voted over 5, then program",70.9,71.33,69.6,+281 -86 p 0.0000,+257 -89 p 0.0000
+all 1000,"Program on 2-step questions, saved vote on 1-step",65.1,64.13,68.0,+209 -72 p 0.0000,+160 -50 p 0.0000
+all 1000,"Program answers + saved answers, vote of 10",68.9,69.6,66.8,+234 -59 p 0.0000,+191 -43 p 0.0000
+all 1000,Ceiling: one of the 5 program answers is right,86.7,86.8,86.4,,

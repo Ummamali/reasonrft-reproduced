@@ -56,9 +56,15 @@ University GenAI course project: reproduce the results of a published paper.
     the majority vote on ID (97.0).
   - Story: the method helps where the model fails at the steps (out-of-domain 2-step questions). It does not help
     in-domain, where the model already scores 96.5.
+- VC-7B-RFT-DS, done 2026-12-06 (4.9 h on Kaggle). Vote of 10: 68.9 vs majority vote 54.1 (+191 -43, p < 0.0001);
+  single answer 51.4 (matches the tracker). DS-D 59.7 -> 69.6, DS-M 37.2 -> 66.8. The main comparison is passed: the
+  method carries over to 7B. Best variant here is "each count voted over 5, then program" (70.9), but the vote of 10
+  stays the reported method because it was fixed in advance. Counts are a whole number in about 97% of replies, and the
+  program can answer 90-95% of questions per pass. Ceiling 86.7. Results in `counting/counting_out/VC-7B-RFT-DS/` and
+  `report_VC-7B-RFT-DS_*`. Added to the tracker as 7B improvement rows (majority vote, counts + program).
 - Tracker charts: one bar chart per task, below the main table (paper, reproduction, improvements). A gray stub
   means not run. Colors were validated with the dataviz palette script.
-- Next: VC-7B-RFT-DS and VC-7B-RFT-ID, about 6 hours each. Run each one in its own *Save Version → Save & Run All*
+- Next: VC-7B-RFT-ID, about 5-6 hours (set `RUN` in the Settings cell). Run each one in its own *Save Version → Save & Run All*
   session (12 h limit). If a session stops, attach its output as an input: finished replies are restored.
   GPU quota is 30 h a week.
 - Kaggle tips:
