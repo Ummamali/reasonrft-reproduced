@@ -1,0 +1,316 @@
+{
+ "split": "pilot",
+ "box_checks": {
+  "rft": {
+   "b0": {
+    "queries": 6130,
+    "replies": 6130,
+    "readable": 0.998,
+    "above_1000": 0,
+    "thinks": 0
+   },
+   "b1": {
+    "queries": 6130,
+    "replies": 6130,
+    "readable": 0.999,
+    "above_1000": 0,
+    "thinks": 0
+   },
+   "b2": {
+    "queries": 6130,
+    "replies": 6130,
+    "readable": 0.997,
+    "above_1000": 0,
+    "thinks": 0
+   }
+  },
+  "base": {
+   "b0": {
+    "queries": 6130,
+    "replies": 3697,
+    "readable": 0.711,
+    "above_1000": 0,
+    "thinks": 0
+   },
+   "b1": {
+    "queries": 6130,
+    "replies": 0,
+    "readable": 0.0,
+    "above_1000": 0,
+    "thinks": 0
+   },
+   "b2": {
+    "queries": 6130,
+    "replies": 0,
+    "readable": 0.0,
+    "above_1000": 0,
+    "thinks": 0
+   }
+  }
+ },
+ "results": {
+  "rft / b0 alone": {
+   "ST-2B-RFT-ID": {
+    "questions": 200,
+    "scores": {
+     "Single answer (baseline)": 76.12,
+     "Saved steps, moves dropped": 75.62,
+     "Saved steps + program move": 75.39,
+     "Correct attribute steps, no move (diagnostic)": 81.33,
+     "Correct attribute steps + program move (diagnostic)": 81.41,
+     "Saved steps + correct move (ceiling)": 90.96
+    },
+    "method vs single": {
+     "better": 15,
+     "worse": 15,
+     "p": 1.0
+    },
+    "moves": {
+     "questions with a move": 85,
+     "moved object has the largest offset (final description: saved steps)": 40,
+     "... with the listed description": 34,
+     "... with the correct description (diagnostic)": 40,
+     "direction right, fixed vectors": 9,
+     "direction right, calibrated on the other half": 24,
+     "program adds the exact move": 1,
+     "program adds a move where there is none": 11,
+     "program adds no move where there is one": 66,
+     "separation of largest offset, move vs none (AUC)": 0.754
+    },
+    "objects located in both images": 0.97,
+    "thresholds chosen": {
+     "{\"gold_steps half 0\": 400, \"saved_steps half 0\": 395}": 100,
+     "{\"gold_steps half 1\": 340, \"saved_steps half 1\": 330}": 100
+    }
+   },
+   "ST-2B-RFT-DSL": {
+    "questions": 200,
+    "scores": {
+     "Single answer (baseline)": 64.92,
+     "Saved steps, moves dropped": 64.73,
+     "Saved steps + program move": 62.11,
+     "Correct attribute steps, no move (diagnostic)": 81.33,
+     "Correct attribute steps + program move (diagnostic)": 77.75,
+     "Saved steps + correct move (ceiling)": 77.2
+    },
+    "method vs single": {
+     "better": 23,
+     "worse": 48,
+     "p": 0.0041
+    },
+    "moves": {
+     "questions with a move": 85,
+     "moved object has the largest offset (final description: saved steps)": 28,
+     "... with the listed description": 24,
+     "... with the correct description (diagnostic)": 28,
+     "direction right, fixed vectors": 7,
+     "direction right, calibrated on the other half": 11,
+     "program adds the exact move": 1,
+     "program adds a move where there is none": 45,
+     "program adds no move where there is one": 53,
+     "separation of largest offset, move vs none (AUC)": 0.555
+    },
+    "objects located in both images": 0.949,
+    "thresholds chosen": {
+     "{\"gold_steps half 0\": 385, \"saved_steps half 0\": 390}": 100,
+     "{\"gold_steps half 1\": 400, \"saved_steps half 1\": 290}": 100
+    }
+   },
+   "ST-2B-RFT-DSR": {
+    "questions": 200,
+    "scores": {
+     "Single answer (baseline)": 61.42,
+     "Saved steps, moves dropped": 61.17,
+     "Saved steps + program move": 59.98,
+     "Correct attribute steps, no move (diagnostic)": 81.33,
+     "Correct attribute steps + program move (diagnostic)": 78.09,
+     "Saved steps + correct move (ceiling)": 73.66
+    },
+    "method vs single": {
+     "better": 28,
+     "worse": 48,
+     "p": 0.0286
+    },
+    "moves": {
+     "questions with a move": 85,
+     "moved object has the largest offset (final description: saved steps)": 28,
+     "... with the listed description": 29,
+     "... with the correct description (diagnostic)": 32,
+     "direction right, fixed vectors": 5,
+     "direction right, calibrated on the other half": 10,
+     "program adds the exact move": 4,
+     "program adds a move where there is none": 45,
+     "program adds no move where there is one": 44,
+     "separation of largest offset, move vs none (AUC)": 0.58
+    },
+    "objects located in both images": 0.954,
+    "thresholds chosen": {
+     "{\"gold_steps half 0\": 385, \"saved_steps half 0\": 250}": 100,
+     "{\"gold_steps half 1\": 365, \"saved_steps half 1\": 335}": 100
+    }
+   },
+   "Pooled": {
+    "questions": 600,
+    "scores": {
+     "Single answer (baseline)": 67.49,
+     "Saved steps, moves dropped": 67.18,
+     "Saved steps + program move": 65.83,
+     "Correct attribute steps, no move (diagnostic)": 81.33,
+     "Correct attribute steps + program move (diagnostic)": 79.08,
+     "Saved steps + correct move (ceiling)": 80.61
+    },
+    "method vs single": {
+     "better": 66,
+     "worse": 111,
+     "p": 0.0009
+    },
+    "moves": {
+     "questions with a move": 255,
+     "moved object has the largest offset (final description: saved steps)": 96,
+     "... with the listed description": 87,
+     "... with the correct description (diagnostic)": 100,
+     "direction right, fixed vectors": 21,
+     "direction right, calibrated on the other half": 45,
+     "program adds the exact move": 6,
+     "program adds a move where there is none": 101,
+     "program adds no move where there is one": 163,
+     "separation of largest offset, move vs none (AUC)": 0.627
+    },
+    "objects located in both images": 0.958,
+    "thresholds chosen": null
+   }
+  },
+  "rft / median of 3": {
+   "ST-2B-RFT-ID": {
+    "questions": 200,
+    "scores": {
+     "Single answer (baseline)": 76.12,
+     "Saved steps, moves dropped": 75.62,
+     "Saved steps + program move": 76.1,
+     "Correct attribute steps, no move (diagnostic)": 81.33,
+     "Correct attribute steps + program move (diagnostic)": 82.09,
+     "Saved steps + correct move (ceiling)": 90.96
+    },
+    "method vs single": {
+     "better": 25,
+     "worse": 20,
+     "p": 0.5515
+    },
+    "moves": {
+     "questions with a move": 85,
+     "moved object has the largest offset (final description: saved steps)": 43,
+     "... with the listed description": 33,
+     "... with the correct description (diagnostic)": 45,
+     "direction right, fixed vectors": 10,
+     "direction right, calibrated on the other half": 25,
+     "program adds the exact move": 7,
+     "program adds a move where there is none": 15,
+     "program adds no move where there is one": 53,
+     "separation of largest offset, move vs none (AUC)": 0.728
+    },
+    "objects located in both images": 0.971,
+    "thresholds chosen": {
+     "{\"gold_steps half 0\": 340, \"saved_steps half 0\": 330}": 100,
+     "{\"gold_steps half 1\": 325, \"saved_steps half 1\": 250}": 100
+    }
+   },
+   "ST-2B-RFT-DSL": {
+    "questions": 200,
+    "scores": {
+     "Single answer (baseline)": 64.92,
+     "Saved steps, moves dropped": 64.73,
+     "Saved steps + program move": 63.23,
+     "Correct attribute steps, no move (diagnostic)": 81.33,
+     "Correct attribute steps + program move (diagnostic)": 77.93,
+     "Saved steps + correct move (ceiling)": 77.2
+    },
+    "method vs single": {
+     "better": 20,
+     "worse": 36,
+     "p": 0.044
+    },
+    "moves": {
+     "questions with a move": 85,
+     "moved object has the largest offset (final description: saved steps)": 27,
+     "... with the listed description": 20,
+     "... with the correct description (diagnostic)": 24,
+     "direction right, fixed vectors": 3,
+     "direction right, calibrated on the other half": 15,
+     "program adds the exact move": 1,
+     "program adds a move where there is none": 33,
+     "program adds no move where there is one": 58,
+     "separation of largest offset, move vs none (AUC)": 0.551
+    },
+    "objects located in both images": 0.951,
+    "thresholds chosen": {
+     "{\"gold_steps half 0\": 390, \"saved_steps half 0\": 390}": 100,
+     "{\"gold_steps half 1\": 370, \"saved_steps half 1\": 365}": 100
+    }
+   },
+   "ST-2B-RFT-DSR": {
+    "questions": 200,
+    "scores": {
+     "Single answer (baseline)": 61.42,
+     "Saved steps, moves dropped": 61.17,
+     "Saved steps + program move": 60.05,
+     "Correct attribute steps, no move (diagnostic)": 81.33,
+     "Correct attribute steps + program move (diagnostic)": 79.27,
+     "Saved steps + correct move (ceiling)": 73.66
+    },
+    "method vs single": {
+     "better": 35,
+     "worse": 52,
+     "p": 0.0857
+    },
+    "moves": {
+     "questions with a move": 85,
+     "moved object has the largest offset (final description: saved steps)": 31,
+     "... with the listed description": 33,
+     "... with the correct description (diagnostic)": 32,
+     "direction right, fixed vectors": 4,
+     "direction right, calibrated on the other half": 8,
+     "program adds the exact move": 3,
+     "program adds a move where there is none": 48,
+     "program adds no move where there is one": 35,
+     "separation of largest offset, move vs none (AUC)": 0.604
+    },
+    "objects located in both images": 0.957,
+    "thresholds chosen": {
+     "{\"gold_steps half 0\": 375, \"saved_steps half 0\": 240}": 100,
+     "{\"gold_steps half 1\": 395, \"saved_steps half 1\": 275}": 100
+    }
+   },
+   "Pooled": {
+    "questions": 600,
+    "scores": {
+     "Single answer (baseline)": 67.49,
+     "Saved steps, moves dropped": 67.18,
+     "Saved steps + program move": 66.46,
+     "Correct attribute steps, no move (diagnostic)": 81.33,
+     "Correct attribute steps + program move (diagnostic)": 79.76,
+     "Saved steps + correct move (ceiling)": 80.61
+    },
+    "method vs single": {
+     "better": 80,
+     "worse": 108,
+     "p": 0.0486
+    },
+    "moves": {
+     "questions with a move": 255,
+     "moved object has the largest offset (final description: saved steps)": 101,
+     "... with the listed description": 86,
+     "... with the correct description (diagnostic)": 101,
+     "direction right, fixed vectors": 17,
+     "direction right, calibrated on the other half": 48,
+     "program adds the exact move": 11,
+     "program adds a move where there is none": 96,
+     "program adds no move where there is one": 146,
+     "separation of largest offset, move vs none (AUC)": 0.622
+    },
+    "objects located in both images": 0.96,
+    "thresholds chosen": null
+   }
+  }
+ },
+ "best": "rft / median of 3"
+}

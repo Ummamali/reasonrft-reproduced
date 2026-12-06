@@ -53,3 +53,22 @@ With the correct moves added to the saved attribute steps, the score would go fr
 
 Output (`locate_out/`): `boxes/<model>/b*.jsonl` (replies), `report_pilot.json`, `report_pilot_questions.jsonl`,
 `smoke_draw/`.
+
+## Result (run on Kaggle, 2026-12-06): negative
+
+Interactive session, about 22 minutes. The base box finder was stopped after the smoke test (65% readable boxes,
+7x slower than the trained checkpoint), so the pilot covers the trained checkpoint only (`rft`).
+
+| Pilot, 200 questions each | ID | DS-L | DS-R | All 600 |
+|---|---|---|---|---|
+| Single answer (baseline) | 76.12 | 64.92 | 61.42 | 67.49 |
+| Saved steps + program move, median of 3 boxes | 76.10 | 63.23 | 60.05 | 66.46 |
+| Better / worse (sign test p) | 25 / 20 (0.55) | 20 / 36 (0.044) | 35 / 52 (0.086) | 80 / 108 (0.049) |
+| Saved steps + correct move (ceiling) | 90.96 | 77.20 | 73.66 | 80.61 |
+
+The decision rule (beat the single answer on all three test sets) is not met. The trained checkpoint gives a readable
+box for every query and locates 96% of objects in both images, but the boxes are not precise enough: the moved object
+has the largest offset in 101 of 255 moved scenes (93% in the simulation), the offset separates moved from unmoved
+scenes weakly (AUC 0.73 ID, 0.55 DS-L, 0.60 DS-R), and the direction is right for 48 of the 101. The program adds
+the exact move 11 times and a move where there is none 96 times. One box instead of the median of 3 is slightly
+worse (65.83 overall). The 800 test questions were not used.
