@@ -23,7 +23,7 @@ RESULTS = Path(os.environ.get("COLOUR_OUT", OUT.parent / "colour_out")).resolve(
 # rename  the move as in Stronger detector (box that left, box that arrived), named by the colour-matched id of the box
 #         that left instead of the nearest Reason-RFT box. Shows how much is naming alone.
 # The reference is Stronger detector's main variant (owlv2-large, fixed, detector map), computed again here.
-VARIANTS = ["pair", "rename", "check", "check colour", "check size", "align"]
+VARIANTS = ["pair", "rename", "check", "check colour", "check size", "align", "robust"]
 MAIN = "pair"
 # Go on if MAIN beats both the single answer and Stronger detector on all three test sets (pilot); then the 800 test
 # questions, only if the user agrees.
@@ -46,6 +46,17 @@ CHECK_MAIN = "check"
 # Go on if align beats pair over all 600 and on DS-L and DS-R, and is not worse on ID (pilot).
 ALIGN_MAIN = "align"
 ALIGN_MIN_OTHERS = 4  # an affine map has 6 numbers: 4 pairs (8 numbers) is the fewest that are not fitted exactly
+
+# ---------------------------------------------------------------- fourth cheap test: Robust per-scene alignment
+# align failed (72.5): missed moves 57 -> 44, but wrong object 31 -> 82, because the moved object was inside the fit
+# when other objects were measured, and the affine map was loose. robust: pairs of pair; one similarity correction per
+# scene (scale, rotation, shift), fitted on all pairs, then the pair with the largest leftover dropped and the fit
+# repeated (trimmed least squares); offsets against the last fit. Fixed before any score was seen.
+# Go on if robust beats pair over all 600 and on DS-L and DS-R, and is not worse on ID (pilot).
+ROBUST_MAIN = "robust"
+ROBUST_MIN_PAIRS = 4  # fewer pairs: only the scene's median shift is removed, as in pair
+ROBUST_TRIM = 2       # pairs dropped at most (the moved object, and one bad pair)
+ROBUST_MIN_KEPT = 3   # pairs the fit keeps at least (a similarity has 4 numbers; 3 pairs give 6)
 
 # Detector, score threshold and floor mapping: those of detect/'s pilot report (chosen without answers).
 # Colour and position costs: those of mark/settings.py.

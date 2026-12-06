@@ -22,7 +22,8 @@ from mark.draw import PALETTE, boxes_found, color_distance, color_of, pixels, st
 from mark.settings import MAX_COST, POSITION_SCALE
 from reason_rft.scoring import author_scorer
 
-from .settings import ALIGN_MAIN, ALIGN_MIN_OTHERS, CHECK_MAIN, MAIN, RESULTS, VARIANTS
+from .settings import (ALIGN_MAIN, ALIGN_MIN_OTHERS, CHECK_MAIN, MAIN, RESULTS, ROBUST_MAIN, ROBUST_MIN_KEPT,
+                       ROBUST_MIN_PAIRS, ROBUST_TRIM, VARIANTS)
 
 REFERENCE = "Stronger detector"
 
@@ -88,6 +89,43 @@ def move_aligned(start, final_image, final_boxes, h, colours):
         offsets[k] = predicted - s[j]
     k = max(offsets, key=lambda k: np.linalg.norm(offsets[k]))
     return k, offsets[k], float(np.linalg.norm(offsets[k]))
+
+
+def similarity_fit(f, s):
+    """Complex numbers a, b with s ~ a * f + b (scale, rotation, shift), least squares."""
+    zf, zs = f[:, 0] + 1j * f[:, 1], s[:, 0] + 1j * s[:, 1]
+    (a, b), *_ = np.linalg.lstsq(np.c_[zf, np.ones(len(zf))], zs, rcond=None)
+    return a, b
+
+
+def move_robust(start, final_image, final_boxes, h, colours):
+    """(object id, offset, size) or None. Pairs as in move_pair. One similarity correction per scene, trimmed: fitted on
+    all pairs, then the pair with the largest leftover is dropped and the fit repeated, ROBUST_TRIM times at most, with
+    at least ROBUST_MIN_KEPT pairs kept. Offsets are measured against the last fit. With fewer than ROBUST_MIN_PAIRS
+    pairs, only the median shift is removed (as in move_pair)."""
+    pairs = pair_objects(start, final_image, final_boxes, h, colours)
+    if not pairs:
+        return None
+    ids = list(pairs)
+    s = np.array([geo.foot(start[k]) for k in ids])
+    f = geo.apply(h, np.array([geo.foot(pairs[k][0]) for k in ids]))
+    if len(ids) >= ROBUST_MIN_PAIRS:
+        kept = list(range(len(ids)))
+        a, b = similarity_fit(f[kept], s[kept])
+        for _ in range(ROBUST_TRIM):
+            if len(kept) <= ROBUST_MIN_KEPT:
+                break
+            z = a * (f[:, 0] + 1j * f[:, 1]) + b
+            left = np.abs(z - (s[:, 0] + 1j * s[:, 1]))
+            kept.remove(max(kept, key=lambda i: left[i]))
+            a, b = similarity_fit(f[kept], s[kept])
+        z = a * (f[:, 0] + 1j * f[:, 1]) + b
+        predicted = np.c_[z.real, z.imag]
+    else:
+        predicted = f - np.median(f - s, axis=0)
+    offsets = predicted - s
+    j = int(np.argmax(np.linalg.norm(offsets, axis=1)))
+    return ids[j], offsets[j], float(np.linalg.norm(offsets[j]))
 
 
 def height(box):
@@ -169,6 +207,11 @@ def evaluate(questions, h, records, threshold, variant, scorer, sizes=None):
                     # pairs for the check by floor position only: the colours of the saved steps would bias it to agree
                     pairs = pair_objects(start, fi, final_boxes, h[run], {})
                     saved_steps, dropped = check_steps(saved_steps, objects, start, pairs, fi, sizes, CHECKS[variant])
+                elif variant == "robust":
+                    after = {"orig": objects, "pred": apply_steps(objects, saved_steps), "gold": apply_steps(objects, gold_steps)}
+                    for v in VERSIONS:
+                        top[v] = move_robust(start, fi, boxes_found(records[hf], threshold), h[run],
+                                             {k: o["color"] for k, o in after[v].items()})
                 elif variant == "align":
                     after = {"orig": objects, "pred": apply_steps(objects, saved_steps), "gold": apply_steps(objects, gold_steps)}
                     for v in VERSIONS:
@@ -265,7 +308,7 @@ def report(split):
            "size heights": sizes, "results": results, "comparisons": {}, "moves": {}, "dropped steps": {}}
     print(f"\n{'':34}" + "".join(f"{r.replace('ST-2B-RFT-', ''):>18}" for r in RUNS) + f"{'Pooled':>18}")
     for variant in VARIANTS:
-        for against in ["single", REFERENCE] + (["pair"] if variant in CHECKS or variant == ALIGN_MAIN else []):
+        for against in ["single", REFERENCE] + (["pair"] if variant in CHECKS or variant in (ALIGN_MAIN, ROBUST_MAIN) else []):
             row = {}
             for run in list(RUNS) + [None]:
                 mine = [p for p in per_question[variant] if run in (None, p["run"])]
@@ -303,6 +346,12 @@ def report(split):
         out["align go on"] = d["Pooled"] > 0 and d["ST-2B-RFT-DSL"] > 0 and d["ST-2B-RFT-DSR"] > 0 and d["ST-2B-RFT-ID"] >= 0
         print(f"Per-scene alignment ({ALIGN_MAIN}) vs {MAIN}: " + ", ".join(f"{r[-6:]} {v:+.2f}" for r, v in d.items())
               + (" GO ON" if out["align go on"] else " stop") + " (better overall and on DS-L and DS-R, not worse on ID)")
+    if ROBUST_MAIN in results:
+        a, pr = results[ROBUST_MAIN], results[MAIN]
+        d = {r: a[r]["scores"][key] - pr[r]["scores"][key] for r in list(RUNS) + ["Pooled"]}
+        out["robust go on"] = d["Pooled"] > 0 and d["ST-2B-RFT-DSL"] > 0 and d["ST-2B-RFT-DSR"] > 0 and d["ST-2B-RFT-ID"] >= 0
+        print(f"Robust per-scene alignment ({ROBUST_MAIN}) vs {MAIN}: " + ", ".join(f"{r[-6:]} {v:+.2f}" for r, v in d.items())
+              + (" GO ON" if out["robust go on"] else " stop") + " (better overall and on DS-L and DS-R, not worse on ID)")
     if CHECK_MAIN in results:
         c, pr = results[CHECK_MAIN], results[MAIN]
         ok = {r: c[r]["scores"][key] - pr[r]["scores"][key] for r in RUNS}
