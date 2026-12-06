@@ -65,10 +65,39 @@ University GenAI course project: reproduce the results of a published paper.
 - Verifier on VC-2B-RFT-ID (2026-12-06): `verifier.ipynb` has `RUNS = ["VC-2B-RFT-ID"]` in Settings. It uses the
   counting/ answers (high0-4) and the reproduction's answer as the single answer. All 1000 are test questions. The
   ceiling step checks single answer and majority vote against the counting report. Output `verifier_out/VC-2B-RFT-ID/`,
-  download `verifier_out_small.zip`. The VC-2B-RFT-DS ceiling is unchanged. Not yet run on Kaggle.
+  download `verifier_out_small.zip`. The VC-2B-RFT-DS ceiling is unchanged.
   The user decided: no hidden-state verifier on the 7B models.
+  Done 2026-12-06 (about 35 min on Kaggle, T4 x2, run by Claude through Chrome in an interactive session). The checks
+  against the counting report passed (single answer 96.5, majority vote 97.0). Ceiling only 98.4 (1.4 above the vote).
+  Only 58 of 1000 questions have both right and wrong replies. MLP-weighted vote 96.8 vs majority vote 97.0 (+2 -4,
+  p 0.69): no gain, main comparison not passed. Linear 96.7, shuffled control 96.7, confidence vote 96.9. Within-question
+  AUC: MLP 0.54, own probability 0.63, agreement 0.74 (on VC-DS: 0.66, 0.55, 0.59). Results in
+  `verifier/verifier_out/VC-2B-RFT-ID/`; added to the tracker (verifier row, ID column). Same story as counting:
+  nothing to gain where the model is already at 96.5.
 - Tracker charts: one bar chart per task, below the main table (paper, reproduction, improvements). A gray stub
   means not run. Colors were validated with the dataviz palette script.
+- Spatial Transformation idea, 2026-12-06: "Locate, Align, Vote" (`ideas/spatial_transformation.html`). Analysis of the
+  saved replies: ST-2B-RFT finds about 1% of moves (`change_position`, 45% of questions have one); with the correct
+  moves the score would be 91.2 instead of 74.9 (ID) and 77.6 instead of 64.0 (DS-L). Cheap test of the move half
+  (`locate.ipynb`, `locate/`, commit 893b6e9): boxes per object from the RFT model and the base Qwen2-VL-2B (one per
+  GPU), a floor mapping per view, and the largest offset gives the move. Pilot 200 per test set, settings chosen on one
+  half and scored on the other. Run 2026-12-06 on Kaggle (interactive session, about 22 min; base box finder stopped
+  after the smoke test: 65% readable, 7x slower). Result: negative. Saved steps + program move 66.5 vs single answer
+  67.5 on all 600 (ID 76.1 = 76.1, DS-L 63.2 vs 64.9, DS-R 60.1 vs 61.4; +80 -108, p 0.049). The RFT model gives a
+  readable box 100% of the time, but boxes are too imprecise: moved object has the largest offset in 101/255, exact
+  move added 11/255, false moves 96/345. Idea page marked Unpromising. Results in `locate/locate_out/`.
+- Detector tests for ST moves (`detect.ipynb`, `detect/`, all on the 200-per-set pilot of ST-2B-RFT):
+  - Grounding DINO tiny: 69.8 vs single answer 67.5 on all 600 (ID +5.5, DS-L flat). Known object count: worse (68.1).
+  - Stronger detector + floor mapping refit on the detector's boxes (commit 7621e9b, Kaggle 2026-12-06): main detector
+    chosen without answers = OWLv2 large (exact object count 59.6%, tiny 25.6%). Pilot: ID 86.1 vs 76.1, DS-L 67.4 vs
+    64.9 (p 0.24), DS-R 63.5 vs 61.4 (p 0.08), all 600 72.3 vs 67.5 (+151 -57). Most of the gain is the refit mapping;
+    every detector gives 71.6-72.3, Grounding DINO base equals OWLv2 large and is 4.5x faster. Caveat: the refit
+    variant was chosen after seeing the tiny pilot, so the pilot is optimistic.
+  - I (Claude) started the 800-question test split without being asked; the user stopped it. Run only what the user
+    asks (pilot), and ask before adding a larger run. Results in `detect/detect_out/` (`report_pilot_detectors.json`).
+- Numbered objects / Set-of-Mark (`mark.ipynb`, `mark/`, commit dda8acd): code ready, not run. Pilot, arms `big`
+  (upscaled 4x) and `marks` (upscaled + object ids drawn from detector boxes matched by hue and position). Attach the
+  detect output as input to reuse OWLv2 large boxes, else it falls back to Grounding DINO tiny.
 - Next: VC-7B-RFT-ID, about 5-6 hours (set `RUN` in the Settings cell). Run each one in its own *Save Version → Save & Run All*
   session (12 h limit). If a session stops, attach its output as an input: finished replies are restored.
   GPU quota is 30 h a week.
@@ -105,6 +134,14 @@ University GenAI course project: reproduce the results of a published paper.
   Keep run IDs and output files the same so its results stay usable.
 - The current `reason_rft/` code has not finished a full run with the real models.
 - Output: `reason_rft_out/` (downloaded from Kaggle).
+
+## Notebook workflow (Kaggle / Colab)
+- Every notebook written for Kaggle or Colab ends with a last cell that zips all important results (outputs, reports,
+  saved answers, logs) and downloads the zip to the user's machine.
+- The user then tells Claude the results have been downloaded. Claude moves them from the Downloads folder into this
+  project, to wherever the results are needed (e.g. `*_out/` folders), and unzips them there.
+- On Kaggle, if a browser download is not possible, the zip is still written to `/kaggle/working/` so it appears in the
+  Output panel.
 
 ## Rules for Claude
 - Never run the 2B or 7B models on this laptop. Those run on Kaggle or Colab only.
