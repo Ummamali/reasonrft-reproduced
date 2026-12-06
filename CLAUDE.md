@@ -109,6 +109,9 @@ University GenAI course project: reproduce the results of a published paper.
   Reason-RFT colour/size steps the paired boxes contradict. Negative: all 600 74.0 vs pair 74.1 (+50 -44); ID 86.6 vs
   87.4, DS-L 68.6 vs 67.9, DS-R 66.6 vs 66.9. One in three dropped steps was a real change (42 of 122). Idea page:
   Unpromising.
+- Per-scene alignment (variant `align` in `colour/`, CPU, run 2026-12-06): leave-one-out affine correction per scene.
+  Negative: all 600 72.5 vs pair 74.1 (+35 -78); ID 84.2, DS-L 67.1, DS-R 66.2. Missed moves 57 -> 44, but wrong object
+  31 -> 82: the moved object is inside the fit when other objects are measured. Idea page: Unpromising.
 - Next: VC-7B-RFT-ID, about 5-6 hours (set `RUN` in the Settings cell). Run each one in its own *Save Version → Save & Run All*
   session (12 h limit). If a session stops, attach its output as an input: finished replies are restored.
   GPU quota is 30 h a week.
