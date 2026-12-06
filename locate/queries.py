@@ -15,7 +15,7 @@ from functools import lru_cache
 from reason_rft.predictions import read_predictions
 from reason_rft.questions import core_questions, core_rows
 
-from .settings import BOX_PROMPT, RUNS, in_split, saved_answer_file
+from .settings import BOX_PROMPT, RUNS, START_ONLY, in_split, saved_answer_file
 
 ATTRIBUTES = {
     "shape": ["cube", "sphere", "cylinder"],
@@ -111,5 +111,7 @@ def build():
 
 
 def split_queries(split):
+    """The split's queries (only those of the starting images if START_ONLY; numbers 'i' stay the same)."""
     queries, _ = build()
-    return [q for q in queries if any(in_split(i, split) for i in q["questions"])]
+    return [q for q in queries if any(in_split(i, split) for i in q["questions"])
+            and (not START_ONLY or "-init" in str(q["images"][0]).replace("\\", "/").split("/")[-1])]

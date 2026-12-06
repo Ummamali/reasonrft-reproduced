@@ -28,6 +28,12 @@ def saved_answer_file(run):
 # case training on <think>/<answer> replies broke its grounding.
 BOX_MODELS = {"rft": model_name("2B", "RFT", "ST"), "base": model_name("2B", "ZS", None)}
 
+# Optional switches used by detect/ (not set by locate.ipynb): only some box models, and only the starting images
+# (detect/ needs Reason-RFT's boxes only to name the object that left a spot in the starting image).
+if os.environ.get("LOCATE_MODELS"):
+    BOX_MODELS = {k: v for k, v in BOX_MODELS.items() if k in os.environ["LOCATE_MODELS"].split(",")}
+START_ONLY = os.environ.get("LOCATE_START_ONLY") == "1"
+
 # Qwen2-VL's grounding format: the model answers <|box_start|>(x1,y1),(x2,y2)<|box_end|>, coordinates 0-1000.
 BOX_PROMPT = "Output the bounding box of <|object_ref_start|>{object}<|object_ref_end|> in the image."
 
