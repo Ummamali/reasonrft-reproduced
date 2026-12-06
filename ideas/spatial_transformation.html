@@ -6,9 +6,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
   :root { --bg:#f6f7f9; --card:#fff; --text:#1b2330; --muted:#5d6878; --line:#dfe3ea;
-    --pro:#17683a; --pro-bg:#dcf3e4; --neu:#8a5a00; --neu-bg:#fff1d1; --unp:#a3232b; --unp-bg:#fde3e4; --base:#5d6878; --base-bg:#eceff3; }
+    --pro:#17683a; --pro-bg:#dcf3e4; --neu:#8a5a00; --neu-bg:#fff1d1; --unp:#a3232b; --unp-bg:#fde3e4; --base:#5d6878; --base-bg:#eceff3; --idea:#3c4cb4; --idea-bg:#e4e8fc; }
   @media (prefers-color-scheme: dark) { :root { --bg:#12161d; --card:#1a2029; --text:#e6eaf0; --muted:#9aa6b6; --line:#2d3643;
-    --pro:#86dba6; --pro-bg:#163a25; --neu:#ffd27a; --neu-bg:#43340f; --unp:#ff9ea3; --unp-bg:#47191c; --base:#aab4c2; --base-bg:#2a323d; } }
+    --pro:#86dba6; --pro-bg:#163a25; --neu:#ffd27a; --neu-bg:#43340f; --unp:#ff9ea3; --unp-bg:#47191c; --base:#aab4c2; --base-bg:#2a323d; --idea:#a8b4ff; --idea-bg:#232a52; } }
   :root { --canvas:#e3e7ee; --dots:#c3cad6; }
   @media (prefers-color-scheme: dark) { :root { --canvas:#07090d; --dots:#1a212b; } }
   * { box-sizing:border-box; }
@@ -47,7 +47,7 @@
   .node.sel rect { stroke-width:4; }
   .pill { display:inline-block; padding:1px 9px; border-radius:99px; font-size:12px; font-weight:600; }
   .v-pro { color:var(--pro); background:var(--pro-bg); } .v-neu { color:var(--neu); background:var(--neu-bg); }
-  .v-unp { color:var(--unp); background:var(--unp-bg); } .v-base { color:var(--base); background:var(--base-bg); }
+  .v-unp { color:var(--unp); background:var(--unp-bg); } .v-idea { color:var(--idea); background:var(--idea-bg); } .v-base { color:var(--base); background:var(--base-bg); }
   code { background:var(--base-bg); padding:0 4px; border-radius:4px; }
 
   html, body { height:100%; overflow:hidden; }
@@ -70,6 +70,7 @@
     <span><i style="color:var(--pro);background:var(--pro-bg)"></i>Promising: iterate on it</span>
     <span><i style="color:var(--neu);background:var(--neu-bg)"></i>Neutral: explore more</span>
     <span><i style="color:var(--unp);background:var(--unp-bg)"></i>Unpromising: negative results</span>
+    <span><i style="color:var(--idea);background:var(--idea-bg)"></i>Untested: idea only, no results yet</span>
     <span><i style="color:var(--base);background:var(--base-bg)"></i>Baseline</span>
     <span>Click a node to see how much of the benchmark (6 runs × 1000 questions) it has been tested on: short bar = cheap test, full bar = mature run.</span>
   </div>
@@ -78,7 +79,8 @@
 <div id="tip" role="tooltip"></div>
 <aside id="side" aria-label="Idea details"><button id="sideclose" title="Close (Esc)" aria-label="Close">×</button><div id="sidebody"></div></aside>
 <script>
-// verdict: pro (Promising) | neu (Neutral) | unp (Unpromising) | base (the reference run, not an idea).
+// verdict: pro (Promising) | neu (Neutral) | unp (Unpromising) | idea (Untested) | base (the reference run, not an idea).
+//  Untested    = an idea on paper only: no empirical evaluation yet.
 //  Unpromising = current empirical results are negative on the benchmark.
 //  Neutral     = there is a chance, but it needs more exploration.
 //  Promising   = iterate on it and see whether an advanced version does better.
@@ -107,21 +109,21 @@ const IDEAS = [
     summary:"Both images upscaled 4x; every object carries its listed id number in both images, plus one sentence in the question. Reason-RFT answers as usual (same prompt, T=0.1): the model, not a program, decides the steps. Numbers placed without answers: detector boxes tied to the listed objects by colour (hue) and Reason-RFT's box position, final boxes by floor position and colour; an object without a confident match gets no number. Control arm: upscaled only.",
     experiments:[["ID, 200 q: numbered", 63.7, 76.1, "single answer", "+18 −85", "<0.001", null], ["DS-L, 200 q: numbered", 58.1, 64.9, "single answer", "+38 −78", "<0.001", null], ["DS-R, 200 q: numbered", 53.2, 61.4, "single answer", "+40 −82", "<0.001", null], ["All 600 q: numbered", 58.3, 67.5, "single answer", "+96 −245", "<0.001", null], ["All 600 q: upscaled only", 61.7, 67.5, "single answer", "+97 −206", "<0.001", null], ["All 600 q: numbered vs upscaled", 58.3, 61.7, "upscaled only", "+80 −135", "<0.001", null], ["Correct moves given (of 261)", "3", null, "single 0, upscaled 1", "", "", null], ["Moves given for an object that did not move", "30", null, "single 16, upscaled 25", "", "", null]],
     final:"Negative: the numbered arm loses on all three test sets (−9.2 points over all 600). Upscaling alone already costs 5.8 points: the model was trained on the small native images, and larger images shift it off its training distribution. The numbers cost another 3.3 points and barely help with moves (3 of 261 found, while false moves go from 16 to 30). Reason-RFT does not use the marks; the detector-driven program (Stronger detector) remains the better route for moves.", folder:"mark/mark_out/" },
-  { id:"colour", tested:0, stage:"Planned", scope:"Not run. Pilot only (200 questions per test set), re-scoring the saved OWLv2 large boxes of detect/: no model, CPU only (Kaggle CPU session, a few minutes).", title:"Colour-matched objects", verdict:"neu", parents:["stronger", "mark"], edge:"wrong object named; position-only pairing", edgeWhy:"Breakdown of the Stronger detector pilot (85 moves per test set). ID: the wrong object is named in 30 of 85 moves (20 of them with the right direction), because the moved box gets the id of the nearest Reason-RFT point, and those points are often far off. DS-L / DS-R: 41 and 33 moves missed (the move threshold has to be high, about 120, because objects are paired by floor position only and the view mapping is noisy), wrong object in 19 and 28, false moves 13 and 18. The colour + position labelling of Numbered objects placed the numbers correctly; only the model ignored them.", date:"2026-12-06",
+  { id:"colour", tested:0, stage:"Planned", scope:"Not run. Pilot only (200 questions per test set), re-scoring the saved OWLv2 large boxes of detect/: no model, CPU only (Kaggle CPU session, a few minutes).", title:"Colour-matched objects", verdict:"idea", parents:["stronger", "mark"], edge:"wrong object named; position-only pairing", edgeWhy:"Breakdown of the Stronger detector pilot (85 moves per test set). ID: the wrong object is named in 30 of 85 moves (20 of them with the right direction), because the moved box gets the id of the nearest Reason-RFT point, and those points are often far off. DS-L / DS-R: 41 and 33 moves missed (the move threshold has to be high, about 120, because objects are paired by floor position only and the view mapping is noisy), wrong object in 19 and 28, false moves 13 and 18. The colour + position labelling of Numbered objects placed the numbers correctly; only the model ignored them.", date:"2026-12-06",
     summary:"Same detector boxes and floor mapping as Stronger detector, but objects are identified by colour as well as position (mark/draw.py): starting boxes tied to the listed objects by colour (hue) and position, final boxes paired with the starting ones by mapped floor position and colour, allowing the colour changes in Reason-RFT's saved steps. The moved object is the paired object with the largest offset, named by its colour-matched id instead of the nearest Reason-RFT point. Cleaner pairs should allow a lower move threshold on DS-L and DS-R.",
     experiments:[["Not run", "—", null, "", "", "", null]],
     final:"Not tested yet. Go on if it beats Stronger detector (72.3 on the pilot) and the single answer on all three test sets; then the 800 test questions.", folder:"detect/ (later)" },
-  { id:"vote", tested:0, stage:"Planned", scope:"Not run yet. Needs 5 answers at T=0.7 per question.", title:"Vote on steps", verdict:"neu", parents:["base"], edge:"too many steps on other views", edgeWhy:"On DS-L and DS-R the answers are often longer than the truth, and the scorer divides by the longer list. Steps that only one of several answers contains are likely wrong.", date:"2026-12-06",
+  { id:"vote", tested:0, stage:"Planned", scope:"Not run yet. Needs 5 answers at T=0.7 per question.", title:"Vote on steps", verdict:"idea", parents:["base"], edge:"too many steps on other views", edgeWhy:"On DS-L and DS-R the answers are often longer than the truth, and the scorer divides by the longer list. Steps that only one of several answers contains are likely wrong.", date:"2026-12-06",
     summary:"Sample 5 answers at T=0.7. Keep the attribute steps that most answers agree on, or pick the answer with the best expected score against the others under the authors' scorer (minimum Bayes risk).",
     experiments:[["Not run", "—", null, "", "", "", null]],
     final:"Not tested yet. Expected to help mostly on DS-L and DS-R.", folder:"locate/ (later)" },
-  { id:"lav", tested:0, stage:"Planned", scope:"Not run. Its move half (Locate and align) failed the cheap test, so it is not run as planned.", title:"Locate, Align, Vote", verdict:"unp", parents:["locate", "vote"], edge:"combine", edgeWhy:"The two ideas fix different errors: moves and extra attribute steps.", date:"2026-12-06",
+  { id:"lav", tested:0, stage:"Planned", scope:"Not run. Its move half (Locate and align) failed the cheap test, so it is on hold.", title:"Locate, Align, Vote", verdict:"idea", parents:["locate", "vote"], edge:"combine", edgeWhy:"The two ideas fix different errors: moves and extra attribute steps.", date:"2026-12-06",
     summary:"Final answer = voted attribute steps + the move found by Locate and align. Thresholds and the direction mapping chosen on the pilot, then fixed for the 800 test questions. Main comparison: against the majority vote of 5, sign test.",
     experiments:[["Not run", "—", null, "", "", "", null]],
     final:"On hold: without a working move finder it reduces to Vote on steps.", folder:"—" }
 ];
-const LABEL = { pro:"Promising", neu:"Neutral", unp:"Unpromising", base:"Baseline" };
-const COLOR = { pro:["--pro","--pro-bg"], neu:["--neu","--neu-bg"], unp:["--unp","--unp-bg"], base:["--base","--base-bg"] };
+const LABEL = { pro:"Promising", neu:"Neutral", unp:"Unpromising", idea:"Untested", base:"Baseline" };
+const COLOR = { pro:["--pro","--pro-bg"], neu:["--neu","--neu-bg"], unp:["--unp","--unp-bg"], idea:["--idea","--idea-bg"], base:["--base","--base-bg"] };
 const TOTAL = 6000; // 6 Spatial Transformation runs x 1000 questions
 const W = 200, H = 74, GX = 70, GY = 34, PAD = 20;
 const byId = Object.fromEntries(IDEAS.map(n => [n.id, n]));
