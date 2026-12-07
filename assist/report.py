@@ -152,6 +152,8 @@ def report(split):
     scores = read_scores()
     if split == "smoke":
         return smoke(questions, replies, scores)
+    if split == "test":
+        return test_report(questions, replies, scores)
 
     missing = {n: sum(q["i"] not in found for q in questions) for n, found in replies.items() if n != "cards"}
     missing["cards"] = sum(q["i"] not in replies["cards"] for q in questions if chosen(rows()[q["i"]]["problem"]))
@@ -222,3 +224,57 @@ def report(split):
                                 "cards": chosen(rows()[q["i"]]["problem"]), **points[q["i"]]}) + "\n")
     print(json.dumps({k: out[k] for k in list(out)[3:]}, indent=1, ensure_ascii=False))
     print("\nSaved", RESULTS / f"{name}.json")
+
+
+def test_report(questions, replies, scores):
+    """The 600 test questions: the PRM method chosen on the pilot against the vote of 8 (settings.py)."""
+    missing = {n: sum(q["i"] not in found for q in questions) for n, found in replies.items()}
+    if any(missing.values()):
+        sys.exit(f"Replies missing per pass: {missing}. Run the generate step again.")
+    unscored = sum(1 for q in questions for n in SAMPLES
+                   if steps_of(replies[n][q["i"]]) and (q["i"], n) not in scores)
+    if unscored:
+        sys.exit(f"{unscored} readable replies have no PRM score. Run the score step again.")
+    if not CHOICE.exists():
+        sys.exit("choice.json (from the pilot report) is missing: attach the pilot output or run the pilot report.")
+    pick = json.loads(CHOICE.read_text(encoding="utf-8"))["chosen"]
+    scorer = author_scorer(benchmark())
+    baseline = read_predictions(BASELINE_FILE)
+    points = {}
+    for q in questions:
+        i = q["i"]
+        opts = options(rows()[i]["problem"])
+        score = lambda record: scorer(record["pred"], q["answer"])
+        samples = [replies[n][i] for n in SAMPLES]
+        rated = [scores.get((i, n)) for n in SAMPLES]
+        p = {BASELINE: score(baseline[i]), FIRST: score(samples[0]), VOTE: score(vote(samples, opts)),
+             CEILING: max(score(r) for r in samples)}
+        for name, how in AGGREGATE.items():
+            p[name] = score(prm_pick(samples, rated, how))
+        p[WEIGHTED] = score(prm_vote(samples, rated, opts))
+        points[i] = p
+    methods = [BASELINE, FIRST, VOTE, *PRM_CANDIDATES, CEILING]
+    groups = {"Overall": questions,
+              "choice": [q for q in questions if q["group"] == "choice"],
+              "non-choice": [q for q in questions if q["group"] != "choice"]}
+    scores_out = {m: {g: percent([points[q["i"]][m] for q in qs]) for g, qs in groups.items() if qs} for m in methods}
+    main = compare(points, questions, pick, VOTE)
+    better = overall(points, questions, pick) > overall(points, questions, VOTE)
+    out = {
+        "run": RUN, "split": "test", "questions": len(questions), "PRM method (chosen on the pilot)": pick,
+        "main comparison (decided before running)": {
+            pick: overall(points, questions, pick), VOTE: overall(points, questions, VOTE),
+            "sign test": main,
+            "verdict": "confirmed" if better and main["p"] < 0.05 else "not confirmed"},
+        "against the single answer": compare(points, questions, pick, BASELINE),
+        "vote of 8 against the single answer": compare(points, questions, VOTE, BASELINE),
+        "scores": scores_out,
+        "PRM separation": prm_separation(points, questions, replies, scores, scorer),
+    }
+    (RESULTS / "report_test.json").write_text(json.dumps(out, indent=1), encoding="utf-8")
+    with open(RESULTS / "report_test_questions.jsonl", "w", encoding="utf-8") as f:
+        for q in questions:
+            f.write(json.dumps({"i": q["i"], "id": q["id"], "group": q["group"], "answer": q["answer"],
+                                **points[q["i"]]}) + "\n")
+    print(json.dumps(out, indent=1, ensure_ascii=False))
+    print("\nSaved", RESULTS / "report_test.json")

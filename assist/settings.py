@@ -80,6 +80,16 @@ PRM_CANDIDATES = [
 #   are reported separately.
 CARDS_GO_ON = 3.0
 
+# ---------------------------------------------------------------- test split (fixed 2026-12-07, after the pilot, before
+# any test reply was generated). The pilot passed the PRM rule (score half: 48 vs vote 37 vs single 35); the cards
+# failed theirs and are not run on the test split. test = the other 600 questions (i % 4 != 0). Only the 8 sampled
+# answers are generated. The PRM method is the one chosen on the pilot's choose half (choice.json: product of step
+# scores), nothing is chosen again.
+# Main comparison: PRM pick against the majority vote of the same 8 answers, overall on the 600, two-sided sign test.
+# It is confirmed if PRM pick scores higher and p < 0.05. Also reported: against the single answer, choice / free
+# answer, the ceiling and the separation (AUC).
+TEST_PASSES = SAMPLES
+
 
 def in_split(i, split):
     if split == "smoke":
@@ -90,8 +100,12 @@ def in_split(i, split):
         return i % 8 == 0
     if split == "score":
         return i % 8 == 4
+    if split == "test":
+        return i % 4 != 0
     raise ValueError(split)
 
 
 def passes_for(split):
-    return SMOKE_PASSES if split == "smoke" else list(PASSES)
+    if split == "smoke":
+        return SMOKE_PASSES
+    return TEST_PASSES if split == "test" else list(PASSES)
