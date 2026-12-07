@@ -7,13 +7,17 @@ from pathlib import Path
 
 from reason_rft.config import OUT, ROOT
 
-RESULTS = Path(os.environ.get("TRANSCRIBE_OUT", OUT.parent / "transcribe_out")).resolve()
+RESULTS = Path(os.environ.get("TRANSCRIBE_OUT", OUT.parent / "transcribe_base_out")).resolve()
 
 RUN = "SP-2B-RFT-DS"  # Structure Perception, 2B Reason-RFT, Geometry3K (800 questions)
 BASELINE_FILE = ROOT / "reason_rft_out" / "preds" / f"{RUN}.jsonl"  # the reproduction's single answer (T=0.1)
 
+# Step 1 is done by the base model. Reason-RFT was tried first and failed the smoke test (2026-12-07): asked only to
+# list the diagram, it opened <diagram> and solved the question in one paragraph. Its replies are not reused.
+TRANSCRIBER = "Qwen/Qwen2-VL-2B-Instruct"
+
 # ---------------------------------------------------------------- prompts
-# Step 1: the model only lists what is written or marked in the diagram. The question is shown so it knows what
+# Step 1: the base model only lists what is written or marked in the diagram. The question is shown so it knows what
 # matters, without the options, and it is told not to answer it.
 TRANSCRIBE_PROMPT = """Look carefully at the geometry diagram. Do not solve anything yet. List everything that is written or marked in the diagram, one fact per line:
 - the names of the points;
@@ -23,7 +27,7 @@ TRANSCRIBE_PROMPT = """Look carefully at the geometry diagram. Do not solve anyt
 The question about this diagram is: {Question}
 Do not answer the question. Write only the list, inside <diagram> </diagram> tags."""
 
-# Step 2: the authors' own prompt (COT_GEOMETRY_QUESTION_PROMPT, filled in by reason_rft.questions), with the list
+# Step 2: Reason-RFT, with the authors' own prompt (COT_GEOMETRY_QUESTION_PROMPT, filled in by reason_rft.questions), with the list
 # put in front of the question. The image is shown again.
 FACTS_PREFIX = "Facts read from the diagram (check them against the image):\n{Facts}\n\n"
 MAX_FACTS_CHARS = 1500  # a looping list is cut here

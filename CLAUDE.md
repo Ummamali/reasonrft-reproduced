@@ -123,7 +123,8 @@ University GenAI course project: reproduce the results of a published paper.
 - Structure Perception weakness (analysis of saved replies, 2026-12-07): 2B on DS (Geometry3K) 35.5; errors come from
   reading the diagram and choosing the relation, not from calculation (find-x: 2 of 103 wrong from solving). Idea
   "Transcribe, then solve" (`transcribe.ipynb`, `transcribe/`): the model lists the diagram's facts, then solves with
-  them. Code ready, not run (a Kaggle session was busy). Pilot 200 (choose half i%8==0, score half i%8==4); go on only
+  them. First smoke test (Colab T4, 2026-12-07): Reason-RFT would not list, it solved instead; transcriptions now come
+  from the base Qwen2-VL-2B (results in `transcribe_base_out`). Pilot 200 (choose half i%8==0, score half i%8==4); go on only
   if the chosen method beats the single answer and the plain vote of 5 on the score half. Ask before the other 600.
 - Next: VC-7B-RFT-ID, about 5-6 hours (set `RUN` in the Settings cell). Run each one in its own *Save Version → Save & Run All*
   session (12 h limit). If a session stops, attach its output as an input: finished replies are restored.

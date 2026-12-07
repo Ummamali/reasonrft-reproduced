@@ -2,7 +2,9 @@
 
 2B: one worker per GPU, each with its own share of the questions (every parts-th question), so a solve pass can use
 the transcription the same worker made just before. Each worker writes its own files (<pass>.part<k>.jsonl); they
-are read together. Same model, image size limit and sampling settings as the reproduction; only the prompt changes.
+are read together. Two stages, each in its own processes so GPU memory is freed in between: the base model (settings.TRANSCRIBER)
+writes the transcriptions, then Reason-RFT gives the plain and the solve answers. Image size limit and sampling
+settings are those of the reproduction.
 """
 import re
 import subprocess
@@ -18,8 +20,10 @@ from reason_rft.gpu import check_gpus, gpus_needed, pick_dtype
 from reason_rft.predictions import read_predictions, write_predictions
 from reason_rft.questions import core_questions, core_rows
 
-from .settings import (FACTS_PREFIX, MAX_FACTS_CHARS, PASSES, RESULTS, RUN, TRANSCRIBE_PROMPT, in_split,
-                       passes_for)
+from .settings import (FACTS_PREFIX, MAX_FACTS_CHARS, PASSES, RESULTS, RUN, TRANSCRIBE_PROMPT, TRANSCRIBER,
+                       in_split, passes_for)
+
+STAGES = ["transcribe", "answer"]
 
 
 def folder():
@@ -93,13 +97,19 @@ def generate(split):
         sys.exit("This model does not fit on this machine. On Kaggle choose GPU T4 x2.")
     groups = [[g["id"] for g in gpus[k:k + n]] for k in range(0, len(gpus) - n + 1, n)]
 
+    for stage in STAGES:
+        run_stage(split, stage, groups, n, dtype)
+
+
+def run_stage(split, stage, groups, n, dtype):
     logs = RESULTS / "logs"
     logs.mkdir(parents=True, exist_ok=True)
+    print(f"Stage: {stage}", flush=True)
     workers = []
     for part, ids in enumerate(groups):
-        command = [sys.executable, "-m", "transcribe.run", "worker", "--split", split,
+        command = [sys.executable, "-m", "transcribe.run", "worker", "--split", split, "--stage", stage,
                    "--part", str(part), "--parts", str(len(groups)), "--gpus", str(n), "--dtype", dtype]
-        log = logs / f"{split}-{part}.log"
+        log = logs / f"{split}-{stage}-{part}.log"
         process = subprocess.Popen(command, stdout=open(log, "w"), stderr=subprocess.STDOUT, cwd=ROOT,
                                    env=clean_env(CUDA_VISIBLE_DEVICES=",".join(ids)))
         workers.append((process, log))
@@ -115,13 +125,15 @@ def generate(split):
             sys.exit(f"A worker stopped with code {process.returncode}. Run again to continue.")
 
 
-def worker(split, part, parts, gpus, dtype):
-    """Run every pass, in order, on every parts-th question starting at part. Finished replies are kept."""
+def worker(split, stage, part, parts, gpus, dtype):
+    """Run every pass of one stage, in order, on every parts-th question starting at part. Finished replies are kept."""
     folder().mkdir(parents=True, exist_ok=True)
     job, _ = find_run(RUN)
     model = None
     for name in passes_for(split):
         kind, temperature, seed, source = PASSES[name]
+        if (kind == "transcribe") != (stage == "transcribe"):
+            continue
         file = folder() / f"{name}.part{part}.jsonl"
         mine = read_predictions(file)
         if mine:
@@ -135,7 +147,7 @@ def worker(split, part, parts, gpus, dtype):
             continue
         if model is None:
             from reason_rft.models import VLLMModel
-            path, _ = download_model(job["model"])
+            path, _ = download_model(TRANSCRIBER if stage == "transcribe" else job["model"])
             model = VLLMModel(path, dtype, gpus, LIMITS["core"])
         from reason_rft.run_job import answer_questions
         from vllm import SamplingParams

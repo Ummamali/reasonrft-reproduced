@@ -1,8 +1,12 @@
 # Transcribe, then solve
 
 An inference-time idea for Reason-RFT on Structure Perception, out-of-domain set (Geometry3K, SP-2B-RFT-DS, 35.5 on
-all 800). The frozen model first lists what is written or marked in the diagram, then answers the question with that
-list in front of it. Nothing is trained. Notebook: `../transcribe.ipynb`.
+all 800). A frozen model first lists what is written or marked in the diagram, then Reason-RFT answers the question
+with that list in front of it. Nothing is trained.
+
+**Change after the first smoke test (2026-12-07):** the list is written by the base model, Qwen2-VL-2B-Instruct.
+Reason-RFT did not follow the instruction: it opened `<diagram>` and solved the question in one paragraph (0 of 8
+transcriptions were a list). No scores had been looked at. Everything else is as decided before. Notebook: `../transcribe.ipynb`.
 
 ## Why
 
@@ -19,16 +23,16 @@ Analysis of the saved replies (`reason_rft_out/preds/SP-*.jsonl`, 2026-12-07):
 
 ## How
 
-1. **Transcribe** (`settings.TRANSCRIBE_PROMPT`). With the image and the question (without options), the model is
+1. **Transcribe** (`settings.TRANSCRIBE_PROMPT`). With the image and the question (without options), the base model is
    asked not to solve anything and to list, inside `<diagram>` tags: point names, every number or expression and
    what it belongs to, small numbers that are only angle names, and marks (right angles, parallel arrows, equal
    ticks, tangents, centres).
-2. **Solve.** The authors' own prompt (`COT_GEOMETRY_QUESTION_PROMPT`), with "Facts read from the diagram (check them
+2. **Solve.** Reason-RFT, with the authors' own prompt (`COT_GEOMETRY_QUESTION_PROMPT`), with "Facts read from the diagram (check them
    against the image):" and the list put in front of the question. The image is shown again. If a reply has no
    `<diagram>` tags, its text without other tags is used; lists are cut at 1500 characters.
 3. **Passes** (17 per question, `settings.PASSES`): 5 plain answers at T=0.7 (`high0-4`); one transcription and
    one answer at T=0.1 (`tlow`, `slow`); 5 transcriptions and 5 answers at T=0.7 (`t0-4`, `s0-4`, answer k uses
-   transcription k). Same model, image size and sampling settings as the reproduction.
+   transcription k). Same image size and sampling settings as the reproduction.
 4. **Voting** (`report.py`). Replies are grouped by their answer; a number equal to one of the options counts as that
    option's letter. The vote returns one of the winning replies, which is scored with the authors' function like
    any single reply. "Guesses count half": on a choice question, a reply whose reasoning ends on a number that is
@@ -52,11 +56,11 @@ Analysis of the saved replies (`reason_rft_out/preds/SP-*.jsonl`, 2026-12-07):
 ## Files
 
 - `settings.py`: run, prompts, passes, candidates and splits. Read this first.
-- `generate.py`: starts one worker per GPU; each worker asks its share of the questions in every pass, in order.
+- `generate.py`: starts the transcribe stage (base model), then the answer stage (Reason-RFT), one worker per GPU in each.
 - `report.py`: votes, scores, the main comparison and checks.
 - `run.py`: entry point (`python -m transcribe.run prepare|generate|report --split smoke|pilot`).
 
-## Output (`transcribe_out/`)
+## Output (`transcribe_base_out/`)
 
 - `SP-2B-RFT-DS/<pass>.part<k>.jsonl`: the replies, one file per pass and worker.
 - `report_pilot.json`, `.csv`, `report_pilot_questions.jsonl` (0/1 per method and question), `choice.json`.
