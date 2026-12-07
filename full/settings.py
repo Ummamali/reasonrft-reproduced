@@ -26,4 +26,4 @@ METHODS = ["Stronger detector", "pair", "learned", "learned add"]
 MAIN, REFERENCE = "learned", "pair"
 COMPARISONS = [("learned", "pair"), ("learned add", "pair"), ("pair", "Stronger detector")] + [(m, "single") for m in METHODS]
 # pilot scores (settings chosen on one half, scored on the other) that the check step must reproduce
-PILOT_EXPECTED = {"Stronger detector": 72.3, "pair": 74.07, "learned": 75.49, "learned add": 76.2}
+PILOT_EXPECTED = {"Stronger detector": 72.32, "pair": 74.07, "learned": 75.49, "learned add": 76.23}
