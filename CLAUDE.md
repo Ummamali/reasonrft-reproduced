@@ -126,6 +126,23 @@ University GenAI course project: reproduce the results of a published paper.
   them. First smoke test (Colab T4, 2026-12-07): Reason-RFT would not list, it solved instead; transcriptions now come
   from the base Qwen2-VL-2B (results in `transcribe_base_out`). Pilot 200 (choose half i%8==0, score half i%8==4); go on only
   if the chosen method beats the single answer and the plain vote of 5 on the score half. Ask before the other 600.
+- SP offline analysis, 2026-12-07 (saved replies + authors' scorer, CPU): Transcribe has little room (questions with
+  numbers in the text score 37.3 vs 33.6). Ruled out: calculation/answer form, image size, relation choice on the
+  model's own expressions, 3-model vote (36.5 vs 35.1). New idea "Theorem cards" (ideas page, no code yet): textbook
+  facts chosen from the question text; 2B trails 7B by 16 points on questions naming a figure type. Data: the authors'
+  `Geometry3K-train-3794-cot.json` contains all 800 SP-DS test questions (never use it); 64 test images also appear in
+  the SP training file (no score inflation); only 214 of 800 come from the official Geometry3K test split.
+- Structure facts diagnostic (`facts.ipynb`, `facts/`, commit 8490c65), run 2026-12-07 on Kaggle by Claude through
+  Chrome (about 15 min, T4 x2). 214 SP-DS questions with official Geometry3K test diagrams; Inter-GPS logic forms turned
+  into sentences before the question. Plain 39.7 (reproduction 39.3), hand-annotated facts 32.2 (+21 -37, p 0.048),
+  Inter-GPS parser facts 30.8 (+21 -40, p 0.020). Rule fixed in advance: stop. Even perfect structure facts hurt
+  Reason-RFT 2B, so a diagram parser (PGDPNet) will not help this way. Idea page: Unpromising. PGDPNet's training set
+  (PGDP5K) contains 617 of the 800 test diagrams anyway.
+- Theorem cards + PRM pick (`assist.ipynb`, `assist/`, 2026-12-07): pilot of 200 on SP-2B-RFT-DS (choose i%8==0, score
+  i%8==4). Cards: 1-3 textbook facts chosen by keyword (106/200 questions), T=0.1 vs plain T=0.1; go on if >= +3 on all
+  200. PRM: 8 answers at T=0.7 scored per step by Qwen-VL-PRM-3B (no Geometry3K in its training data); go on if the chosen
+  PRM method beats both the vote of 8 and the single answer on the score half. Ask before the other 600.
+- Never run CPU-heavy jobs on the laptop either (a local report dry run with math_verify froze it, 2026-12-07).
 - Next: VC-7B-RFT-ID, about 5-6 hours (set `RUN` in the Settings cell). Run each one in its own *Save Version → Save & Run All*
   session (12 h limit). If a session stops, attach its output as an input: finished replies are restored.
   GPU quota is 30 h a week.
