@@ -118,7 +118,9 @@ def start_accuracy(pooled, questions):
     return {a: round(h / max(n, 1), 4) for a, (h, n) in hits.items()}
 
 
-def report(split):
+def report(split, results_dir=None, model_dir=None):
+    """Write the report to results_dir (default RESULTS) with the classifier saved in model_dir (default results_dir)."""
+    out_dir = results_dir or RESULTS
     detector_report = json.loads((DETECT_RESULTS / "report_pilot_detectors.json").read_text(encoding="utf-8"))
     detector = detector_report["main detector"]
     threshold = detector_report["detectors"][detector]["threshold"]
@@ -132,7 +134,7 @@ def report(split):
     maps = rft_maps(questions if split == "pilot" else pilot("pilot", image_hash, points)[0])
     h = floor_maps(questions, maps, records, threshold)
     scorer = author_scorer("ST-ID")
-    model, device = load_model()
+    model, device = load_model(model_dir or out_dir)
 
     results, per_question = {}, {}
     results["pair"], per_question["pair"], _ = colour_evaluate(questions, h, records, threshold, "pair", scorer)
@@ -167,10 +169,11 @@ def report(split):
     out["go on"] = d["Pooled"] > 0 and d["ST-2B-RFT-DSL"] > 0 and d["ST-2B-RFT-DSR"] > 0 and d["ST-2B-RFT-ID"] >= 0
     print(f"\nLearned attribute checker ({MAIN}) vs pair: " + ", ".join(f"{r[-6:]} {v:+.2f}" for r, v in d.items())
           + (" GO ON" if out["go on"] else " stop") + " (better overall and on DS-L and DS-R, not worse on ID)")
-    RESULTS.mkdir(parents=True, exist_ok=True)
-    (RESULTS / f"report_{split}.json").write_text(json.dumps(out, indent=1, default=str), encoding="utf-8")
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / f"report_{split}.json").write_text(json.dumps(out, indent=1, default=str), encoding="utf-8")
     for name, pooled in per_question.items():
-        (RESULTS / f"report_{split}_{name.replace(' ', '-')}_questions.jsonl").write_text(
+        (out_dir / f"report_{split}_{name.replace(' ', '-')}_questions.jsonl").write_text(
             "".join(json.dumps({k: p.get(k) for k in ["run", "i", "program", "points", "dropped", "added"]},
                                default=str) + "\n" for p in pooled), encoding="utf-8")
-    print("Saved", RESULTS / f"report_{split}.json")
+    print("Saved", out_dir / f"report_{split}.json")
+    return out, per_question
