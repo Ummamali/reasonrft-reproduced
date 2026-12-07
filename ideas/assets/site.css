@@ -93,3 +93,6 @@
   #side .case:not(.across) .pics { max-width:420px; } #side .case:not(.across) .pics figure:only-child { flex:0 1 260px; }
   .ach td.up { color:var(--pro); font-weight:600; } .ach td.down { color:var(--unp); font-weight:600; }
   #side .case:not(.across) .pics { margin-inline:auto; justify-content:center; } #side .case:not(.across) figcaption { text-align:center; }
+  /* fade between the idea graph and the task tree */
+  svg { transition:opacity .2s ease; } svg.hidden { opacity:0; }
+  @media (prefers-reduced-motion: reduce) { svg { transition:none; } }

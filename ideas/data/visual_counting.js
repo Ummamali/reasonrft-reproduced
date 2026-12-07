@@ -194,7 +194,7 @@ PAGE.about.groups = [
   {
    "name": "Adversarial",
    "size": "250 questions",
-   "note": "The wording is designed to trip up the model.",
+   "note": "Asks about only one kind of object after the removals, so a removal may not affect the count.",
    "example": {
     "images": [
      {
@@ -347,20 +347,20 @@ PAGE.about.groups = [
     "rows": [
      [
       "2B",
-      null,
+      28.4,
       28.8,
       62.8,
       "Counting + program"
      ],
      [
       "7B",
-      null,
+      35.6,
       32.0,
       66.8,
       "Counting + program"
      ]
     ],
-    "note": "The paper's headline tables give no score per question type."
+    "note": "The authors' scores here are the paper's DS-M numbers."
    }
   }
  ]

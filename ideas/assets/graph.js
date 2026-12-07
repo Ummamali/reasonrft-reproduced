@@ -11,7 +11,7 @@ document.body.insertAdjacentHTML("afterbegin", `
     `<a href="${href}"${name === PAGE.title ? ' aria-current="page"' : ""}>${name}</a>`).join("")}</nav>
   <h1>${PAGE.title}: <span id="viewname">idea graph</span></h1>
   <div class="views" role="group" aria-label="View"><button id="videa">Idea graph</button><button id="vtree">Task tree</button></div>
-  <p class="sub treeonly">The task and its test sets. Click a node for its details.</p>
+  <p class="sub treeonly">The task, its test sets and their question types. Click a node for its details.</p>
   <p class="sub ideaonly">Arrow = parent idea to the idea that grew out of it. Click a node for its details, hover an arrow for why. Scroll to zoom, drag to pan. Add ideas in <code>${PAGE.data}</code>.</p>
   <div class="bar ideaonly">
     ${LEGEND.filter(([v]) => present.has(v)).map(([v, text]) =>
@@ -273,6 +273,14 @@ function show(view) {
   history.replaceState(null, "", tree ? "#tree" : location.pathname + location.search);
   fit();
 }
-document.getElementById("videa").onclick = () => show("idea");
-document.getElementById("vtree").onclick = () => show("tree");
+// switching by button fades the canvas out, swaps the view, then fades it back in
+let swap = 0;
+function fadeTo(view) {
+  document.getElementById("videa").setAttribute("aria-pressed", view === "idea");
+  document.getElementById("vtree").setAttribute("aria-pressed", view === "tree");
+  clearTimeout(swap); svg.classList.add("hidden");
+  swap = setTimeout(() => { show(view); svg.classList.remove("hidden"); }, matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 200);
+}
+document.getElementById("videa").onclick = () => fadeTo("idea");
+document.getElementById("vtree").onclick = () => fadeTo("tree");
 show(location.hash === "#tree" ? "tree" : "idea");
