@@ -1,0 +1,160 @@
+import { LABEL, signed, totalOf } from "../constants.js";
+
+const num = v => (v == null ? "—" : v.toFixed(1));
+const imgSrc = src => (/^(\/|https?:)/.test(src) ? src : "/" + src);
+
+// ---- an idea
+export function IdeaDetails({ idea, task }) {
+  const v = idea.verdict, total = totalOf(task), share = 100 * idea.tested / total;
+  return (
+    <>
+      <h3>{idea.title}{" "}
+        <span className={"pill v-" + v}>{LABEL[v]}</span>
+        {idea.best && <span className="pill best">★ Best so far</span>}
+      </h3>
+      <b>Tested so far</b>
+      <div className="pbar">
+        <div className="pfill" style={{ width: Math.max(idea.tested > 0 ? 1 : 0, share) + "%", background: `var(--${v})` }} />
+      </div>
+      <p>{idea.stage}: {idea.tested.toLocaleString()} of {total.toLocaleString()} questions ({share.toFixed(1)}%). {idea.scope}</p>
+      <b>The idea</b>
+      <p>{idea.summary}</p>
+      {v === "base" && <PaperTable about={task.about} />}
+      {idea.experiments.length > 0 && <><b>Experiments</b><ExperimentTable rows={idea.experiments} /></>}
+      <b>Final verdict</b>
+      <p>{idea.final}</p>
+      <PathList heading="Code" paths={idea.code} none="No code written yet." />
+      <PathList heading="Saved results" paths={idea.results} none="No results saved in the project." />
+    </>
+  );
+}
+
+// the baseline: every run's score in the paper and in our reproduction
+function PaperTable({ about }) {
+  return (
+    <>
+      <b>Paper vs our reproduction</b>
+      <table className="exp">
+        <thead><tr><th>Run</th><th>Paper</th><th>Reproduced</th><th>Δ</th></tr></thead>
+        <tbody>
+          {about.sets.flatMap(([split], i) => about.achieved[i].rows.map(([model, paper, ours], k) => {
+            const short = split.match(/\((.+)\)/)?.[1] ?? split;
+            return (
+              <tr key={`${i}-${k}`}>
+                <td>{model.includes(" ") ? model : `${model} ${short}`}</td>
+                <td className="r">{num(paper)}</td>
+                <td className="r">{num(ours)}</td>
+                <td className="r">{paper == null || ours == null ? "—" : signed(+(ours - paper).toFixed(1))}</td>
+              </tr>
+            );
+          }))}
+        </tbody>
+      </table>
+    </>
+  );
+}
+
+// row: [label, score, reference score, reference name, wins-losses, p, delta override]
+function ExperimentTable({ rows }) {
+  return (
+    <table className="exp">
+      <thead><tr><th>Experiment</th><th>Score</th><th>vs</th><th>Δ</th><th>+ / −</th><th>p</th></tr></thead>
+      <tbody>
+        {rows.map(([label, score, ref, refName, wl, p, delta], k) => {
+          const both = typeof score === "number" && typeof ref === "number";
+          const d = delta != null ? delta : both ? (score - ref >= 0 ? "+" : "−") + Math.abs(score - ref).toFixed(1) : "";
+          const tone = /^\+[0-9.]*[1-9]/.test(d) ? "up" : /^[−-]/.test(d) ? "down" : "";
+          return (
+            <tr key={k}>
+              <td>{label}</td>
+              <td className="r">{typeof score === "number" ? score.toFixed(1) : score}</td>
+              <td className="r muted">{typeof ref === "number" ? ref.toFixed(1) + " " : ""}{refName && <small>{refName}</small>}</td>
+              <td className={"r " + tone}>{d}</td>
+              <td className="r">{wl}</td>
+              <td className="r">{p}</td>
+            </tr>
+          );
+        })}
+      </tbody>
+    </table>
+  );
+}
+
+// paths are relative to the project root
+function PathList({ heading, paths, none }) {
+  return (
+    <>
+      <b>{heading}</b>
+      {paths.length ? <ul>{paths.map(p => <li key={p}><code>{p}</code></li>)}</ul> : <p>{none}</p>}
+    </>
+  );
+}
+
+// ---- a task tree node: i is the test set (-1 for the task itself), j a question type within the set
+export function SetDetails({ task, i, j }) {
+  const about = task.about;
+  if (i < 0) return (
+    <>
+      <h3>{task.title}</h3>
+      <p>{about.line}</p>
+      {about.examples.map((ex, k) => (
+        <div key={k}><b>Example {k + 1}: {ex.title}</b><Case ex={ex} across /></div>
+      ))}
+    </>
+  );
+  const [split, dataset, size, note] = about.sets[i];
+  const type = j == null ? null : about.groups[i][j];
+  return (
+    <>
+      <h3>{type ? type.name : split}</h3>
+      <p>{type ? `${split} · ${dataset} · ${type.size}` : `${dataset} · ${size}`}</p>
+      <Case ex={type ? type.example : about.setExamples[i]} />
+      <div className="diff"><strong>What's special</strong><p>{type ? type.note : note}</p></div>
+      <AchievedTable {...(type ? type.achieved : about.achieved[i])} />
+    </>
+  );
+}
+
+// one example: what goes into the model, and the expected output
+function Case({ ex, across }) {
+  return (
+    <div className={"case" + (across ? " across" : "")}>
+      <div className={"io in" + (ex.images.length === 1 ? " single" : "")}>
+        <b>Input to the model</b>
+        <div className="pics">
+          {ex.images.map(im => (
+            <figure key={im.src}><img src={imgSrc(im.src)} alt={im.label} /><figcaption>{im.label}</figcaption></figure>
+          ))}
+        </div>
+        <p className="q">{ex.question}</p>
+      </div>
+      <div className="arrow" aria-hidden="true">{across ? "→" : "↓"}</div>
+      <div className="io out"><b>Expected output</b><p className="a">{ex.answer}</p></div>
+    </div>
+  );
+}
+
+// row: [model, authors, reproduced, our best, method]
+function AchievedTable({ rows, note }) {
+  return (
+    <div className="ach">
+      <strong>What we achieved so far</strong>
+      <table>
+        <thead><tr><th>Model</th><th>Authors</th><th>Reproduced</th><th>Our best</th><th>Δ</th></tr></thead>
+        <tbody>
+          {rows.map(([model, authors, ours, best, how], k) => {
+            const d = best == null ? null : +(best - ours).toFixed(1);  // our best against the reproduced score
+            return (
+              <tr key={k}>
+                <td>{model}</td><td>{num(authors)}</td><td>{num(ours)}</td>
+                <td className="best">{num(best)}{how && <small>{how}</small>}</td>
+                <td className={d > 0 ? "up" : d < 0 ? "down" : ""}>{d == null ? "—" : signed(d)}</td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+      {note && <p>{note}</p>}
+    </div>
+  );
+}

@@ -1,0 +1,116 @@
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { reducedMotion } from "../constants.js";
+import { ideaLayout, treeLayout } from "../layout.js";
+import { Viewport } from "../viewport.js";
+import Canvas, { Edge, Node } from "./Canvas.jsx";
+import EdgeTip from "./EdgeTip.jsx";
+import Header from "./Header.jsx";
+import SidePanel from "./SidePanel.jsx";
+
+// One task: the idea graph or the task tree on a zoomable canvas, a header, and a details panel.
+// leaving: another task is loading, so fade out (and close the details); fadeIn: start hidden and fade in.
+export default function TaskPage({ tasks, task, ideas, onNavigate, leaving, fadeIn }) {
+  const [entering, setEntering] = useState(fadeIn);
+  useEffect(() => {
+    if (!entering) return;
+    // two frames: the hidden state is painted first, so the opacity transition runs
+    let id = requestAnimationFrame(() => { id = requestAnimationFrame(() => setEntering(false)); });
+    return () => cancelAnimationFrame(id);
+  }, [entering]);
+  const [view, setView] = useState(() => (location.hash === "#tree" ? "tree" : "idea"));  // the view drawn
+  const [pressed, setPressed] = useState(view);  // the view chosen (ahead of `view` while fading)
+  const [hidden, setHidden] = useState(false);
+  const [sel, setSel] = useState(null);  // selected node of the current layout
+  const [tip, setTip] = useState(null);  // hovered arrow: { edge, x, y }
+  const [zoomPct, setZoomPct] = useState(100);
+  const svgRef = useRef(null), topRef = useRef(null), sideRef = useRef(null), nodeEls = useRef({});
+  const vp = useRef(null);
+  vp.current ??= new Viewport(setZoomPct);
+
+  const ideaView = useMemo(() => ideaLayout(ideas), [ideas]);
+  const treeView = useMemo(() => treeLayout(task), [task]);
+  const layout = view === "tree" ? treeView : ideaView;
+
+  useEffect(() => { document.title = task.title + ": idea graph"; }, [task.title]);
+  useEffect(() => { history.replaceState(null, "", view === "tree" ? "#tree" : location.pathname + location.search); }, [view]);
+
+  // fit the view whenever it changes (also once the header has its final height) and on resize
+  useLayoutEffect(() => {
+    vp.current.attach(svgRef.current, topRef.current);
+    vp.current.size = layout.size;
+    vp.current.fit();
+  }, [layout]);
+  useEffect(() => {
+    const fit = () => vp.current.fit();
+    addEventListener("resize", fit);
+    return () => removeEventListener("resize", fit);
+  }, []);
+
+  // opening a node glides to it; closing glides back to the whole view
+  const wasOpen = useRef(false);
+  useEffect(() => {
+    if (sel) {
+      sideRef.current.scrollTop = 0;
+      vp.current.centerOn(sel, sideRef.current.offsetWidth);
+      wasOpen.current = true;
+    } else if (wasOpen.current) {
+      vp.current.glide(vp.current.fitted());
+      wasOpen.current = false;
+    }
+  }, [sel]);
+
+  const close = () => {
+    if (!sel) return;
+    nodeEls.current[sel.key]?.focus({ preventScroll: true });
+    setSel(null);
+  };
+  useEffect(() => {
+    const esc = e => { if (e.key === "Escape") close(); };
+    addEventListener("keydown", esc);
+    return () => removeEventListener("keydown", esc);
+  });
+
+  // switching view fades the canvas out, swaps the view, then fades it back in
+  const swap = useRef(0);
+  const switchTo = next => {
+    setPressed(next);
+    clearTimeout(swap.current);
+    setHidden(true);
+    swap.current = setTimeout(() => { setSel(null); wasOpen.current = false; setView(next); setHidden(false); },
+      reducedMotion() ? 0 : 200);
+  };
+  useEffect(() => () => clearTimeout(swap.current), []);
+
+  useEffect(() => { if (leaving) { setSel(null); setTip(null); } }, [leaving]);
+
+  const open = n => { if (!vp.current.moved) setSel(n); };
+  const tree = view === "tree";
+  return (
+    <>
+      <div id="wrap">
+        <Canvas svgRef={svgRef} vp={vp.current} focus={!!sel} hidden={hidden || leaving || entering}
+          label={tree ? `Test sets of ${task.title}` : `Graph of ideas tried on ${task.title}`}
+          onBackground={close} onPanStart={() => setTip(null)}>
+          {layout.edges.map(e => tree
+            ? <Edge key={e.key} d={e.d} />
+            : <Edge key={e.key} d={e.d} on={tip?.edge === e}
+                onHover={(x, y) => setTip(x == null ? null : { edge: e, x, y })} />)}
+          {layout.nodes.map(n => (
+            <Node key={n.key} n={n} ref={el => { nodeEls.current[n.key] = el; }} selected={sel?.key === n.key}
+              onOpen={fromKey => (fromKey ? setSel(n) : open(n))} />
+          ))}
+        </Canvas>
+      </div>
+      <Header ref={topRef} tasks={tasks} task={task} ideas={ideas} view={view} pressed={pressed}
+        onView={switchTo} onNavigate={onNavigate} />
+      <div className="panel zoom">
+        <button title="Zoom in" aria-label="Zoom in" onClick={() => vp.current.zoomMiddle(1 / 1.25)}>+</button>
+        <span>{zoomPct}%</span>
+        <button title="Zoom out" aria-label="Zoom out" onClick={() => vp.current.zoomMiddle(1.25)}>−</button>
+        <button title="Fit the whole graph" onClick={() => vp.current.fit()}>Fit</button>
+      </div>
+      {tip && <EdgeTip {...tip} />}
+      <SidePanel ref={sideRef} sel={sel} task={task} onClose={close} />
+    </>
+  );
+}

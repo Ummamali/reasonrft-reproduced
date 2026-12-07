@@ -1,0 +1,61 @@
+# Idea tracker
+
+A read-only web app that shows the ideas tried on each Reason-RFT task: an idea graph (what grew out of what, verdicts,
+experiments) and a task tree (test sets, question types, scores). Python (FastAPI) REST backend, React (Vite) frontend.
+
+## Setup (once)
+
+```
+pip install -r ideas/backend/requirements.txt
+cd ideas/frontend
+npm install
+npm run build
+```
+
+## Run
+
+```
+python ideas/backend/app.py         # open http://127.0.0.1:8000   (API docs: http://127.0.0.1:8000/api/docs)
+```
+
+The backend serves both the API and the built frontend (`frontend/dist`). Run `npm run build` again after changing
+the frontend code. Data changes need no rebuild or restart: reload the page.
+
+While working on the frontend, run the backend as above and `npm run dev` in `ideas/frontend`, then open
+http://localhost:5173 (changes show at once; `/api` is passed to the backend).
+
+## Layout
+
+```
+backend/app.py          FastAPI app: the REST API and the built frontend
+backend/models.py       response models (the shape of every resource)
+backend/store.py        reads the JSON files
+backend/test_api.py     tests for the API and the data files: python ideas/backend/test_api.py
+frontend/src/           React app: App.jsx (routing, loading), components/, layout.js (node positions),
+                        viewport.js (zoom and pan), styles.css
+frontend/public/assets/examples/   images used in the task tree
+data/tasks.json         task ids, in tab order
+data/<task>/task.json   the task: title, runs or total, about (examples, test sets, scores, question types)
+data/<task>/ideas.json  the ideas, in drawing order
+```
+
+## API
+
+Read-only: every endpoint is GET (other methods get 405).
+
+| Path | Returns |
+|---|---|
+| `/api/tasks` | tasks in tab order: `[{id, title, ideaCount, url}]` |
+| `/api/tasks/{task}` | the task (`task.json`) |
+| `/api/tasks/{task}/ideas` | the task's ideas (`ideas.json`) |
+| `/api/tasks/{task}/ideas/{idea}` | one idea |
+
+## Changing the data
+
+Edit the JSON files. An idea has `id, title, verdict (pro|neu|unp|idea|base), parents, date, tested, stage, scope,
+summary, experiments, final, code, results` and optionally `best, edge, edgeWhy`. Each experiment is
+`[label, score, reference score, reference name, wins-losses, p, delta or null]`. Then run
+`python ideas/backend/test_api.py`: it checks every file against the models, and that parents exist and form no cycle.
+
+To add a task, add its id to `data/tasks.json` and create `data/<id>/task.json` and `data/<id>/ideas.json` (copy an
+existing task).

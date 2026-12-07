@@ -1,0 +1,181 @@
+{
+ "id": "structure_perception",
+ "title": "Structure Perception",
+ "runs": 4,
+ "total": 3240,
+ "size": "4 runs, 3,240 questions",
+ "about": {
+  "line": "Given a diagram or image and a question about it, mostly geometry, give the answer: a number or a choice letter.",
+  "examples": [
+   {
+    "title": "Angle in a diagram",
+    "images": [
+     {
+      "src": "assets/examples/6050.png",
+      "label": "Image"
+     }
+    ],
+    "question": "What is the measure of angle B if angle D in the parallelogram ABCD is 60 degrees?",
+    "answer": "60"
+   },
+   {
+    "title": "Reading a diagram",
+    "images": [
+     {
+      "src": "assets/examples/1583.png",
+      "label": "Image"
+     }
+    ],
+    "question": "How many points are located on the circumference of the circle in the given diagram?",
+    "answer": "3"
+   },
+   {
+    "title": "Multiple choice (out-of-domain set)",
+    "images": [
+     {
+      "src": "assets/examples/test-Geometry3K-2c629faf-8a73-412e-9536-66d29cb1ddf2.jpg",
+      "label": "Image"
+     }
+    ],
+    "question": "Hint: Please answer the question and provide the correct option letter, e.g., A, B, C, D, at the end.\nQuestion: In parallelogram ABCD, what is the length of CD?\nChoices:\n(A) 6\n(B) 9\n(C) 12\n(D) 18",
+    "answer": "A"
+   }
+  ],
+  "sets": [
+   ["In-domain (ID)", "GeoMath", "820 questions", "The only set that mixes geometry with questions about everyday images, and matches the training data."],
+   ["Domain shift (DS)", "Geometry3K", "800 questions", "Unlike ID, it is textbook geometry from a different source (Geometry3K), not seen in training."]
+  ],
+  "setExamples": [
+   {
+    "images": [
+     {
+      "src": "assets/examples/1914.png",
+      "label": "Image"
+     }
+    ],
+    "question": "If AB is 9.0, what is the perimeter of the square HGIJ?",
+    "answer": "36.0"
+   },
+   {
+    "images": [
+     {
+      "src": "assets/examples/test-Geometry3K-c41c8ae7-3dc6-405e-b187-98bd9a221f6f.jpg",
+      "label": "Image"
+     }
+    ],
+    "question": "Hint: Please answer the question and provide the correct option letter, e.g., A, B, C, D, at the end.\nQuestion: Determine the value of z.\nChoices:\n(A) 12\n(B) 13\n(C) 14\n(D) 15",
+    "answer": "C"
+   }
+  ],
+  "achieved": [
+   {
+    "rows": [
+     ["2B", 49, 48.8, null, ""],
+     ["7B", 59.3, 58.8, null, ""]
+    ],
+    "note": "The ideas so far target the out-of-domain set (Geometry3K) only."
+   },
+   {
+    "rows": [
+     ["2B", 33.1, 35.6, null, ""],
+     ["7B", 49.3, 49.4, null, ""]
+    ],
+    "note": "PRM pick (best so far): 48.0 on the 200-question pilot, against 35.0 for the single answer. The score here is filled in after the 600-question test run."
+   }
+  ],
+  "groups": [
+   [
+    {
+     "name": "Multiple choice",
+     "size": "298 questions",
+     "note": "The answer is one of the letters A to D.",
+     "example": {
+      "images": [
+       {
+        "src": "assets/examples/7492.png",
+        "label": "Image"
+       }
+      ],
+      "question": "Given that AB measures 12.0, what is the perimeter of the quadrilateral ECGH?\nChoices:\nA: 62.5\nB: 31.5\nC: 55.5\nD: 48.0",
+      "answer": "D"
+     },
+     "achieved": {
+      "rows": [
+       ["2B", null, 61.07, null, ""],
+       ["7B", null, 79.19, null, ""]
+      ],
+      "note": "The paper's headline tables give no score per question type."
+     }
+    },
+    {
+     "name": "Free answer",
+     "size": "522 questions",
+     "note": "No options are given, so the model has to produce the value itself.",
+     "example": {
+      "images": [
+       {
+        "src": "assets/examples/1914.png",
+        "label": "Image"
+       }
+      ],
+      "question": "If AB is 9.0, what is the perimeter of the square HGIJ?",
+      "answer": "36.0"
+     },
+     "achieved": {
+      "rows": [
+       ["2B", null, 41.76, null, ""],
+       ["7B", null, 47.13, null, ""]
+      ],
+      "note": "The paper's headline tables give no score per question type."
+     }
+    }
+   ],
+   [
+    {
+     "name": "Multiple choice",
+     "size": "400 questions",
+     "note": "The answer is one of the letters A to D.",
+     "example": {
+      "images": [
+       {
+        "src": "assets/examples/test-Geometry3K-07ab0477-3037-41f6-8dbf-7ce0d0101079.jpg",
+        "label": "Image"
+       }
+      ],
+      "question": "Hint: Please answer the question and provide the correct option letter, e.g., A, B, C, D, at the end.\nQuestion: Find m \\angle M.\nChoices:\n(A) 62\n(B) 71\n(C) 96\n(D) 106",
+      "answer": "C"
+     },
+     "achieved": {
+      "rows": [
+       ["2B", null, 40.75, null, ""],
+       ["7B", null, 56.75, null, ""]
+      ],
+      "note": "The paper's headline tables give no score per question type."
+     }
+    },
+    {
+     "name": "Free answer",
+     "size": "400 questions",
+     "note": "No options are given, so the model has to produce the value itself.",
+     "example": {
+      "images": [
+       {
+        "src": "assets/examples/test-Geometry3K-7c419a64-8b90-4186-9295-3be9d2699e46.jpg",
+        "label": "Image"
+       }
+      ],
+      "question": "Hint: Please answer the question and provide the final answer at the end.\nQuestion: Find the measure of angle 4",
+      "answer": "127"
+     },
+     "achieved": {
+      "rows": [
+       ["2B", null, 30.5, null, ""],
+       ["7B", null, 42, null, ""]
+      ],
+      "note": "The paper's headline tables give no score per question type."
+     }
+    }
+   ]
+  ]
+ }
+}

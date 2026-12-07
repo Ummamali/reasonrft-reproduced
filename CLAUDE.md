@@ -120,6 +120,10 @@ University GenAI course project: reproduce the results of a published paper.
   it contradicts (p >= 0.8). Pilot, all 600: `learned` 75.5 vs pair 74.1 (+85 -39, p < 0.001); ID 86.9 (-0.4, +12 -12),
   DS-L 69.6, DS-R 70.0. `learned add` 76.2. Go-on rule fixed in advance NOT met (ID slightly worse), so idea page:
   Neutral; best marker left on Colour-matched. Drops 158 invented steps vs 25 real. Results in `learned/learned_out/`.
+- Learned checker on 7B (`ext7b.ipynb`, `ext7b/`, Colab CPU, 2026-12-07, about 25 min): the 2B-frozen method (`full/`)
+  unchanged on ST-7B-RFT, all 3000 (no pilot; 2B boxes, classifier, mappings and thresholds reused). 2B checks passed.
+  `learned` 76.8 vs pair 73.5 (+511 -164, p < 0.001): confirmed. Single answer 63.6; ID 89.2 (+0.5, p 0.18), DS-L
+  65.6, DS-R 75.6. `learned add` 76.7. Results in `ext7b/ext7b_out/`; idea `learned7b`; tracker 7B row.
 - Structure Perception weakness (analysis of saved replies, 2026-12-07): 2B on DS (Geometry3K) 35.5; errors come from
   reading the diagram and choosing the relation, not from calculation (find-x: 2 of 103 wrong from solving). Idea
   "Transcribe, then solve" (`transcribe.ipynb`, `transcribe/`): the model lists the diagram's facts, then solves with
@@ -150,6 +154,11 @@ University GenAI course project: reproduce the results of a published paper.
   - Import an updated notebook with File → Import Notebook; it replaces the cells.
   - Download single output files with the "⋮" next to each file in the Output panel.
   - Open only one editor tab per notebook. A second tab disrupted the user's session.
+- Idea tracker (`ideas/`, 2026-12-07): read-only web app, FastAPI REST backend (GET only) + React (Vite) frontend.
+  The user decided: no editing through the web app (for now). Run `python ideas/backend/app.py`, open
+  http://127.0.0.1:8000 (after `npm install && npm run build` in `ideas/frontend`). Data in
+  `ideas/data/<task>/task.json` and `ideas.json`, edited by hand; check with `python ideas/backend/test_api.py`.
+  The old `ideas/<task>.html` pages and `ideas/data/*.js` files are gone; see `ideas/README.md`.
 - Tracker: `reason_rft_progress.html`. Reads `reason_rft_out/results.js`. The main results table has rows for our
   improvements under 2B Reason-RFT (IMPROVEMENTS list in the script). Unfilled cells show "not run".
 - One-number summary so far (VC-2B-RFT DS, all 1000): baseline 51.2, counting method 68.0.

@@ -1,0 +1,146 @@
+[
+ {
+  "id": "base",
+  "tested": 4000,
+  "stage": "Full run",
+  "scope": "All 4 Visual Counting runs (2B and 7B, DS and ID), 1000 questions each.",
+  "title": "Reproduction",
+  "verdict": "base",
+  "parents": [],
+  "date": "2026-11",
+  "summary": "Run the released Reason-RFT checkpoints, one answer per question. This is the reference every idea is compared with.",
+  "experiments": [
+   ["VC-2B-RFT DS, 1000 q", 51.2, null, "", "", "", null],
+   ["…2-step questions (DS-M)", 28.8, null, "", "", "", null],
+   ["Headline numbers within 2 pts of paper", "44/48", null, "", "", "", null]
+  ],
+  "final": "Reference point. The weakness on 2-step out-of-domain questions is what the ideas below try to fix.",
+  "code": ["reason_rft.ipynb", "reason_rft/"],
+  "results": ["reason_rft_out/preds/VC-*.jsonl", "reason_rft_out/results.js"]
+ },
+ {
+  "id": "vote",
+  "tested": 1000,
+  "stage": "Full run",
+  "scope": "All 1000 questions of VC-2B-RFT DS. The 7B and ID runs were not tried.",
+  "title": "Multi-view voting",
+  "verdict": "neu",
+  "parents": ["base"],
+  "edge": "sample more",
+  "edgeWhy": "The single answer is weak on 2-step questions, so the first idea was to sample several answers and let them vote.",
+  "date": "2026-12",
+  "summary": "Ask the same question several times at temperature 0.7 and take the majority answer.",
+  "experiments": [
+   ["2B DS, 1000 q: majority of 5", 54.3, 51.2, "single answer", "", "", null],
+   ["2B DS, 800 test q: majority of 5", "—", null, "single answer", "", "0.055", "+2.75"]
+  ],
+  "final": "Small, borderline gain. It only reuses the model's own answers, so it cannot fix a wrong step the model makes every time. Useful as a base for other ideas.",
+  "code": ["improvement.ipynb", "improvement/"],
+  "results": ["improvement/improvement_out/"]
+ },
+ {
+  "id": "verifier",
+  "tested": 2000,
+  "stage": "Full run",
+  "scope": "All 1000 questions each of VC-2B-RFT DS and VC-2B-RFT-ID (2026-12-06); 7B was ruled out.",
+  "title": "Hidden-state verifier",
+  "verdict": "neu",
+  "parents": ["vote"],
+  "edge": "weight the vote",
+  "edgeWhy": "A plain majority vote treats all answers equally. A probe on hidden states might tell which answers to trust.",
+  "date": "2026-12",
+  "summary": "A small probe on the hidden state at the answer token scores each answer, and the score weights the vote.",
+  "experiments": [
+   ["2B DS, 1000 q: verifier-weighted vote", 56.3, 54.3, "majority vote", "", "0.029", null],
+   ["2B DS, 800 test q", "—", null, "majority vote", "", "0.052", null],
+   ["Linear probe instead of MLP", "≈ MLP", null, "", "", "", null],
+   ["2B ID, 1000 q: verifier-weighted vote", 96.8, 97, "majority vote", "+2 −4", "0.69", null]
+  ],
+  "final": "A real but small gain (+2.0). No gain in-domain (96.8 vs 97.0), where only 58 of 1000 questions have both right and wrong answers. It reweights existing answers, so its ceiling is low. Worth more exploration only with a different signal.",
+  "code": ["verifier.ipynb", "verifier/"],
+  "results": ["verifier/verifier_out/report.json", "verifier/verifier_out/ceiling.json", "verifier/verifier_out/features/", "verifier/verifier_out/VC-2B-RFT-ID/"]
+ },
+ {
+  "id": "combine",
+  "tested": 1000,
+  "stage": "Full run",
+  "scope": "All 1000 questions of VC-2B-RFT DS, on the same saved features as the verifier.",
+  "title": "Combined scorer",
+  "verdict": "unp",
+  "parents": ["verifier"],
+  "edge": "add more signals",
+  "edgeWhy": "Follow-up to the verifier: would adding answer probability and agreement among the answers improve on hidden states alone?",
+  "date": "2026-12",
+  "summary": "One linear scorer on hidden states plus answer probability plus agreement among the answers.",
+  "experiments": [
+   ["2B DS, 1000 q: combined scorer", "—", null, "hidden states alone", "+0 −5", "0.0625", "0"]
+  ],
+  "final": "No improvement over the simpler verifier, so adding these signals is not worth it.",
+  "code": ["verifier.ipynb", "verifier/combine.py"],
+  "results": ["verifier/verifier_out/combine.json", "verifier/verifier_out/combine.csv"]
+ },
+ {
+  "id": "inventory",
+  "tested": 8,
+  "stage": "Cheap test",
+  "scope": "Smoke test only: 8 questions, to check the answer format. It failed, so the pilot (200) and full run never started.",
+  "title": "Object inventory",
+  "verdict": "unp",
+  "parents": ["verifier"],
+  "edge": "voting only reweights",
+  "edgeWhy": "Voting and the verifier only reweight the model's own answers. Saved replies showed the model usually sees the objects but loses points in the steps, so we tried getting the full object list and letting a program do the steps.",
+  "date": "2026-12",
+  "summary": "Ask the model for a full list of objects with their attributes, then let a program answer the question from the list.",
+  "experiments": [
+   ["Smoke test, 8 q: usable object lists", "5/8, 3/8", null, "6/8 needed", "", "", null]
+  ],
+  "final": "Negative so far: the model does not follow this format. Replaced by asking only plain counts (next idea).",
+  "code": ["inventory.ipynb", "inventory/"],
+  "results": []
+ },
+ {
+  "id": "counting",
+  "best": true,
+  "tested": 1000,
+  "stage": "Full run",
+  "scope": "VC-2B-RFT DS: pilot on 200 questions, then all 1000 (800 held-out test questions).",
+  "title": "Counting + program",
+  "verdict": "pro",
+  "parents": ["inventory"],
+  "edge": "plain counts only",
+  "edgeWhy": "The inventory failed on format. Asking only plain counts (the question type the model was trained on) keeps the program-does-the-steps idea without the format problem.",
+  "date": "2026-12-05",
+  "summary": "The model answers only plain counts (\"How many large buses are there?\", the question type it was trained on). A program combines them by inclusion-exclusion. A fixed decomposition, not agentic tool use.",
+  "experiments": [
+   ["2B DS, 800 test q: vote of 10", 67.6, 53.5, "majority vote", "+150 −37", "<0.0001", null],
+   ["…verifier on the same 800", 55.5, 53.5, "majority vote", "", "", null],
+   ["2B DS, 1000 q: vote of 10", 68, 51.2, "single answer", "", "", null],
+   ["…2-step questions, test", 62.5, 32, "single answer", "", "", null]
+  ],
+  "final": "Large, significant gain, the best result so far. Next step: improve the counts themselves (the off-by-one errors).",
+  "code": ["counting.ipynb", "counting/"],
+  "results": ["counting/counting_out/report_pilot.json", "counting/counting_out/report_test.json", "counting/counting_out/choice.json", "counting/counting_out/VC-2B-RFT-DS/"]
+ },
+ {
+  "id": "ext",
+  "tested": 2000,
+  "stage": "Full run",
+  "scope": "VC-2B-RFT-ID and VC-7B-RFT-DS, 1000 questions each. VC-7B-RFT-ID (1000) is still to run.",
+  "title": "Counting on other runs",
+  "verdict": "pro",
+  "parents": ["counting"],
+  "edge": "carry over",
+  "edgeWhy": "The counting method was fixed in advance, so it was run unchanged on the other Visual Counting runs to see whether it carries over.",
+  "date": "2026-12-06",
+  "summary": "Apply the same fixed method (vote of 10, no pilot) to the other Visual Counting runs.",
+  "experiments": [
+   ["7B DS, 1000 q: vote of 10", 68.9, 54.1, "majority vote", "+191 −43", "<0.0001", null],
+   ["…best variant (count voted over 5)", 70.9, 54.1, "majority vote", "", "", null],
+   ["2B ID, 1000 q: vote of 10", 96.4, 97, "majority vote", "+14 −20", "0.39", null],
+   ["7B ID, 1000 q", "not run", null, "", "", "", null]
+  ],
+  "final": "Helps where the model fails at the steps (out-of-domain 2-step questions) and carries over to 7B. Does not help in-domain, where the baseline is already ~96%.",
+  "code": ["counting.ipynb", "counting/"],
+  "results": ["counting/counting_out/report_VC-2B-RFT-ID_all.json", "counting/counting_out/report_VC-7B-RFT-DS_all.json", "counting/counting_out/VC-2B-RFT-ID/", "counting/counting_out/VC-7B-RFT-DS/"]
+ }
+]
