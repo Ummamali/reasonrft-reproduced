@@ -81,9 +81,9 @@ def to_tensors(xs, fs):
     return torch.from_numpy(xs).permute(0, 3, 1, 2).contiguous(), torch.from_numpy(fs)
 
 
-def train(xs, fs, ys, valid, out=None):
-    """Train and save checker.pt and checker_accuracy.json in out (default RESULTS)."""
-    out = out or RESULTS
+def train(xs, fs, ys, valid, folder=None):
+    """Train and save checker.pt and checker_accuracy.json in folder (default RESULTS)."""
+    folder = folder or RESULTS
     import torch
     device = "cuda" if torch.cuda.is_available() else "cpu"
     torch.manual_seed(0)
@@ -111,9 +111,9 @@ def train(xs, fs, ys, valid, out=None):
         acc = accuracy(model, x[va], f[va], {a: v[va] for a, v in y.items()}, device)
         print(f"epoch {epoch + 1}/{EPOCHS}: loss {total / len(tr):.3f}, held-out accuracy "
               + ", ".join(f"{a} {v:.1%}" for a, v in acc.items()) + f" ({time.time() - start:.0f}s)", flush=True)
-    out.mkdir(parents=True, exist_ok=True)
-    torch.save(model.state_dict(), out / "checker.pt")
-    (out / "checker_accuracy.json").write_text(json.dumps(
+    folder.mkdir(parents=True, exist_ok=True)
+    torch.save(model.state_dict(), folder / "checker.pt")
+    (folder / "checker_accuracy.json").write_text(json.dumps(
         {"held-out accuracy": {a: round(v, 4) for a, v in acc.items()}, "train crops": int(len(tr)),
          "held-out crops": int(len(va))}, indent=1), encoding="utf-8")
     return model

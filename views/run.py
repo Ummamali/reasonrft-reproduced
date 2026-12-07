@@ -47,7 +47,7 @@ def train_step():
     views = np.concatenate([np.array(["C"] * len(cx)), views])
     print("Crops per view (train / held out):", {v: (int(((views == v) & ~valid).sum()), int(((views == v) & valid).sum()))
                                                   for v in ["C"] + VIEWS}, flush=True)
-    train(xs, fs, ys, valid, out=RESULTS)
+    train(xs, fs, ys, valid, folder=RESULTS)
     result = {"all views (this run)": accuracy_by_view(RESULTS, xs, fs, ys, valid, views),
               "centre only (learned/)": accuracy_by_view(LEARNED_RESULTS, xs, fs, ys, valid, views)}
     for name, r in result.items():
