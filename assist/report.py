@@ -22,8 +22,8 @@ from transcribe.report import answer_key, is_angle, options, vote
 from .cards import chosen
 from .generate import benchmark, read_pass, rows
 from .prm import finite, read_scores, steps_of
-from .settings import (BASELINE_FILE, CARDS_GO_ON, PRM_CANDIDATES, RESULTS, RUN, SAMPLES, in_split,
-                       passes_for)
+from .settings import (BASELINE_FILE, CARDS_GO_ON, OTHER_RUN_METHOD, PRM_CANDIDATES, RESULTS, RUN, SAMPLES,
+                       in_split, passes_for)
 
 BASELINE = "Single answer (reproduction)"
 PLAIN = "Plain answer (this session, T=0.1)"
@@ -125,7 +125,7 @@ def smoke(questions, replies, scores):
     check["prm"] = {"scored replies": len(scored), "all numbers": sum(finite(v) for _, v in scored),
                     "mean steps": round(sum(len(v) for _, v in scored) / max(1, len(scored)), 1)}
     print(json.dumps(check, indent=1))
-    asked = [q for q in questions if q["i"] in replies["cards"]]
+    asked = [q for q in questions if q["i"] in replies.get("cards", {})]
     if asked:
         q = asked[0]
         print("\nExample cards:\n" + chosen(rows()[q["i"]]["problem"]).__repr__())
@@ -136,8 +136,9 @@ def smoke(questions, replies, scores):
         for step, p in zip(steps_of(replies[name][i]), plus):
             print(f"  {p:.3f}  {step[:110]}")
     problems = []
-    unread = check["cards"]["asked"] - check["cards"]["readable"]
-    if unread > max(1, 0.25 * check["cards"]["asked"]):  # only about 3 of the 8 get a card: one cut-off is allowed
+    cards = check.get("cards", {"asked": 0, "readable": 0})
+    unread = cards["asked"] - cards["readable"]
+    if unread > max(1, 0.25 * cards["asked"]):  # only about 3 of the 8 get a card: one cut-off is allowed
         problems.append("replies with cards cannot be read")
     if not scored or check["prm"]["all numbers"] < len(scored):
         problems.append("PRM scores missing or not numbers (try PRM_DTYPE = 'float32' in Settings)")
@@ -152,8 +153,8 @@ def report(split):
     scores = read_scores()
     if split == "smoke":
         return smoke(questions, replies, scores)
-    if split == "test":
-        return test_report(questions, replies, scores)
+    if split in ("test", "all"):
+        return test_report(questions, replies, scores, split)
 
     missing = {n: sum(q["i"] not in found for q in questions) for n, found in replies.items() if n != "cards"}
     missing["cards"] = sum(q["i"] not in replies["cards"] for q in questions if chosen(rows()[q["i"]]["problem"]))
@@ -226,7 +227,7 @@ def report(split):
     print("\nSaved", RESULTS / f"{name}.json")
 
 
-def test_report(questions, replies, scores):
+def test_report(questions, replies, scores, split="test"):
     """The 600 test questions: the PRM method chosen on the pilot against the vote of 8 (settings.py)."""
     missing = {n: sum(q["i"] not in found for q in questions) for n, found in replies.items()}
     if any(missing.values()):
@@ -235,9 +236,12 @@ def test_report(questions, replies, scores):
                    if steps_of(replies[n][q["i"]]) and (q["i"], n) not in scores)
     if unscored:
         sys.exit(f"{unscored} readable replies have no PRM score. Run the score step again.")
-    if not CHOICE.exists():
+    if split == "all":  # another run: the method frozen from the SP-2B-RFT-DS pilot (settings.py)
+        pick = OTHER_RUN_METHOD
+    elif not CHOICE.exists():
         sys.exit("choice.json (from the pilot report) is missing: attach the pilot output or run the pilot report.")
-    pick = json.loads(CHOICE.read_text(encoding="utf-8"))["chosen"]
+    else:
+        pick = json.loads(CHOICE.read_text(encoding="utf-8"))["chosen"]
     scorer = author_scorer(benchmark())
     baseline = read_predictions(BASELINE_FILE)
     points = {}
@@ -261,7 +265,7 @@ def test_report(questions, replies, scores):
     main = compare(points, questions, pick, VOTE)
     better = overall(points, questions, pick) > overall(points, questions, VOTE)
     out = {
-        "run": RUN, "split": "test", "questions": len(questions), "PRM method (chosen on the pilot)": pick,
+        "run": RUN, "split": split, "questions": len(questions), "PRM method (chosen on the pilot)": pick,
         "main comparison (decided before running)": {
             pick: overall(points, questions, pick), VOTE: overall(points, questions, VOTE),
             "sign test": main,
@@ -271,10 +275,11 @@ def test_report(questions, replies, scores):
         "scores": scores_out,
         "PRM separation": prm_separation(points, questions, replies, scores, scorer),
     }
-    (RESULTS / "report_test.json").write_text(json.dumps(out, indent=1), encoding="utf-8")
-    with open(RESULTS / "report_test_questions.jsonl", "w", encoding="utf-8") as f:
+    file_name = "report_test" if split == "test" else f"report_{RUN}_{split}"
+    (RESULTS / f"{file_name}.json").write_text(json.dumps(out, indent=1), encoding="utf-8")
+    with open(RESULTS / f"{file_name}_questions.jsonl", "w", encoding="utf-8") as f:
         for q in questions:
             f.write(json.dumps({"i": q["i"], "id": q["id"], "group": q["group"], "answer": q["answer"],
                                 **points[q["i"]]}) + "\n")
     print(json.dumps(out, indent=1, ensure_ascii=False))
-    print("\nSaved", RESULTS / "report_test.json")
+    print("\nSaved", RESULTS / f"{file_name}.json")

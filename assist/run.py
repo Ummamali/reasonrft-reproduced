@@ -16,7 +16,7 @@ from .settings import PRM_DTYPE, RESULTS, RUN
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("step", choices=["prepare", "generate", "score", "report", "worker", "prmworker"])
-    p.add_argument("--split", default="smoke", choices=["smoke", "pilot", "test"])
+    p.add_argument("--split", default="smoke", choices=["smoke", "pilot", "test", "all"])
     p.add_argument("--part", type=int, default=0)
     p.add_argument("--parts", type=int, default=1)
     p.add_argument("--gpus", type=int, default=1)

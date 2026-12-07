@@ -14,7 +14,9 @@ from reason_rft.config import OUT, ROOT
 
 RESULTS = Path(os.environ.get("ASSIST_OUT", OUT.parent / "assist_out")).resolve()
 
-RUN = "SP-2B-RFT-DS"
+# The pilot and test were on SP-2B-RFT-DS. Other runs (set ASSIST_RUN in the notebook) use the PRM method frozen from
+# that pilot (OTHER_RUN_METHOD) on all their questions (split "all"): no pilot, nothing chosen again.
+RUN = os.environ.get("ASSIST_RUN", "SP-2B-RFT-DS")
 BASELINE_FILE = ROOT / "reason_rft_out" / "preds" / f"{RUN}.jsonl"  # the reproduction's single answer (T=0.1)
 
 # ---------------------------------------------------------------- Reason-RFT passes
@@ -90,6 +92,12 @@ CARDS_GO_ON = 3.0
 # answer, the ceiling and the separation (AUC).
 TEST_PASSES = SAMPLES
 
+# ---------------------------------------------------------------- other runs (fixed 2026-12-07, before any reply of
+# those runs was generated). Split "all": every question; only the 8 sampled answers, then the PRM. Method: the one the
+# SP-2B-RFT-DS pilot chose. Main comparison: PRM pick against the vote of 8, overall, sign test; also against the
+# single answer (the reproduction's answer of that run).
+OTHER_RUN_METHOD = "PRM pick (product of step scores)"
+
 
 def in_split(i, split):
     if split == "smoke":
@@ -102,10 +110,14 @@ def in_split(i, split):
         return i % 8 == 4
     if split == "test":
         return i % 4 != 0
+    if split == "all":
+        return True
     raise ValueError(split)
 
 
 def passes_for(split):
     if split == "smoke":
-        return SMOKE_PASSES
+        return SMOKE_PASSES if RUN == "SP-2B-RFT-DS" else SAMPLES[:2]
+    if split == "all":
+        return SAMPLES
     return TEST_PASSES if split == "test" else list(PASSES)
