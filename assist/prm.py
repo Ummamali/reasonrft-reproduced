@@ -9,6 +9,7 @@ import json
 import math
 import re
 import sys
+from pathlib import Path
 
 from reason_rft.predictions import read_predictions
 
@@ -48,6 +49,16 @@ def download_prm():
     version = HfApi().model_info(PRM).sha
     path = snapshot_download(PRM, revision=version, local_dir=model_folder(PRM),
                              ignore_patterns=["checkpoint-*", "checkpoint-*/*", "run_logs/*", "training_args.bin"])
+    # The config was saved by transformers 4.55 (nested text_config); ours is 4.50, which fails on it. The top-level
+    # fields already hold the same values, and the weights use the old names, so drop text_config. There is no
+    # lm_head in the weights: the output layer is tied to the input embeddings, so say so at the top level.
+    file = Path(path) / "config.json"
+    config = json.loads(file.read_text(encoding="utf-8"))
+    if "text_config" in config:
+        config["tie_word_embeddings"] = config["text_config"].get("tie_word_embeddings", True)
+        del config["text_config"]
+        file.unlink()  # may be a link into the cache
+        file.write_text(json.dumps(config, indent=2), encoding="utf-8")
     return str(path), version
 
 
@@ -65,6 +76,8 @@ class Scorer:
         if not split:
             self.model = self.model.to("cuda")
         self.model.eval()
+        head, embed = self.model.get_output_embeddings().weight, self.model.get_input_embeddings().weight
+        assert head.data_ptr() == embed.data_ptr() or torch.equal(head, embed), "output layer is not tied"
         self.processor = AutoProcessor.from_pretrained(path, min_pixels=PRM_MIN_PIXELS, max_pixels=PRM_MAX_PIXELS)
         tok = self.processor.tokenizer
         self.plus = tok.encode(PLUS, add_special_tokens=False)
