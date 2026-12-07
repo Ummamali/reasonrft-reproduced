@@ -123,7 +123,7 @@ University GenAI course project: reproduce the results of a published paper.
 - Learned checker on 7B (`ext7b.ipynb`, `ext7b/`, Colab CPU, 2026-12-07, about 25 min): the 2B-frozen method (`full/`)
   unchanged on ST-7B-RFT, all 3000 (no pilot; 2B boxes, classifier, mappings and thresholds reused). 2B checks passed.
   `learned` 76.8 vs pair 73.5 (+511 -164, p < 0.001): confirmed. Single answer 63.6; ID 89.2 (+0.5, p 0.18), DS-L
-  65.6, DS-R 75.6. `learned add` 76.7. Results in `ext7b/ext7b_out/`; idea `learned7b`; tracker 7B row.
+  65.6, DS-R 75.6. `learned add` 76.7. Results in `ext7b/ext7b_out/`; 7B rows in idea `learned`; tracker 7B row.
 - Structure Perception weakness (analysis of saved replies, 2026-12-07): 2B on DS (Geometry3K) 35.5; errors come from
   reading the diagram and choosing the relation, not from calculation (find-x: 2 of 103 wrong from solving). Idea
   "Transcribe, then solve" (`transcribe.ipynb`, `transcribe/`): the model lists the diagram's facts, then solves with
@@ -146,6 +146,10 @@ University GenAI course project: reproduce the results of a published paper.
   i%8==4). Cards: 1-3 textbook facts chosen by keyword (106/200 questions), T=0.1 vs plain T=0.1; go on if >= +3 on all
   200. PRM: 8 answers at T=0.7 scored per step by Qwen-VL-PRM-3B (no Geometry3K in its training data); go on if the chosen
   PRM method beats both the vote of 8 and the single answer on the score half. Ask before the other 600.
+  Done 2026-12-07 (Kaggle, run by Claude). Cards: 35.5 vs plain 35.0 on 200 (+20 -19): stop. PRM pilot: product of step
+  scores chosen; score half 48 vs vote 37 vs single 35 (go on). TEST (other 600): PRM 40.3 vs vote of 8 39.0 (+62 -54,
+  p 0.52): NOT confirmed; vs single answer 35.8 (+94 -67, p 0.040). AUC 0.59, ceiling 70.0. Idea page: Neutral, still
+  marked best (highest SP number). Results in `assist/assist_out/`.
 - Never run CPU-heavy jobs on the laptop either (a local report dry run with math_verify froze it, 2026-12-07).
 - Next: VC-7B-RFT-ID, about 5-6 hours (set `RUN` in the Settings cell). Run each one in its own *Save Version → Save & Run All*
   session (12 h limit). If a session stops, attach its output as an input: finished replies are restored.
@@ -159,6 +163,9 @@ University GenAI course project: reproduce the results of a published paper.
   http://127.0.0.1:8000 (after `npm install && npm run build` in `ideas/frontend`). Data in
   `ideas/data/<task>/task.json` and `ideas.json`, edited by hand; check with `python ideas/backend/test_api.py`.
   The old `ideas/<task>.html` pages and `ideas/data/*.js` files are gone; see `ideas/README.md`.
+  Rule (user, 2026-12-07): one node = one idea, for all models and runs. Results of the same method on another
+  model or run (e.g. 7B) go into that idea's node, not a new node. The 7B node `learned7b` was merged into `learned`
+  and `ext` (Counting on other runs) into `counting`.
 - Tracker: `reason_rft_progress.html`. Reads `reason_rft_out/results.js`. The main results table has rows for our
   improvements under 2B Reason-RFT (IMPROVEMENTS list in the script). Unfilled cells show "not run".
 - One-number summary so far (VC-2B-RFT DS, all 1000): baseline 51.2, counting method 68.0.

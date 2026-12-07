@@ -1,0 +1,12 @@
+method,Overall,choice,non-choice,questions with a card,angle questions
+Single answer (reproduction),35.0,37.0,33.0,35.85,34.15
+"Plain answer (this session, T=0.1)",35.0,37.0,33.0,34.91,35.37
+Theorem cards (T=0.1),35.5,39.0,32.0,35.85,34.15
+One sampled answer (T=0.7),32.5,33.0,32.0,33.02,28.05
+Majority vote (8 answers),43.0,45.0,41.0,44.34,35.37
+PRM pick (lowest step score),44.5,52.0,37.0,46.23,31.71
+PRM pick (mean step score),44.5,51.0,38.0,46.23,30.49
+PRM pick (last step score),40.0,40.0,40.0,41.51,31.71
+PRM pick (product of step scores),48.0,52.0,44.0,47.17,35.37
+PRM-weighted vote (lowest step score),43.0,44.0,42.0,44.34,31.71
+Ceiling: one of the 8 answers is right,76.5,88.0,65.0,77.36,70.73

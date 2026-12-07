@@ -1,0 +1,45 @@
+SP-2B-RFT-DS/prm: 8/793 already done
+Fetching 15 files:   0%|          | 0/15 [00:00<?, ?it/s]Fetching 15 files: 100%|██████████| 15/15 [00:00<00:00, 970.81it/s]
+PRM: ob11/Qwen-VL-PRM-3B 99d3938012db52cb6a29506b9b553eb3af491a7e
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:10<00:10, 10.85s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:14<00:00,  6.54s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:14<00:00,  7.18s/it]
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.50, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+SP-2B-RFT-DS/prm: 28/793
+SP-2B-RFT-DS/prm: 48/793
+SP-2B-RFT-DS/prm: 68/793
+SP-2B-RFT-DS/prm: 88/793
+SP-2B-RFT-DS/prm: 108/793
+SP-2B-RFT-DS/prm: 128/793
+SP-2B-RFT-DS/prm: 148/793
+SP-2B-RFT-DS/prm: 168/793
+SP-2B-RFT-DS/prm: 188/793
+SP-2B-RFT-DS/prm: 208/793
+SP-2B-RFT-DS/prm: 228/793
+SP-2B-RFT-DS/prm: 248/793
+SP-2B-RFT-DS/prm: 268/793
+SP-2B-RFT-DS/prm: 288/793
+SP-2B-RFT-DS/prm: 308/793
+SP-2B-RFT-DS/prm: 328/793
+SP-2B-RFT-DS/prm: 348/793
+SP-2B-RFT-DS/prm: 368/793
+SP-2B-RFT-DS/prm: 388/793
+SP-2B-RFT-DS/prm: 408/793
+SP-2B-RFT-DS/prm: 428/793
+SP-2B-RFT-DS/prm: 448/793
+SP-2B-RFT-DS/prm: 468/793
+SP-2B-RFT-DS/prm: 488/793
+SP-2B-RFT-DS/prm: 508/793
+SP-2B-RFT-DS/prm: 528/793
+SP-2B-RFT-DS/prm: 548/793
+SP-2B-RFT-DS/prm: 568/793
+SP-2B-RFT-DS/prm: 588/793
+SP-2B-RFT-DS/prm: 608/793
+SP-2B-RFT-DS/prm: 628/793
+SP-2B-RFT-DS/prm: 648/793
+SP-2B-RFT-DS/prm: 668/793
+SP-2B-RFT-DS/prm: 688/793
+SP-2B-RFT-DS/prm: 708/793
+SP-2B-RFT-DS/prm: 728/793
+SP-2B-RFT-DS/prm: 748/793
+SP-2B-RFT-DS/prm: 768/793
+SP-2B-RFT-DS/prm: 788/793
+SP-2B-RFT-DS/prm: 793/793

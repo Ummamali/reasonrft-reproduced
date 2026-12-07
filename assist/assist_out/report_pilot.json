@@ -1,0 +1,168 @@
+{
+ "run": "SP-2B-RFT-DS",
+ "split": "pilot",
+ "questions": 200,
+ "PRM, main comparison (decided before running)": {
+  "chosen on the choose half": "PRM pick (product of step scores)",
+  "score half (100)": {
+   "PRM pick (product of step scores)": 48.0,
+   "Majority vote (8 answers)": 37.0,
+   "Single answer (reproduction)": 35.0
+  },
+  "against the vote of 8": {
+   "wins": 17,
+   "losses": 6,
+   "p": 0.0347
+  },
+  "against the single answer": {
+   "wins": 26,
+   "losses": 13,
+   "p": 0.0533
+  },
+  "verdict (rule fixed in advance)": "go on: ask before running the other 600"
+ },
+ "Theorem cards, main comparison (decided before running)": {
+  "cards minus plain answer, all 200 (points)": 0.5,
+  "sign test, all 200": {
+   "wins": 20,
+   "losses": 19,
+   "p": 1.0
+  },
+  "questions with a card (106)": {
+   "Theorem cards (T=0.1)": 35.85,
+   "Plain answer (this session, T=0.1)": 34.91
+  },
+  "verdict (rule fixed in advance)": "stop: gain under 3.0 points"
+ },
+ "scores, all 200": {
+  "Single answer (reproduction)": {
+   "Overall": 35.0,
+   "choice": 37.0,
+   "non-choice": 33.0,
+   "questions with a card": 35.85,
+   "angle questions": 34.15
+  },
+  "Plain answer (this session, T=0.1)": {
+   "Overall": 35.0,
+   "choice": 37.0,
+   "non-choice": 33.0,
+   "questions with a card": 34.91,
+   "angle questions": 35.37
+  },
+  "Theorem cards (T=0.1)": {
+   "Overall": 35.5,
+   "choice": 39.0,
+   "non-choice": 32.0,
+   "questions with a card": 35.85,
+   "angle questions": 34.15
+  },
+  "One sampled answer (T=0.7)": {
+   "Overall": 32.5,
+   "choice": 33.0,
+   "non-choice": 32.0,
+   "questions with a card": 33.02,
+   "angle questions": 28.05
+  },
+  "Majority vote (8 answers)": {
+   "Overall": 43.0,
+   "choice": 45.0,
+   "non-choice": 41.0,
+   "questions with a card": 44.34,
+   "angle questions": 35.37
+  },
+  "PRM pick (lowest step score)": {
+   "Overall": 44.5,
+   "choice": 52.0,
+   "non-choice": 37.0,
+   "questions with a card": 46.23,
+   "angle questions": 31.71
+  },
+  "PRM pick (mean step score)": {
+   "Overall": 44.5,
+   "choice": 51.0,
+   "non-choice": 38.0,
+   "questions with a card": 46.23,
+   "angle questions": 30.49
+  },
+  "PRM pick (last step score)": {
+   "Overall": 40.0,
+   "choice": 40.0,
+   "non-choice": 40.0,
+   "questions with a card": 41.51,
+   "angle questions": 31.71
+  },
+  "PRM pick (product of step scores)": {
+   "Overall": 48.0,
+   "choice": 52.0,
+   "non-choice": 44.0,
+   "questions with a card": 47.17,
+   "angle questions": 35.37
+  },
+  "PRM-weighted vote (lowest step score)": {
+   "Overall": 43.0,
+   "choice": 44.0,
+   "non-choice": 42.0,
+   "questions with a card": 44.34,
+   "angle questions": 31.71
+  },
+  "Ceiling: one of the 8 answers is right": {
+   "Overall": 76.5,
+   "choice": 88.0,
+   "non-choice": 65.0,
+   "questions with a card": 77.36,
+   "angle questions": 70.73
+  }
+ },
+ "also reported, all 200": {
+  "PRM pick (product of step scores) against the vote of 8": {
+   "wins": 30,
+   "losses": 20,
+   "p": 0.2026
+  },
+  "PRM pick (product of step scores) against the single answer": {
+   "wins": 49,
+   "losses": 23,
+   "p": 0.0029
+  },
+  "vote of 8 against the single answer": {
+   "wins": 34,
+   "losses": 18,
+   "p": 0.0365
+  },
+  "reproduction against this session's plain answer": {
+   "wins": 2,
+   "losses": 2,
+   "p": 1.0
+  },
+  "PRM separation": {
+   "pairs": 1731,
+   "AUC (lowest step score)": 0.62
+  }
+ },
+ "choose half (100)": {
+  "Single answer (reproduction)": 35.0,
+  "Plain answer (this session, T=0.1)": 35.0,
+  "Theorem cards (T=0.1)": 36.0,
+  "One sampled answer (T=0.7)": 35.0,
+  "Majority vote (8 answers)": 49.0,
+  "PRM pick (lowest step score)": 44.0,
+  "PRM pick (mean step score)": 44.0,
+  "PRM pick (last step score)": 41.0,
+  "PRM pick (product of step scores)": 48.0,
+  "PRM-weighted vote (lowest step score)": 48.0,
+  "Ceiling: one of the 8 answers is right": 75.0
+ },
+ "score half (100)": {
+  "Single answer (reproduction)": 35.0,
+  "Plain answer (this session, T=0.1)": 35.0,
+  "Theorem cards (T=0.1)": 35.0,
+  "One sampled answer (T=0.7)": 30.0,
+  "Majority vote (8 answers)": 37.0,
+  "PRM pick (lowest step score)": 45.0,
+  "PRM pick (mean step score)": 45.0,
+  "PRM pick (last step score)": 39.0,
+  "PRM pick (product of step scores)": 48.0,
+  "PRM-weighted vote (lowest step score)": 38.0,
+  "Ceiling: one of the 8 answers is right": 78.0
+ }
+}

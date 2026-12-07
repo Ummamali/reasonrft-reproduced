@@ -1,0 +1,6 @@
+SP-2B-RFT-DS/prm: 0/8 already done
+Fetching 15 files:   0%|          | 0/15 [00:00<?, ?it/s]Fetching 15 files:  33%|███▎      | 5/15 [00:00<00:00, 30.26it/s]Fetching 15 files: 100%|██████████| 15/15 [00:00<00:00, 90.58it/s]
+PRM: ob11/Qwen-VL-PRM-3B 99d3938012db52cb6a29506b9b553eb3af491a7e
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:13<00:13, 13.92s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:21<00:00, 10.30s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:21<00:00, 10.84s/it]
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.50, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+SP-2B-RFT-DS/prm: 8/8

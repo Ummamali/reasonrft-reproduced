@@ -1,0 +1,10 @@
+{
+ "chosen": "PRM pick (product of step scores)",
+ "choose half": {
+  "PRM pick (lowest step score)": 44.0,
+  "PRM pick (mean step score)": 44.0,
+  "PRM pick (last step score)": 41.0,
+  "PRM pick (product of step scores)": 48.0,
+  "PRM-weighted vote (lowest step score)": 48.0
+ }
+}

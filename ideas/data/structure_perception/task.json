@@ -80,7 +80,7 @@
      ["2B", 33.1, 35.6, null, ""],
      ["7B", 49.3, 49.4, null, ""]
     ],
-    "note": "PRM pick (best so far): 48.0 on the 200-question pilot, against 35.0 for the single answer. The score here is filled in after the 600-question test run."
+    "note": "PRM pick: 40.3 on the 600 test questions (single answer 35.8, vote of 8 39.0; pilot 48.0). Not filled in as our best: it is not better than a plain vote."
    }
   ],
   "groups": [
