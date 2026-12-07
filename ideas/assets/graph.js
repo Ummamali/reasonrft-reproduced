@@ -1,5 +1,5 @@
 // Shared by every page of the idea site. A page loads its data file (which defines PAGE and IDEAS), then this script.
-const PAGES = [["spatial_transformation.html", "Spatial Transformation"], ["visual_counting.html", "Visual Counting"]];
+const PAGES = [["spatial_transformation.html", "Spatial Transformation"], ["visual_counting.html", "Visual Counting"], ["structure_perception.html", "Structure Perception"]];
 document.title = PAGE.title + ": idea graph";
 const present = new Set(IDEAS.map(n => n.verdict));
 const LEGEND = [["pro", "Promising: iterate on it"], ["neu", "Neutral: explore more"], ["unp", "Unpromising: negative results"],
@@ -9,24 +9,24 @@ document.body.insertAdjacentHTML("afterbegin", `
 <header class="panel" id="top">
   <nav aria-label="Tasks">${PAGES.map(([href, name]) =>
     `<a href="${href}"${name === PAGE.title ? ' aria-current="page"' : ""}>${name}</a>`).join("")}</nav>
-  <h1>${PAGE.title}: idea graph</h1>
-  <button id="aboutopen" aria-haspopup="dialog">About this task</button>
-  <p class="sub">Arrow = parent idea to the idea that grew out of it. Click a node for its details, hover an arrow for why. Scroll to zoom, drag to pan. Add ideas in <code>${PAGE.data}</code>.</p>
-  <div class="bar">
+  <h1>${PAGE.title}: <span id="viewname">idea graph</span></h1>
+  <div class="views" role="group" aria-label="View"><button id="videa">Idea graph</button><button id="vtree">Task tree</button></div>
+  <p class="sub treeonly">The task and its test sets. Click a node for its details.</p>
+  <p class="sub ideaonly">Arrow = parent idea to the idea that grew out of it. Click a node for its details, hover an arrow for why. Scroll to zoom, drag to pan. Add ideas in <code>${PAGE.data}</code>.</p>
+  <div class="bar ideaonly">
     ${LEGEND.filter(([v]) => present.has(v)).map(([v, text]) =>
       `<span><i style="color:var(--${v});background:var(--${v}-bg)"></i>${text}</span>`).join("")}
     ${IDEAS.some(n => n.best) ? '<span><i style="color:var(--best);background:transparent;border-style:dashed"></i>★ Best so far</span>' : ""}
-    <span>The bar in a node's details shows how much of the benchmark (${PAGE.runs} runs × 1000 questions) it has been tested on.</span>
+    <span>The bar in a node's details shows how much of the benchmark (${PAGE.size || PAGE.runs + " runs × 1000 questions"}) it has been tested on.</span>
   </div>
 </header>
 <div class="panel zoom"><button id="zi" title="Zoom in" aria-label="Zoom in">+</button><span id="zl">100%</span><button id="zo" title="Zoom out" aria-label="Zoom out">−</button><button id="zr" title="Fit the whole graph">Fit</button></div>
 <div id="tip" role="tooltip"></div>
-<dialog id="about" aria-labelledby="abouttitle"><button id="aboutclose" title="Close (Esc)" aria-label="Close">×</button><div id="aboutbody"></div></dialog>
 <aside id="side" aria-label="Idea details"><button id="sideclose" title="Close (Esc)" aria-label="Close">×</button><div id="sidebody"></div></aside>`);
 
 const LABEL = { pro:"Promising", neu:"Neutral", unp:"Unpromising", idea:"Untested", base:"Baseline" };
 const COLOR = { pro:["--pro","--pro-bg"], neu:["--neu","--neu-bg"], unp:["--unp","--unp-bg"], idea:["--idea","--idea-bg"], base:["--base","--base-bg"] };
-const TOTAL = PAGE.runs * 1000;
+const TOTAL = PAGE.total || PAGE.runs * 1000;
 const W = 200, H = 74, GX = 70, GY = 34, PAD = 20;
 const byId = Object.fromEntries(IDEAS.map(n => [n.id, n]));
 const depth = n => n.depth ?? (n.depth = n.parents.length ? 1 + Math.max(...n.parents.map(p => depth(byId[p]))) : 0);
@@ -35,13 +35,17 @@ const cols = {}; IDEAS.forEach(n => (cols[n.depth] ??= []).push(n));
 const maxDepth = Math.max(...IDEAS.map(n => n.depth)), maxRows = Math.max(...Object.values(cols).map(c => c.length));
 IDEAS.forEach(n => { const c = cols[n.depth]; n.x = PAD + n.depth * (W + GX); n.y = PAD + (c.indexOf(n) + (maxRows - c.length) / 2) * (H + GY); });
 const svg = document.getElementById("g"), NS = "http://www.w3.org/2000/svg";
-const FW = PAD * 2 + (maxDepth + 1) * W + maxDepth * GX, FH = PAD * 2 + maxRows * H + (maxRows - 1) * GY;
-const el = (t, a, p = svg) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); p.appendChild(e); return e; };
+const IDEA_SIZE = [PAD * 2 + (maxDepth + 1) * W + maxDepth * GX, PAD * 2 + maxRows * H + (maxRows - 1) * GY];
+let [FW, FH] = IDEA_SIZE, layer;  // size of the view being shown; the svg group being drawn into
+const el = (t, a, p = layer || svg) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); p.appendChild(e); return e; };
 const defs = el("defs", {}), mk = el("marker", { id:"ar", viewBox:"0 0 10 10", refX:9, refY:5, markerWidth:8, markerHeight:8, orient:"auto-start-reverse" }, defs);
 el("path", { d:"M0 0L10 5L0 10z", fill:"var(--muted)" }, mk);
+const ideaLayer = el("g", {}), treeLayer = el("g", {});
+const curve = (p, n) => { const x1 = p.x + W, y1 = p.y + H / 2, x2 = n.x, y2 = n.y + H / 2, mx = (x1 + x2) / 2;
+  return `M${x1} ${y1} C${mx} ${y1} ${mx} ${y2} ${x2 - 2} ${y2}`; };
+layer = ideaLayer;
 IDEAS.forEach(n => n.parents.forEach(pid => { const p = byId[pid];
-  const x1 = p.x + W, y1 = p.y + H / 2, x2 = n.x, y2 = n.y + H / 2, mx = (x1 + x2) / 2;
-  const d = `M${x1} ${y1} C${mx} ${y1} ${mx} ${y2} ${x2 - 2} ${y2}`;
+  const d = curve(p, n);
   const g = el("g", { class:"edgeg" });
   const line = el("path", { class:"edge", d, "marker-end":"url(#ar)" }, g);
   el("path", { class:"hit", d }, g);  // wide invisible path so the thin line is easy to hover
@@ -74,25 +78,53 @@ function pathList(tip, heading, paths, none) {
   const ul = add(tip, "ul");
   paths.forEach(p => add(add(ul, "li"), "code", p));
 }
-// full-screen "About this task" panel; a <dialog> closes with Esc by itself
-const about = document.getElementById("about"), aboutBody = document.getElementById("aboutbody");
-add(aboutBody, "h2", PAGE.title).id = "abouttitle";
-add(aboutBody, "p", PAGE.about.line, "line");
-const cases = add(aboutBody, "div", null, "cases");
-PAGE.about.examples.forEach((ex, i) => {
-  const card = add(cases, "section", null, "case");
-  add(card, "h3", `Example ${i + 1}: ${ex.title}`);
+// one example: what goes into the model, and the expected output
+function addCase(card, ex) {
   const input = add(card, "div", null, "io in");
   add(input, "b", "Input to the model");
   const pics = add(input, "div", null, "pics");
+  input.classList.toggle("single", ex.images.length === 1);
   ex.images.forEach(im => { const f = add(pics, "figure"), img = add(f, "img"); img.src = im.src; img.alt = im.label; add(f, "figcaption", im.label); });
   add(input, "p", ex.question, "q");
-  add(card, "div", "↓", "arrow").setAttribute("aria-hidden", "true");
+  add(card, "div", card.classList.contains("across") ? "→" : "↓", "arrow").setAttribute("aria-hidden", "true");
   const output = add(card, "div", null, "io out");
   add(output, "b", "Expected output"); add(output, "p", ex.answer, "a");
-});
-document.getElementById("aboutopen").onclick = () => about.showModal();
-document.getElementById("aboutclose").onclick = () => about.close();
+}
+function achievedTable(li, { rows, note }) {
+  const box = add(li, "div", null, "ach"), t = add(box, "table"), hr = add(add(t, "thead"), "tr");
+  add(box, "strong", "What we achieved so far"); box.prepend(box.lastChild);
+  ["Model", "Authors", "Reproduced", "Our best", "Δ"].forEach(h => add(hr, "th", h));
+  const tb = add(t, "tbody"), num = v => v == null ? "—" : v.toFixed(1);
+  rows.forEach(([model, authors, ours, best, how]) => {
+    const tr = add(tb, "tr");
+    add(tr, "td", model); add(tr, "td", num(authors)); add(tr, "td", num(ours));
+    const td = add(tr, "td", num(best), "best"); if (how) add(td, "small", how);
+    const d = best == null ? null : +(best - ours).toFixed(1);  // our best against the reproduced score
+    add(tr, "td", d == null ? "—" : (d > 0 ? "+" : d < 0 ? "−" : "") + Math.abs(d).toFixed(1), d > 0 ? "up" : d < 0 ? "down" : "");
+  });
+  if (note) add(box, "p", note);
+}
+// details of a task tree node: i is the test set (-1 for the task itself), j a question type within the set
+function fillSet(i, j) {
+  side.classList.toggle("wide", i < 0);  // room for input and output side by side
+  sideBody.replaceChildren();
+  if (i < 0) {  // the root: what the task is, with three examples
+    add(sideBody, "h3", PAGE.title); add(sideBody, "p", PAGE.about.line);
+    PAGE.about.examples.forEach((ex, k) => {
+      add(sideBody, "b", `Example ${k + 1}: ${ex.title}`);
+      addCase(add(sideBody, "div", null, "case across"), ex);
+    });
+    return;
+  }
+  const [split, dataset, size, note] = PAGE.about.sets[i];
+  const type = j == null ? null : PAGE.about.groups[i][j];
+  add(sideBody, "h3", type ? type.name : split);
+  add(sideBody, "p", type ? `${split} · ${dataset} · ${type.size}` : `${dataset} · ${size}`);
+  addCase(add(sideBody, "div", null, "case"), type ? type.example : PAGE.about.setExamples[i]);
+  const diff = add(sideBody, "div", null, "diff");
+  add(diff, "strong", "What's special"); add(diff, "p", type ? type.note : note);
+  achievedTable(sideBody, type ? type.achieved : PAGE.about.achieved[i]);
+}
 // experiment row: [label, score, reference score, reference name, wins-losses, p, delta override]
 function expTable(tip, rows) {
   const t = add(tip, "table", null, "exp"), hr = add(add(t, "thead"), "tr");
@@ -136,8 +168,8 @@ function titleLines(text, title, max) {
 }
 // details panel: opens on a click on a node, closes with ×, Esc or a click on the empty canvas
 let selected = null;
-function openSide(n, g) {
-  fillTip(n); sideBody.scrollTop = 0; side.scrollTop = 0; side.classList.add("open");
+function openSide(n, g, fill = () => fillTip(n)) {
+  side.classList.remove("wide"); fill(); sideBody.scrollTop = 0; side.scrollTop = 0; side.classList.add("open");
   if (selected) selected.classList.remove("sel"); selected = g; g.classList.add("sel");
   svg.classList.add("focus"); centerOn(n);
 }
@@ -164,7 +196,7 @@ function closeSide() {
   if (selected) { selected.classList.remove("sel"); selected.focus({ preventScroll:true }); selected = null; }
 }
 document.getElementById("sideclose").onclick = closeSide;
-addEventListener("keydown", e => { if (e.key === "Escape" && !about.open && side.classList.contains("open")) closeSide(); });
+addEventListener("keydown", e => { if (e.key === "Escape" && side.classList.contains("open")) closeSide(); });
 const nodes = {};
 IDEAS.forEach(n => { const g = el("g", { class:"node", tabindex:0, role:"button", "aria-label":`${n.title}, ${LABEL[n.verdict]}` });
   if (n.best) el("rect", { class:"best-ring", x:n.x - 6, y:n.y - 6, width:W + 12, height:H + 12, rx:14 }, g);
@@ -177,6 +209,28 @@ IDEAS.forEach(n => { const g = el("g", { class:"node", tabindex:0, role:"button"
   g.addEventListener("click", () => { if (!moved) openSide(n, g); });
   g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openSide(n, g); } });
   nodes[n.id] = g; });
+
+// task tree: the task at the top, one child per test set in a row below it, and each set's question types
+// stacked under it (a row of all of them would be too wide to read)
+layer = treeLayer;
+const SETS = PAGE.about.sets, GROUPS = PAGE.about.groups || [], COL = W + GX, DROP = H + 100, IN = 30, ROW = H + 20;
+const MOST = Math.max(0, ...GROUPS.map(g => g.length));
+const root = { x:PAD + (SETS.length - 1) * COL / 2, y:PAD, title:PAGE.title, meta:SETS.length + " test sets", i:-1 };
+const leaves = SETS.map(([split, dataset, size], i) => ({ x:PAD + i * COL, y:PAD + DROP, title:split, meta:dataset + " · " + size, i }));
+leaves.forEach(n => el("path", { class:"edge", d:`M${root.x + W / 2} ${root.y + H} L${n.x + W / 2} ${n.y - 2}`, "marker-end":"url(#ar)" }, el("g", { class:"edgeg" })));
+const types = leaves.flatMap(p => (GROUPS[p.i] || []).map((t, j) => {
+  const n = { x:p.x + IN, y:p.y + H + 30 + j * ROW, title:t.name, meta:t.size, i:p.i, j };
+  el("path", { class:"edge", d:`M${p.x + IN / 2} ${p.y + H} V${n.y + H / 2} H${n.x - 2}`, "marker-end":"url(#ar)" }, el("g", { class:"edgeg" }));
+  return n;
+}));
+[root, ...leaves, ...types].forEach(n => { const g = el("g", { class:"node", tabindex:0, role:"button", "aria-label":`${n.title}, ${n.meta}` });
+  el("rect", { x:n.x, y:n.y, width:W, height:H, rx:10, fill:"var(--base-bg)", stroke:"var(--base)" }, g);
+  const lines = titleLines(el("text", { class:"t", x:n.x + 12, y:n.y + 30 }, g), n.title, W - 24);
+  el("text", { class:"m", x:n.x + 12, y:n.y + (lines > 1 ? 62 : 52) }, g).textContent = n.meta;
+  const open = () => openSide(n, g, () => fillSet(n.i, n.j));
+  g.addEventListener("click", () => { if (!moved) open(); });
+  g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
+});
 
 // zoom and pan through the viewBox
 let vb = { x:0, y:0, w:FW, h:FH }, moved = false;
@@ -204,4 +258,21 @@ addEventListener("pointerup", () => { drag = null; svg.classList.remove("drag");
 svg.addEventListener("click", e => { if (!moved && !e.target.closest(".node")) closeSide(); });
 addEventListener("resize", fit);
 
-fit();
+// switch between the two views; "#tree" in the address keeps the task tree on reload
+function show(view) {
+  const tree = view === "tree";
+  closeSide();
+  // both layers must be displayed while titles are measured, so they are only hidden here
+  ideaLayer.style.display = tree ? "none" : ""; treeLayer.style.display = tree ? "" : "none";
+  [FW, FH] = tree ? [PAD * 2 + SETS.length * COL - GX + IN, PAD * 2 + DROP + H + (MOST ? 30 + MOST * ROW - 20 : 0)] : IDEA_SIZE;
+  document.getElementById("top").classList.toggle("tree", tree);
+  document.getElementById("viewname").textContent = tree ? "task tree" : "idea graph";
+  svg.setAttribute("aria-label", tree ? `Test sets of ${PAGE.title}` : `Graph of ideas tried on ${PAGE.title}`);
+  document.getElementById("videa").setAttribute("aria-pressed", !tree);
+  document.getElementById("vtree").setAttribute("aria-pressed", tree);
+  history.replaceState(null, "", tree ? "#tree" : location.pathname + location.search);
+  fit();
+}
+document.getElementById("videa").onclick = () => show("idea");
+document.getElementById("vtree").onclick = () => show("tree");
+show(location.hash === "#tree" ? "tree" : "idea");

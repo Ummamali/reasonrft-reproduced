@@ -1,0 +1,48 @@
+{
+ "all views (this run)": {
+  "C": {
+   "shape": 0.9489,
+   "size": 0.9374,
+   "color": 0.9144,
+   "material": 0.9425,
+   "crops": 783
+  },
+  "L": {
+   "shape": 0.7452,
+   "size": 0.7452,
+   "color": 0.6593,
+   "material": 0.7812,
+   "crops": 361
+  },
+  "R": {
+   "shape": 0.7549,
+   "size": 0.7298,
+   "color": 0.6518,
+   "material": 0.7577,
+   "crops": 359
+  }
+ },
+ "centre only (learned/)": {
+  "C": {
+   "shape": 0.9476,
+   "size": 0.9387,
+   "color": 0.9221,
+   "material": 0.9464,
+   "crops": 783
+  },
+  "L": {
+   "shape": 0.7535,
+   "size": 0.7535,
+   "color": 0.662,
+   "material": 0.7867,
+   "crops": 361
+  },
+  "R": {
+   "shape": 0.7409,
+   "size": 0.7493,
+   "color": 0.6546,
+   "material": 0.7549,
+   "crops": 359
+  }
+ }
+}

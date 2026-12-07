@@ -1,6 +1,6 @@
 const PAGE = { title:"Visual Counting", runs:4, data:"data/visual_counting.js" };
 
-// shown by the "About this task" button; real test questions with their correct answers
+// shown when the task tree's root is clicked; real test questions with their correct answers
 PAGE.about = {
  "line": "Given an image and a question that adds or removes objects, say how many objects are left.",
  "examples": [
@@ -39,6 +39,332 @@ PAGE.about = {
   }
  ]
 };
+
+// the task's test sets, drawn as a tree: [split, dataset, size, note]
+PAGE.about.sets = [
+ [
+  "In-domain (ID)",
+  "CLEVR-Math",
+  "1,000 questions",
+  "The only set with plain cubes, spheres and cylinders, the same kind of data the model was trained on."
+ ],
+ [
+  "Domain shift (DS)",
+  "Super-CLEVR",
+  "1,000 questions",
+  "Unlike ID, the objects are cars, buses, bikes and airplanes, which the model did not see in training."
+ ]
+];
+
+// one test question from each set, in the same order as PAGE.about.sets
+PAGE.about.setExamples = [
+ {
+  "images": [
+   {
+    "src": "assets/examples/CLEVR_test_049309.png",
+    "label": "Image"
+   }
+  ],
+  "question": "Subtract all cyan spheres. How many spheres are left?",
+  "answer": "3"
+ },
+ {
+  "images": [
+   {
+    "src": "assets/examples/superCLEVR_new_008072.png",
+    "label": "Image"
+   }
+  ],
+  "question": "Subtract all cars. Subtract all small objects. How many objects are left?",
+  "answer": "3"
+ }
+];
+
+// scores per test set (same order as PAGE.about.sets); row: [model, authors, reproduced, our best, method]
+PAGE.about.achieved = [
+ {"rows": [["2B", 96.8, 96.5, 97.0, "Multi-view voting"], ["7B", 95.6, 95.2, null, ""]], "note": ""},
+ {"rows": [["2B DS-D", 60.0, 58.5, 69.7, "Counting + program"], ["2B DS-M", 28.4, 28.8, 62.8, "Counting + program"], ["7B DS-D", 56.1, 57.9, 69.6, "Counting + program"], ["7B DS-M", 35.6, 32.0, 66.8, "Counting + program"]], "note": "DS-D and DS-M are the paper's two scores for this set; DS-M is the two-step questions."}
+];
+
+// question types under each test set (same order as PAGE.about.sets)
+PAGE.about.groups = [
+ [
+  {
+   "name": "Addition",
+   "size": "250 questions",
+   "note": "Objects are only added.",
+   "example": {
+    "images": [
+     {
+      "src": "assets/examples/CLEVR_test_050924.png",
+      "label": "Image"
+     }
+    ],
+    "question": "Add 2 brown things. How many objects exist?",
+    "answer": "8"
+   },
+   "achieved": {
+    "rows": [
+     [
+      "2B",
+      null,
+      96.8,
+      97.6,
+      "Multi-view voting"
+     ],
+     [
+      "7B",
+      null,
+      99.2,
+      null,
+      ""
+     ]
+    ],
+    "note": "The paper's headline tables give no score per question type."
+   }
+  },
+  {
+   "name": "Subtraction",
+   "size": "250 questions",
+   "note": "Objects are only removed, in one step.",
+   "example": {
+    "images": [
+     {
+      "src": "assets/examples/CLEVR_test_064311.png",
+      "label": "Image"
+     }
+    ],
+    "question": "Subtract all balls. How many objects are left?",
+    "answer": "6"
+   },
+   "achieved": {
+    "rows": [
+     [
+      "2B",
+      null,
+      99.2,
+      99.6,
+      "Multi-view voting"
+     ],
+     [
+      "7B",
+      null,
+      98.0,
+      null,
+      ""
+     ]
+    ],
+    "note": "The paper's headline tables give no score per question type."
+   }
+  },
+  {
+   "name": "Two subtractions",
+   "size": "250 questions",
+   "note": "Two removals in a row, so the second works on what the first left.",
+   "example": {
+    "images": [
+     {
+      "src": "assets/examples/CLEVR_test_010304.png",
+      "label": "Image"
+     }
+    ],
+    "question": "Subtract all balls. Subtract all red objects. How many objects are left?",
+    "answer": "6"
+   },
+   "achieved": {
+    "rows": [
+     [
+      "2B",
+      null,
+      93.2,
+      92.4,
+      "Multi-view voting"
+     ],
+     [
+      "7B",
+      null,
+      88.0,
+      null,
+      ""
+     ]
+    ],
+    "note": "The paper's headline tables give no score per question type."
+   }
+  },
+  {
+   "name": "Adversarial",
+   "size": "250 questions",
+   "note": "The wording is designed to trip up the model.",
+   "example": {
+    "images": [
+     {
+      "src": "assets/examples/CLEVR_test_040802.png",
+      "label": "Image"
+     }
+    ],
+    "question": "Subtract all red blocks. How many yellow spheres are left?",
+    "answer": "1"
+   },
+   "achieved": {
+    "rows": [
+     [
+      "2B",
+      null,
+      96.8,
+      98.4,
+      "Multi-view voting"
+     ],
+     [
+      "7B",
+      null,
+      95.6,
+      null,
+      ""
+     ]
+    ],
+    "note": "The paper's headline tables give no score per question type."
+   }
+  }
+ ],
+ [
+  {
+   "name": "Addition",
+   "size": "250 questions",
+   "note": "Objects are only added.",
+   "example": {
+    "images": [
+     {
+      "src": "assets/examples/superCLEVR_new_020224.png",
+      "label": "Image"
+     }
+    ],
+    "question": "Add 7 small cars. How many cars are left?",
+    "answer": "9"
+   },
+   "achieved": {
+    "rows": [
+     [
+      "2B",
+      null,
+      65.2,
+      null,
+      ""
+     ],
+     [
+      "7B",
+      null,
+      65.6,
+      null,
+      ""
+     ]
+    ],
+    "note": "The paper's headline tables give no score per question type."
+   }
+  },
+  {
+   "name": "Subtraction",
+   "size": "250 questions",
+   "note": "Objects are only removed, in one step.",
+   "example": {
+    "images": [
+     {
+      "src": "assets/examples/superCLEVR_new_025345.png",
+      "label": "Image"
+     }
+    ],
+    "question": "Subtract 4 bikes. How many bikes are left?",
+    "answer": "0"
+   },
+   "achieved": {
+    "rows": [
+     [
+      "2B",
+      null,
+      68.0,
+      null,
+      ""
+     ],
+     [
+      "7B",
+      null,
+      61.2,
+      null,
+      ""
+     ]
+    ],
+    "note": "The paper's headline tables give no score per question type."
+   }
+  },
+  {
+   "name": "Two subtractions",
+   "size": "250 questions",
+   "note": "Two removals in a row, so the second works on what the first left.",
+   "example": {
+    "images": [
+     {
+      "src": "assets/examples/superCLEVR_new_009746.png",
+      "label": "Image"
+     }
+    ],
+    "question": "Subtract all cars. Subtract all large objects. How many objects are left?",
+    "answer": "2"
+   },
+   "achieved": {
+    "rows": [
+     [
+      "2B",
+      null,
+      42.4,
+      null,
+      ""
+     ],
+     [
+      "7B",
+      null,
+      46.8,
+      null,
+      ""
+     ]
+    ],
+    "note": "The paper's headline tables give no score per question type."
+   }
+  },
+  {
+   "name": "Add and subtract",
+   "size": "250 questions",
+   "note": "A removal followed by an addition; the paper's DS-M score.",
+   "example": {
+    "images": [
+     {
+      "src": "assets/examples/superCLEVR_new_007043.png",
+      "label": "Image"
+     }
+    ],
+    "question": "Subtract all cars. Add 1 small bikes. How many objects are left?",
+    "answer": "4"
+   },
+   "achieved": {
+    "rows": [
+     [
+      "2B",
+      null,
+      28.8,
+      62.8,
+      "Counting + program"
+     ],
+     [
+      "7B",
+      null,
+      32.0,
+      66.8,
+      "Counting + program"
+     ]
+    ],
+    "note": "The paper's headline tables give no score per question type."
+   }
+  }
+ ]
+];
 
 // verdict: pro (Promising) | neu (Neutral) | unp (Unpromising) | base (the reference run, not an idea).
 //  Unpromising = current empirical results are negative on the benchmark.

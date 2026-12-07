@@ -1,6 +1,6 @@
 const PAGE = { title:"Spatial Transformation", runs:6, data:"data/spatial_transformation.js" };
 
-// shown by the "About this task" button; real test questions with their correct answers
+// shown when the task tree's root is clicked; real test questions with their correct answers
 PAGE.about = {
  "line": "Given a starting scene, a final scene and the list of starting objects, name the steps that turn one into the other.",
  "examples": [
@@ -52,6 +52,547 @@ PAGE.about = {
  ]
 };
 
+// the task's test sets, drawn as a tree: [split, dataset, size, note]
+PAGE.about.sets = [
+ [
+  "In-domain (ID)",
+  "TRANCE",
+  "1,000 questions",
+  "The only set where the camera does not move between the two images, as in training."
+ ],
+ [
+  "Domain shift, left (DS-L)",
+  "TRANCE",
+  "1,000 questions",
+  "The final scene is seen from the left, so objects seem to shift even when they did not move."
+ ],
+ [
+  "Domain shift, right (DS-R)",
+  "TRANCE",
+  "1,000 questions",
+  "The final scene is seen from the right, so the apparent shifts go the opposite way to DS-L."
+ ]
+];
+
+// one test question from each set, in the same order as PAGE.about.sets
+PAGE.about.setExamples = [
+ {
+  "images": [
+   {
+    "src": "assets/examples/img_271492-init.C.png",
+    "label": "Starting scene"
+   },
+   {
+    "src": "assets/examples/img_271492-fin.C.png",
+    "label": "Final scene"
+   }
+  ],
+  "question": "The first image shows the central view of initial state, the second image shows the final state, and the attributes of the initial objects are listed below:\n(0, cylinder, small, purple, glass)\n(1, cube, medium, blue, glass)\nWhat is the transformation process that can achieve the change from inital state to final state?",
+  "answer": "change_position(0, behind), change_shape(1, sphere)"
+ },
+ {
+  "images": [
+   {
+    "src": "assets/examples/img_271492-init.C.png",
+    "label": "Starting scene"
+   },
+   {
+    "src": "assets/examples/img_271492-fin.L.png",
+    "label": "Final scene"
+   }
+  ],
+  "question": "The first image shows the central view of initial state, the second image shows the left view of final state, and the attributes of the initial objects are listed below:\n(0, cylinder, small, purple, glass)\n(1, cube, medium, blue, glass)\nWhat is the transformation process that can achieve the change from inital state to final state?",
+  "answer": "change_position(0, behind), change_shape(1, sphere)"
+ },
+ {
+  "images": [
+   {
+    "src": "assets/examples/img_271492-init.C.png",
+    "label": "Starting scene"
+   },
+   {
+    "src": "assets/examples/img_271492-fin.R.png",
+    "label": "Final scene"
+   }
+  ],
+  "question": "The first image shows the central view of initial state, the second image shows the right view of final state, and the attributes of the initial objects are listed below:\n(0, cylinder, small, purple, glass)\n(1, cube, medium, blue, glass)\nWhat is the transformation process that can achieve the change from inital state to final state?",
+  "answer": "change_position(0, behind), change_shape(1, sphere)"
+ }
+];
+
+// scores per test set (same order as PAGE.about.sets); row: [model, authors, reproduced, our best, method]
+PAGE.about.achieved = [
+ {"rows": [["2B", 74.6, 74.9, 87.4, "Colour-matched objects"], ["7B", 80.0, 80.1, null, ""]], "note": "Our best is on a 200-question pilot (2B only), where the single answer scores 76.1. Δ is against the 1,000-question reproduced score, so it is not a like-for-like gain."},
+ {"rows": [["2B", 64.1, 64.0, 70.4, "Learned checker (add)"], ["7B", 59.4, 55.1, null, ""]], "note": "Our best is on a 200-question pilot (2B only), where the single answer scores 64.9. Δ is against the 1,000-question reproduced score, so it is not a like-for-like gain."},
+ {"rows": [["2B", 64.1, 63.7, 71.5, "Learned checker (add)"], ["7B", 58.6, 55.5, null, ""]], "note": "Our best is on a 200-question pilot (2B only), where the single answer scores 61.4. Δ is against the 1,000-question reproduced score, so it is not a like-for-like gain."}
+];
+
+// question types under each test set (same order as PAGE.about.sets)
+PAGE.about.groups = [
+ [
+  {
+   "name": "1 step",
+   "size": "250 questions",
+   "note": "The correct answer has exactly 1 change.",
+   "example": {
+    "images": [
+     {
+      "src": "assets/examples/img_145739-init.C.png",
+      "label": "Starting scene"
+     },
+     {
+      "src": "assets/examples/img_145739-fin.C.png",
+      "label": "Final scene"
+     }
+    ],
+    "question": "The first image shows the central view of initial state, the second image shows the final state, and the attributes of the initial objects are listed below:\n(0, sphere, medium, red, rubber)\nWhat is the transformation process that can achieve the change from inital state to final state?",
+    "answer": "change_color(0, yellow)"
+   },
+   "achieved": {
+    "rows": [
+     [
+      "2B",
+      null,
+      74.78,
+      86.5,
+      "Colour-matched objects"
+     ],
+     [
+      "7B",
+      null,
+      80.82,
+      null,
+      ""
+     ]
+    ],
+    "note": "Our best is on the 50 pilot questions of this type (2B only), where the single answer scores 74.5. Δ is against the full-set reproduced score, so it is not a like-for-like gain."
+   }
+  },
+  {
+   "name": "2 steps",
+   "size": "250 questions",
+   "note": "The correct answer has exactly 2 changes.",
+   "example": {
+    "images": [
+     {
+      "src": "assets/examples/img_359000-init.C.png",
+      "label": "Starting scene"
+     },
+     {
+      "src": "assets/examples/img_359000-fin.C.png",
+      "label": "Final scene"
+     }
+    ],
+    "question": "The first image shows the central view of initial state, the second image shows the final state, and the attributes of the initial objects are listed below:\n(0, cylinder, medium, red, glass)\nWhat is the transformation process that can achieve the change from inital state to final state?",
+    "answer": "change_color(0, purple), change_size(0, large)"
+   },
+   "achieved": {
+    "rows": [
+     [
+      "2B",
+      null,
+      74.58,
+      88.5,
+      "Colour-matched objects"
+     ],
+     [
+      "7B",
+      null,
+      79.01,
+      null,
+      ""
+     ]
+    ],
+    "note": "Our best is on the 50 pilot questions of this type (2B only), where the single answer scores 78.7. Δ is against the full-set reproduced score, so it is not a like-for-like gain."
+   }
+  },
+  {
+   "name": "3 steps",
+   "size": "250 questions",
+   "note": "The correct answer has exactly 3 changes.",
+   "example": {
+    "images": [
+     {
+      "src": "assets/examples/img_379260-init.C.png",
+      "label": "Starting scene"
+     },
+     {
+      "src": "assets/examples/img_379260-fin.C.png",
+      "label": "Final scene"
+     }
+    ],
+    "question": "The first image shows the central view of initial state, the second image shows the final state, and the attributes of the initial objects are listed below:\n(0, cube, large, gray, rubber)\nWhat is the transformation process that can achieve the change from inital state to final state?",
+    "answer": "change_shape(0, sphere), change_position(0, behind), change_size(0, small)"
+   },
+   "achieved": {
+    "rows": [
+     [
+      "2B",
+      null,
+      76.55,
+      88.8,
+      "Colour-matched objects"
+     ],
+     [
+      "7B",
+      null,
+      81.52,
+      null,
+      ""
+     ]
+    ],
+    "note": "Our best is on the 50 pilot questions of this type (2B only), where the single answer scores 75.3. Δ is against the full-set reproduced score, so it is not a like-for-like gain."
+   }
+  },
+  {
+   "name": "4 steps",
+   "size": "250 questions",
+   "note": "The correct answer has exactly 4 changes.",
+   "example": {
+    "images": [
+     {
+      "src": "assets/examples/img_434167-init.C.png",
+      "label": "Starting scene"
+     },
+     {
+      "src": "assets/examples/img_434167-fin.C.png",
+      "label": "Final scene"
+     }
+    ],
+    "question": "The first image shows the central view of initial state, the second image shows the final state, and the attributes of the initial objects are listed below:\n(0, sphere, medium, gray, rubber)\n(1, cube, medium, gray, glass)\n(2, sphere, medium, gray, glass)\n(3, sphere, small, brown, rubber)\nWhat is the transformation process that can achieve the change from inital state to final state?",
+    "answer": "change_position(3, front_left), change_size(1, large), change_material(1, rubber), change_shape(1, sphere)"
+   },
+   "achieved": {
+    "rows": [
+     [
+      "2B",
+      null,
+      73.61,
+      85.8,
+      "Colour-matched objects"
+     ],
+     [
+      "7B",
+      null,
+      78.89,
+      null,
+      ""
+     ]
+    ],
+    "note": "Our best is on the 50 pilot questions of this type (2B only), where the single answer scores 76.0. Δ is against the full-set reproduced score, so it is not a like-for-like gain."
+   }
+  }
+ ],
+ [
+  {
+   "name": "1 step",
+   "size": "250 questions",
+   "note": "The correct answer has exactly 1 change.",
+   "example": {
+    "images": [
+     {
+      "src": "assets/examples/img_145739-init.C.png",
+      "label": "Starting scene"
+     },
+     {
+      "src": "assets/examples/img_145739-fin.L.png",
+      "label": "Final scene"
+     }
+    ],
+    "question": "The first image shows the central view of initial state, the second image shows the left view of final state, and the attributes of the initial objects are listed below:\n(0, sphere, medium, red, rubber)\nWhat is the transformation process that can achieve the change from inital state to final state?",
+    "answer": "change_color(0, yellow)"
+   },
+   "achieved": {
+    "rows": [
+     [
+      "2B",
+      null,
+      53.67,
+      55.2,
+      "Learned checker (add)"
+     ],
+     [
+      "7B",
+      null,
+      36.32,
+      null,
+      ""
+     ]
+    ],
+    "note": "Our best is on the 50 pilot questions of this type (2B only), where the single answer scores 52.2. Δ is against the full-set reproduced score, so it is not a like-for-like gain."
+   }
+  },
+  {
+   "name": "2 steps",
+   "size": "250 questions",
+   "note": "The correct answer has exactly 2 changes.",
+   "example": {
+    "images": [
+     {
+      "src": "assets/examples/img_359000-init.C.png",
+      "label": "Starting scene"
+     },
+     {
+      "src": "assets/examples/img_359000-fin.L.png",
+      "label": "Final scene"
+     }
+    ],
+    "question": "The first image shows the central view of initial state, the second image shows the left view of final state, and the attributes of the initial objects are listed below:\n(0, cylinder, medium, red, glass)\nWhat is the transformation process that can achieve the change from inital state to final state?",
+    "answer": "change_color(0, purple), change_size(0, large)"
+   },
+   "achieved": {
+    "rows": [
+     [
+      "2B",
+      null,
+      65.62,
+      75.8,
+      "Learned checker (add)"
+     ],
+     [
+      "7B",
+      null,
+      52.52,
+      null,
+      ""
+     ]
+    ],
+    "note": "Our best is on the 50 pilot questions of this type (2B only), where the single answer scores 68.6. Δ is against the full-set reproduced score, so it is not a like-for-like gain."
+   }
+  },
+  {
+   "name": "3 steps",
+   "size": "250 questions",
+   "note": "The correct answer has exactly 3 changes.",
+   "example": {
+    "images": [
+     {
+      "src": "assets/examples/img_379260-init.C.png",
+      "label": "Starting scene"
+     },
+     {
+      "src": "assets/examples/img_379260-fin.L.png",
+      "label": "Final scene"
+     }
+    ],
+    "question": "The first image shows the central view of initial state, the second image shows the left view of final state, and the attributes of the initial objects are listed below:\n(0, cube, large, gray, rubber)\nWhat is the transformation process that can achieve the change from inital state to final state?",
+    "answer": "change_shape(0, sphere), change_position(0, behind), change_size(0, small)"
+   },
+   "achieved": {
+    "rows": [
+     [
+      "2B",
+      null,
+      69.52,
+      71.8,
+      "Learned checker (add)"
+     ],
+     [
+      "7B",
+      null,
+      64.04,
+      null,
+      ""
+     ]
+    ],
+    "note": "Our best is on the 50 pilot questions of this type (2B only), where the single answer scores 67.3. Δ is against the full-set reproduced score, so it is not a like-for-like gain."
+   }
+  },
+  {
+   "name": "4 steps",
+   "size": "250 questions",
+   "note": "The correct answer has exactly 4 changes.",
+   "example": {
+    "images": [
+     {
+      "src": "assets/examples/img_434167-init.C.png",
+      "label": "Starting scene"
+     },
+     {
+      "src": "assets/examples/img_434167-fin.L.png",
+      "label": "Final scene"
+     }
+    ],
+    "question": "The first image shows the central view of initial state, the second image shows the left view of final state, and the attributes of the initial objects are listed below:\n(0, sphere, medium, gray, rubber)\n(1, cube, medium, gray, glass)\n(2, sphere, medium, gray, glass)\n(3, sphere, small, brown, rubber)\nWhat is the transformation process that can achieve the change from inital state to final state?",
+    "answer": "change_position(3, front_left), change_size(1, large), change_material(1, rubber), change_shape(1, sphere)"
+   },
+   "achieved": {
+    "rows": [
+     [
+      "2B",
+      null,
+      67.24,
+      78.9,
+      "Learned checker (add)"
+     ],
+     [
+      "7B",
+      null,
+      67.67,
+      null,
+      ""
+     ]
+    ],
+    "note": "Our best is on the 50 pilot questions of this type (2B only), where the single answer scores 71.6. Δ is against the full-set reproduced score, so it is not a like-for-like gain."
+   }
+  }
+ ],
+ [
+  {
+   "name": "1 step",
+   "size": "250 questions",
+   "note": "The correct answer has exactly 1 change.",
+   "example": {
+    "images": [
+     {
+      "src": "assets/examples/img_145739-init.C.png",
+      "label": "Starting scene"
+     },
+     {
+      "src": "assets/examples/img_145739-fin.R.png",
+      "label": "Final scene"
+     }
+    ],
+    "question": "The first image shows the central view of initial state, the second image shows the right view of final state, and the attributes of the initial objects are listed below:\n(0, sphere, medium, red, rubber)\nWhat is the transformation process that can achieve the change from inital state to final state?",
+    "answer": "change_color(0, yellow)"
+   },
+   "achieved": {
+    "rows": [
+     [
+      "2B",
+      null,
+      53.53,
+      55.2,
+      "Learned checker (add)"
+     ],
+     [
+      "7B",
+      null,
+      35.44,
+      null,
+      ""
+     ]
+    ],
+    "note": "Our best is on the 50 pilot questions of this type (2B only), where the single answer scores 47.5. Δ is against the full-set reproduced score, so it is not a like-for-like gain."
+   }
+  },
+  {
+   "name": "2 steps",
+   "size": "250 questions",
+   "note": "The correct answer has exactly 2 changes.",
+   "example": {
+    "images": [
+     {
+      "src": "assets/examples/img_359000-init.C.png",
+      "label": "Starting scene"
+     },
+     {
+      "src": "assets/examples/img_359000-fin.R.png",
+      "label": "Final scene"
+     }
+    ],
+    "question": "The first image shows the central view of initial state, the second image shows the right view of final state, and the attributes of the initial objects are listed below:\n(0, cylinder, medium, red, glass)\nWhat is the transformation process that can achieve the change from inital state to final state?",
+    "answer": "change_color(0, purple), change_size(0, large)"
+   },
+   "achieved": {
+    "rows": [
+     [
+      "2B",
+      null,
+      66.08,
+      73.9,
+      "Learned checker (add)"
+     ],
+     [
+      "7B",
+      null,
+      54.38,
+      null,
+      ""
+     ]
+    ],
+    "note": "Our best is on the 50 pilot questions of this type (2B only), where the single answer scores 65.4. Δ is against the full-set reproduced score, so it is not a like-for-like gain."
+   }
+  },
+  {
+   "name": "3 steps",
+   "size": "250 questions",
+   "note": "The correct answer has exactly 3 changes.",
+   "example": {
+    "images": [
+     {
+      "src": "assets/examples/img_379260-init.C.png",
+      "label": "Starting scene"
+     },
+     {
+      "src": "assets/examples/img_379260-fin.R.png",
+      "label": "Final scene"
+     }
+    ],
+    "question": "The first image shows the central view of initial state, the second image shows the right view of final state, and the attributes of the initial objects are listed below:\n(0, cube, large, gray, rubber)\nWhat is the transformation process that can achieve the change from inital state to final state?",
+    "answer": "change_shape(0, sphere), change_position(0, behind), change_size(0, small)"
+   },
+   "achieved": {
+    "rows": [
+     [
+      "2B",
+      null,
+      68.26,
+      78.5,
+      "Learned checker (add)"
+     ],
+     [
+      "7B",
+      null,
+      62.72,
+      null,
+      ""
+     ]
+    ],
+    "note": "Our best is on the 50 pilot questions of this type (2B only), where the single answer scores 63.2. Δ is against the full-set reproduced score, so it is not a like-for-like gain."
+   }
+  },
+  {
+   "name": "4 steps",
+   "size": "250 questions",
+   "note": "The correct answer has exactly 4 changes.",
+   "example": {
+    "images": [
+     {
+      "src": "assets/examples/img_434167-init.C.png",
+      "label": "Starting scene"
+     },
+     {
+      "src": "assets/examples/img_434167-fin.R.png",
+      "label": "Final scene"
+     }
+    ],
+    "question": "The first image shows the central view of initial state, the second image shows the right view of final state, and the attributes of the initial objects are listed below:\n(0, sphere, medium, gray, rubber)\n(1, cube, medium, gray, glass)\n(2, sphere, medium, gray, glass)\n(3, sphere, small, brown, rubber)\nWhat is the transformation process that can achieve the change from inital state to final state?",
+    "answer": "change_position(3, front_left), change_size(1, large), change_material(1, rubber), change_shape(1, sphere)"
+   },
+   "achieved": {
+    "rows": [
+     [
+      "2B",
+      null,
+      66.98,
+      78.4,
+      "Learned checker (add)"
+     ],
+     [
+      "7B",
+      null,
+      69.29,
+      null,
+      ""
+     ]
+    ],
+    "note": "Our best is on the 50 pilot questions of this type (2B only), where the single answer scores 69.6. Δ is against the full-set reproduced score, so it is not a like-for-like gain."
+   }
+  }
+ ]
+];
+
 // verdict: pro (Promising) | neu (Neutral) | unp (Unpromising) | idea (Untested) | base (the reference run, not an idea).
 //  Untested    = an idea on paper only: no empirical evaluation yet.
 //  Unpromising = current empirical results are negative on the benchmark.
@@ -102,10 +643,10 @@ const IDEAS = [
     summary:"A small image classifier (ResNet-18, ImageNet weights, plus the box's height, width and bottom) on 64x64 object crops with four outputs: shape, size, colour, material. Labels come free from the training questions: listed objects with a unique colour are tied to detector boxes by colour, and applying the true answer gives the final attributes (7234 training crops). The test questions are never used. At test time each paired object (paired by floor position only) is classified in both images. Main (learned): drop Reason-RFT's attribute step if the classifier gives the listed value probability at least 0.8 in the final image. Second (learned add): also add a change it sees with probability at least 0.9.",
     experiments:[["ID, 200 q: learned", 86.9, 87.4, "Colour-matched", "+12 −12", "1.0", null], ["DS-L, 200 q", 69.6, 67.9, "Colour-matched", "+33 −17", "0.033", null], ["DS-R, 200 q", 70.0, 66.9, "Colour-matched", "+40 −10", "<0.001", null], ["All 600 q", 75.5, 74.1, "Colour-matched", "+85 −39", "<0.001", null], ["All 600 q: learned add", 76.2, 74.1, "Colour-matched", "+111 −68", "0.002", null], ["Held-out training crops (shape / size / colour / material)", "94.8 / 93.9 / 92.2 / 94.6", null, "", "", "", null], ["Test starting objects vs listed (shape / size / colour / material)", "95.7 / 96.1 / 98.7 / 95.1", null, "", "", "", null], ["Steps dropped: invented / real change", "158 / 25", null, "Check attribute steps 80 / 42", "", "", null], ["Steps added (learned add): right / wrong", "50 / 121", null, "", "", "", null]],
     final:"Mixed: best score so far over all 600 (75.5, +1.4 over Colour-matched, +85 −39, p < 0.001; learned add 76.2), with clear gains on DS-L (+1.7) and DS-R (+3.0). But the go-on rule fixed in advance is not met: ID is 0.4 lower (86.9 vs 87.4, +12 −12). The classifier drops 6 invented steps for every real change it drops (fixed pixel rules: 2 to 1). Adding changes it sees is less clean (121 of 171 added steps wrong) but still gains on DS. The remaining ID loss comes from the few real changes dropped.", code:["learned.ipynb", "learned/"], results:["learned/learned_out/"] },
-  { id:"views", tested:0, stage:"Planned", scope:"Not run yet. ST-2B-RFT, the same 200-question pilot per test set. Training: learned/'s 7234 centre crops plus the left and right final images of 1500 samples of the original TRANCE dataset (Kaggle silverhugh/trance, train split only; every 300th of the first 500k, scenes in any Reason-RFT ST file skipped). Kaggle GPU T4 x2, about 2 h (mostly detection). Rule fixed before any score was seen.", title:"Learned checker, all views", verdict:"idea", parents:["learned"], edge:"trained on the centre view only", edgeWhy:"Learned attribute checker's crops all come from the centre camera (Reason-RFT's training images are centre view only), but in DS-L and DS-R it reads final images from the left or right camera. Its accuracy there was never measured, and its 0.8 confidence may not hold on those views (25 real changes dropped).", date:"2026-12-07",
+  { id:"views", tested:600, stage:"Cheap test", scope:"ST-2B-RFT, the same 200-question pilot per test set. Training: learned/'s 7234 centre crops plus the left and right final images of 1500 samples of the original TRANCE dataset (Kaggle silverhugh/trance, train split only; every 300th of the first 500k, scenes in any Reason-RFT ST file skipped). Kaggle GPU T4 x2, interactive session, 2026-12-07, about 1.6 h (mostly detection). Rule fixed before any score was seen.", title:"Learned checker, all views", verdict:"unp", parents:["learned"], edge:"trained on the centre view only", edgeWhy:"Learned attribute checker's crops all come from the centre camera (Reason-RFT's training images are centre view only), but in DS-L and DS-R it reads final images from the left or right camera. Its accuracy there was never measured, and its 0.8 confidence may not hold on those views (25 real changes dropped).", date:"2026-12-07",
     summary:"Retrain the same ResNet-18 checker with side-view crops: TRANCE's metadata gives every object's final attributes, and objects of unique colour are tied to OWLv2 boxes by colour. Same rules as Learned attribute checker (drop at 0.8, add at 0.9). Go on if (1) learned beats Colour-matched over all 600 and on DS-L and DS-R and is not worse on ID, and (2) held-out accuracy on L and R crops is higher than the centre-only checker's.",
-    experiments:[["Not run", "—", null, "", "", "", null]],
-    final:"Not tested yet. Expected to help mostly on DS-L and DS-R.", code:["views.ipynb", "views/"], results:[] },
+    experiments:[["ID, 200 q: all views", 87.3, 86.9, "centre-only checker", "+3 −2", "1.0", null], ["DS-L, 200 q", 68.1, 69.6, "centre-only checker", "+4 −15", "0.019", null], ["DS-R, 200 q", 68.7, 70.0, "centre-only checker", "+7 −22", "0.008", null], ["All 600 q", 74.7, 75.5, "centre-only checker", "+14 −39", "0.001", null], ["All 600 q vs Colour-matched", 74.7, 74.1, "Colour-matched", "+63 −35", "0.006", null], ["All 600 q: all views, learned add", 75.6, 76.2, "centre-only learned add", "", "", null], ["Held-out L / R crops, mean over 4 attributes", 72.8, 73.2, "centre-only checker", "", "", null], ["…colour, L / R", "65.9 / 65.2", null, "centre-only 66.2 / 65.5", "", "", null], ["Held-out C crops (shape / size / colour / material)", "94.9 / 93.7 / 91.4 / 94.2", null, "", "", "", null]],
+    final:"Negative: worse than the centre-only checker (74.7 vs 75.5 over all 600), and neither go-on rule is met. Training on side-view crops did not raise accuracy on held-out side-view crops at all (about 73% for both checkers, against 94% on centre crops). Colour is only 65% although boxes were tied to objects by colour, which suggests the side-view labels are noisy (not checked yet), so this does not settle whether good side-view training data would help.", folder:"views/views_out/" },
   { id:"vote", tested:0, stage:"Planned", scope:"Not run yet. Needs 5 answers at T=0.7 per question.", title:"Vote on steps", verdict:"idea", parents:["base"], edge:"too many steps on other views", edgeWhy:"On DS-L and DS-R the answers are often longer than the truth, and the scorer divides by the longer list. Steps that only one of several answers contains are likely wrong.", date:"2026-12-06",
     summary:"Sample 5 answers at T=0.7. Keep the attribute steps that most answers agree on, or pick the answer with the best expected score against the others under the authors' scorer (minimum Bayes risk).",
     experiments:[["Not run", "—", null, "", "", "", null]],
