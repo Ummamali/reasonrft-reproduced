@@ -289,5 +289,27 @@ const IDEAS = [
    "reason_rft_out/preds/SP-*.jsonl",
    "reason_rft_out/results.js"
   ]
+ },
+ {
+  "id": "transcribe",
+  "tested": 0,
+  "stage": "Not run",
+  "scope": "Code ready, not run yet: pilot on SP-2B-RFT DS (Geometry3K), every 4th question (200). The choose half (100) picks the way of combining, the score half (100) scores it once. The other 600 are not run without asking.",
+  "title": "Transcribe, then solve",
+  "verdict": "idea",
+  "parents": [
+   "base"
+  ],
+  "edge": "misreads the diagram",
+  "edgeWhy": "On Geometry3K the 2B model gets the calculation right but sets up the wrong equation from the diagram (labels taken as values, wrong angle relations). Handing the steps to a program, as in the counting method, cannot fix that, so the reading step is made explicit instead. The two 2B runs disagree a lot (either right on 48.9% vs 35.5), so several answers also have room to help.",
+  "date": "2026-12-07",
+  "summary": "Two steps with the same model. First it lists everything written or marked in the diagram: point names, given lengths and angles, expressions such as (3y - 11)°, which numbers are angle names rather than values, and marked relations (parallel, perpendicular, equal sides, tangent). Then it solves the question using that list. Per question: 5 plain answers at T=0.7; one transcription and answer at T=0.1; 5 transcriptions and answers at T=0.7. Four ways of combining (transcribe then solve at T=0.1; vote of 5; vote of 5 where a multiple-choice reply whose reasoning ends on no option counts half; vote of 10 with the plain answers); the choose half picks one. Go-on rule, fixed in advance: it scores higher than both the single answer and the plain vote of 5 on the score half (sign test reported).",
+  "experiments": [],
+  "final": "Not run yet.",
+  "code": [
+   "transcribe.ipynb",
+   "transcribe/"
+  ],
+  "results": []
  }
 ];
