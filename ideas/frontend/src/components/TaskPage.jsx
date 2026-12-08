@@ -7,6 +7,7 @@ import EdgeTip from "./EdgeTip.jsx";
 import Header, { matchesFilter } from "./Header.jsx";
 import { ancestors } from "../lineage.js";
 import SidePanel from "./SidePanel.jsx";
+import IdeaTable from "./IdeaTable.jsx";
 import { useLabels } from "../labels.js";
 
 // One task: the idea graph or the task tree on a zoomable canvas, a header, and a details panel.
@@ -22,10 +23,11 @@ export default function TaskPage({ tasks, task, ideas, onNavigate, leaving, fade
   }, [entering]);
   // the address: #tree for the task tree, #idea=<id> for one open idea
   const linked = useRef(location.hash.match(/^#idea=(.+)$/)?.[1]);
-  const [view, setView] = useState(() => (location.hash === "#tree" ? "tree" : "idea"));  // the view drawn
+  const [view, setView] = useState(() => ({ "#tree": "tree", "#table": "table" }[location.hash] || "idea"));  // the view drawn
   const [filter, setFilter] = useState({ q: "", verdicts: new Set(), tag: "" });
   const [showPath, setShowPath] = useState(false);
-  const [help, setHelp] = useState(false);  // the list of keyboard shortcuts  // highlight the ideas that led to the best one
+  const [help, setHelp] = useState(false);
+  const [tableTop, setTableTop] = useState(200);  // the table starts below the header panel  // the list of keyboard shortcuts  // highlight the ideas that led to the best one
   const [pressed, setPressed] = useState(view);  // the view chosen (ahead of `view` while fading)
   const [hidden, setHidden] = useState(false);
   const [sel, setSel] = useState(null);  // selected node of the current layout
@@ -56,7 +58,7 @@ export default function TaskPage({ tasks, task, ideas, onNavigate, leaving, fade
   }, [ideaView]);
   useEffect(() => {
     if (linked.current) return;
-    const hash = view === "tree" ? "#tree" : sel?.idea ? "#idea=" + encodeURIComponent(sel.key) : "";
+    const hash = view === "tree" ? "#tree" : sel?.idea ? "#idea=" + encodeURIComponent(sel.key) : view === "table" ? "#table" : "";
     history.replaceState(null, "", location.pathname + location.search + hash);
   }, [view, sel]);
 
@@ -66,6 +68,13 @@ export default function TaskPage({ tasks, task, ideas, onNavigate, leaving, fade
     vp.current.size = layout.size;
     vp.current.fit();
   }, [layout]);
+  useLayoutEffect(() => {
+    const el = topRef.current;
+    if (!el) return;
+    const ro = new ResizeObserver(() => setTableTop(el.offsetTop + el.offsetHeight + 12));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
   useEffect(() => {
     const fit = () => vp.current.fit();
     addEventListener("resize", fit);
@@ -98,6 +107,7 @@ export default function TaskPage({ tasks, task, ideas, onNavigate, leaving, fade
         "/": () => document.querySelector("#top input[type=search]")?.focus(),
         "?": () => setHelp(h => !h),
         t: () => switchTo(view === "tree" ? "idea" : "tree"),
+        l: () => switchTo(view === "table" ? "idea" : "table"),
         f: () => vp.current.fit(),
         b: () => bestId && view === "idea" && setShowPath(p => !p),
         o: () => onNavigate("overview"),
@@ -122,11 +132,11 @@ export default function TaskPage({ tasks, task, ideas, onNavigate, leaving, fade
   useEffect(() => { if (leaving) { setSel(null); setTip(null); } }, [leaving]);
 
   const open = n => { if (!vp.current.moved) setSel(n); };
-  const tree = view === "tree";
+  const tree = view === "tree", table = view === "table";
   return (
     <>
       <div id="wrap">
-        <Canvas svgRef={svgRef} vp={vp.current} focus={!!sel} hidden={hidden || leaving || entering}
+        <Canvas svgRef={svgRef} vp={vp.current} focus={!!sel} hidden={hidden || leaving || entering || table}
           label={tree ? `${L.sets} of ${task.title}` : `Graph of ideas tried on ${task.title}`}
           onBackground={close} onPanStart={() => setTip(null)}>
           {layout.edges.map(e => tree
@@ -145,19 +155,23 @@ export default function TaskPage({ tasks, task, ideas, onNavigate, leaving, fade
       <Header ref={topRef} tasks={tasks} task={task} ideas={ideas} view={view} pressed={pressed}
         onView={switchTo} onNavigate={onNavigate} filter={filter} onFilter={setFilter} matches={matching.size}
         showPath={showPath} onShowPath={bestId ? setShowPath : null} />
-      <div className="panel zoom">
+      <div className="panel zoom" hidden={table}>
         <button title="Zoom in" aria-label="Zoom in" onClick={() => vp.current.zoomMiddle(1 / 1.25)}>+</button>
         <span>{zoomPct}%</span>
         <button title="Zoom out" aria-label="Zoom out" onClick={() => vp.current.zoomMiddle(1.25)}>−</button>
         <button title="Fit the whole graph" onClick={() => vp.current.fit()}>Fit</button>
       </div>
       {tip && <EdgeTip {...tip} />}
+      {table && !hidden && (
+        <IdeaTable ideas={ideas} task={task} matching={matching} selected={sel?.key} top={tableTop}
+          onOpen={id => setSel(ideaView.nodes.find(n => n.key === id))} />
+      )}
       <button className="panel keyhint" onClick={() => setHelp(h => !h)} title="Keyboard shortcuts (?)">?</button>
       {help && (
         <div className="panel keys" role="dialog" aria-label="Keyboard shortcuts">
           <b>Keyboard shortcuts</b>
           <table><tbody>
-            {[["/", "Search ideas"], ["t", "Switch idea graph / task tree"], ["b", "Path to the best idea"], ["f", "Fit the whole graph"],
+            {[["/", "Search ideas"], ["t", "Switch idea graph / task tree"], ["l", "Switch idea graph / table"], ["b", "Path to the best idea"], ["f", "Fit the whole graph"],
               ["o", "Overview"], ["Tab, Enter", "Move between ideas, open one"], ["Esc", "Close details or this list"], ["?", "Show or hide this list"]]
               .map(([k, what]) => <tr key={k}><td><kbd>{k}</kbd></td><td>{what}</td></tr>)}
           </tbody></table>

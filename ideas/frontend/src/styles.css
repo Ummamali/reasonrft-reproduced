@@ -212,3 +212,19 @@ table.exp { border-collapse:collapse; width:100%; margin-top:4px; font-variant-n
   .criterion p { margin:2px 0 4px !important; } .criterion strong { font-size:13px; color:var(--idea); }
   .criterion.met { border-left-color:var(--pro); } .criterion.met strong { color:var(--pro); }
   .criterion.not-met { border-left-color:var(--unp); } .criterion.not-met strong { color:var(--unp); }
+  .views button:not(:first-child) { border-left:0; }
+  /* idea table view */
+  .itable { left:14px; right:14px; bottom:14px; overflow:auto; padding:4px 0; }
+  .itable table { width:100%; border-collapse:collapse; font-size:13px; }
+  .itable th { position:sticky; top:-4px; background:var(--card); text-align:left; border-bottom:1px solid var(--line); padding:6px 10px; z-index:1; font-size:12px; color:var(--muted); }
+  .itable th button { font:inherit; font-weight:600; color:inherit; background:none; border:0; padding:0; cursor:pointer; }
+  .itable th[aria-sort] button { color:var(--text); }
+  .itable td { padding:6px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+  .itable tbody tr { cursor:pointer; } .itable tbody tr:hover, .itable tbody tr.sel { background:var(--base-bg); }
+  .itable tbody tr:focus { outline:2px solid var(--idea); outline-offset:-2px; }
+  .itable .name { font-weight:600; min-width:180px; } .itable .star { color:var(--best); }
+  .itable .num { white-space:nowrap; font-variant-numeric:tabular-nums; } .itable small { display:block; color:var(--muted); font-size:11px; max-width:220px; white-space:normal; }
+  .itable .mini { width:60px; height:5px; border-radius:3px; background:var(--line); display:inline-block; margin-right:6px; vertical-align:middle; overflow:hidden; }
+  .itable .mini i { display:block; height:100%; }
+  .itable .oc.met { color:var(--pro); } .itable .oc.not-met { color:var(--unp); } .itable .nxt { color:var(--muted); max-width:320px; }
+  .itable .empty { color:var(--muted); padding:12px; }

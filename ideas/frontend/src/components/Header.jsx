@@ -19,10 +19,11 @@ const Header = forwardRef(function Header({ tasks, task, ideas, view, pressed, o
   return (
     <header className="panel" id="top" ref={ref}>
       <Nav tasks={tasks} current={task.id} onNavigate={onNavigate} />
-      <h1>{task.title}: <span>{tree ? "task tree" : "idea graph"}</span></h1>
+      <h1>{task.title}: <span>{{ tree: "task tree", table: "idea table" }[view] || "idea graph"}</span></h1>
       <div className="row">
         <div className="views" role="group" aria-label="View">
           <button aria-pressed={pressed === "idea"} onClick={() => onView("idea")}>Idea graph</button>
+          <button aria-pressed={pressed === "table"} onClick={() => onView("table")}>Table</button>
           <button aria-pressed={pressed === "tree"} onClick={() => onView("tree")}>Task tree</button>
         </div>
         <a className="btn" href={`/api/tasks/${encodeURIComponent(task.id)}/report.md`} download={`${task.id}-report.md`}
@@ -32,8 +33,8 @@ const Header = forwardRef(function Header({ tasks, task, ideas, view, pressed, o
         <p className="sub">The task, its {L.sets} and their {L.types}. Click a node for its details.</p>
       ) : (
         <>
-          <p className="sub">Arrow = parent idea to the idea that grew out of it. Click a node for its details, hover an arrow for
-            why. Scroll to zoom, drag to pan.</p>
+          <p className="sub">{view === "table" ? "Every idea in one table. Click a column to sort, a row for its details."
+            : "Arrow = parent idea to the idea that grew out of it. Click a node for its details, hover an arrow for why. Scroll to zoom, drag to pan."}</p>
           <div className="filters">
             <input type="search" placeholder="Search ideas…" aria-label="Search ideas" value={filter.q}
               onChange={e => onFilter({ ...filter, q: e.target.value })} />
