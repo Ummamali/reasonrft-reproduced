@@ -170,6 +170,8 @@
    ["Exact move added (of 255)", "135", null, "Stronger detector 82", "", "", null],
    ["Wrong object / missed / false moves", "31 / 57 / 51", null, "Stronger detector 71 / 78 / 37", "", "", null]
   ],
+  "criterion": "Beats Stronger detector and the single answer on all three pilot test sets (ID, DS-L, DS-R).",
+  "outcome": "met",
   "final": "Beats the single answer and Stronger detector on all three test sets (pilot): 74.1 over all 600 (+1.8 over Stronger detector, +6.6 over the single answer; ceiling with perfect moves 80.6). Exact moves 82 → 135: wrong-object moves drop from 71 to 31 and missed moves from 78 to 57, at the cost of more false moves (37 → 51). Colour naming alone (rename) gives +0.7; the rest is the colour-aware pairing, mostly on DS-R (+3.4). DS-L barely moves (+0.5, 35 moves still missed). Pilot only: the 800 test questions would confirm it.",
   "code": ["colour.ipynb", "colour/", "mark/draw.py"],
   "results": ["colour/colour_out/report_pilot.json", "colour/colour_out/report_pilot_pair_questions.jsonl", "colour/colour_out/report_pilot_rename_questions.jsonl"]
@@ -288,6 +290,8 @@
    ["2B Steps dropped: invented / real change", "158 / 25", null, "Check attribute steps 80 / 42", "", "", null],
    ["2B Steps added (learned add): right / wrong", "50 / 121", null, "", "", "", null]
   ],
+  "criterion": "Beats Colour-matched objects on all three pilot test sets (ID, DS-L, DS-R).",
+  "outcome": "not met",
   "final": "Confirmed on both models, each against a comparison fixed in advance. 2B: 77.4 vs Colour-matched 74.5 over 2400 held-out questions (+352 −121, p < 0.001), +9.9 over the single answer (67.6). 7B, method frozen on 2B: 76.8 vs 73.5 over all 3000 (+511 −164, p < 0.001), +13.3 over the single answer (63.6). Same pattern on both: gains on DS-L (2B +3.1, 7B +3.5) and DS-R (+5.2, +6.1), ID +0.5 and not significant. Best Spatial Transformation result so far. Weak spot on both: on DS-L the moves add a move where there is none (2B 267, 7B 289 times); the checker is what lifts DS-L. Adding changes (learned add: 2B 76.8, 7B 76.7) does not beat dropping only.",
   "code": ["learned.ipynb", "learned/", "full.ipynb", "full/", "ext7b.ipynb", "ext7b/"],
   "results": ["learned/learned_out/", "full/full_out/", "ext7b/ext7b_out/"]

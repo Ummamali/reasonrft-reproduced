@@ -53,6 +53,10 @@ def find(project, tasks, root, today=None):
                 add("stale", "warn", tid, i, f"Still '{i['stage']}' after {(today - day).days} days. Run it, or record why not.")
             if i["verdict"] == "pro" and i["tested"] < task["total"] and not i.get("next"):
                 add("no-next", "info", tid, i, "Promising, but no next step is written down.")
+            if i["verdict"] == "idea" and not i.get("criterion"):
+                add("no-criterion", "info", tid, i, "No success rule yet. Write it down before the run, so the result cannot move it.")
+            if i.get("criterion") and i.get("outcome", "pending") == "pending" and i["verdict"] not in ("idea", "base"):
+                add("outcome-pending", "warn", tid, i, "Has a verdict, but the outcome of its success rule is still pending.")
             if i["verdict"] != "idea" and i["tested"] == 0:
                 add("verdict-without-test", "warn", tid, i, "Has a verdict but has not been tested on anything.")
             for p in i["code"] + i["results"]:

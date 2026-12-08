@@ -32,6 +32,13 @@ export function IdeaDetails({ idea, task, ideas }) {
         )}
       </div>
       <IdeaFindings task={task.id} idea={idea.id} />
+      {idea.criterion && (
+        <div className={"criterion " + (idea.outcome || "pending").replace(" ", "-")}>
+          <span>Success rule, fixed in advance</span>
+          <p><Gloss>{idea.criterion}</Gloss></p>
+          <strong>{{ met: "✓ Met", "not met": "✗ Not met" }[idea.outcome] || "… Pending"}</strong>
+        </div>
+      )}
       <b>Tested so far</b>
       <div className="pbar">
         <div className="pfill" style={{ width: Math.max(idea.tested > 0 ? 1 : 0, share) + "%", background: `var(--${v})` }} />
@@ -68,6 +75,7 @@ function Compare({ a, b, task, ideas, onBack }) {
       <ul>{i.experiments.map(([label, score, ref, refName], k) => (
         <li key={k}><Gloss>{label}</Gloss>: <b className="num">{typeof score === "number" ? score.toFixed(1) : score}</b>
           {typeof ref === "number" && <span className="muted"> vs {ref.toFixed(1)} {refName}</span>}</li>))}</ul>) : "—"],
+    ["Success rule", i => i.criterion ? <><Gloss>{i.criterion}</Gloss> <b className="num">({i.outcome || "pending"})</b></> : "—"],
     ["Final verdict", i => <Gloss>{i.final}</Gloss>],
     ["Next step", i => i.next ? <Gloss>{i.next}</Gloss> : "—"],
   ];

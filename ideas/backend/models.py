@@ -77,6 +77,8 @@ class Idea(BaseModel):
     code: list[str]
     results: list[str]
     best: Optional[bool] = None
+    criterion: Optional[str] = Field(None, description="The success rule, written before the run")
+    outcome: Optional[Literal["met", "not met", "pending"]] = Field(None, description="Whether the criterion was met")
     next: Optional[str] = Field(None, description="The next step planned for this idea; shown on the overview")
     tags: list[str] = Field(default_factory=list, description="Free labels for filtering, e.g. 7B, cheap, analysis")
     links: list[Link] = Field(default_factory=list, description="Notebooks, runs, papers, discussions")
@@ -113,7 +115,8 @@ class IdeaInTask(Idea):
 
 
 class Finding(BaseModel):
-    kind: str = Field(description="stale, missing-path, summary-behind, no-best, no-next, unknown-stage, verdict-without-test")
+    kind: str = Field(description="stale, missing-path, summary-behind, no-best, no-next, unknown-stage, verdict-without-test, "
+                                  "no-criterion, outcome-pending")
     level: Literal["warn", "info"]
     task: str
     idea: Optional[str] = None

@@ -41,6 +41,11 @@ already running first. To read through the API: `GET /api/project`, `/api/tasks`
 - **Idea graph** per task (`/<task>`): search, verdict and tag filters, and the details of an idea.
   `/<task>#idea=<id>` opens one idea; use such links when you report to the user.
 - **Task tree** (`/<task>#tree`).
+- **Needs attention** (on the overview, and in an idea's details): checks run on every load (`GET /api/attention`):
+  stale plans, paths in `code`/`results` that do not exist, a best idea the task summary does not show, a verdict with
+  nothing tested, a planned idea with no `criterion`, an outcome left `pending`. After editing the data, read
+  `/api/attention` and fix what it reports.
+- **Since your last visit**, **What we learned** (the `unp` ideas and their `final`), and the **Glossary**.
 - **Reports**: `/api/report.md` (whole project) and `/api/tasks/<task>/report.md`, Markdown made from the same data.
   Read them for a quick summary of the state of the project.
 
@@ -68,7 +73,7 @@ So the overview is only right if you keep `stage`, `verdict`, `date`, `next`, `b
 }
 ```
 
-All fields are required except `best`, `edge`, `edgeWhy`, `next`, `tags` and `links`.
+All fields are required except `best`, `edge`, `edgeWhy`, `criterion`, `outcome`, `next`, `tags` and `links`.
 
 | Field | Meaning |
 |---|---|
@@ -86,6 +91,8 @@ All fields are required except `best`, `edge`, `edgeWhy`, `next`, `tags` and `li
 | `final` | The conclusion so far, in plain words, including why it failed if it did |
 | `code`, `results` | Paths relative to the project root. List only paths that exist |
 | `best` | `true` on the idea with the best result so far; remove it from the previous one |
+| `criterion` | The success rule, written **before** the run, e.g. "beats the majority vote on the 800 test questions (sign test)" |
+| `outcome` | `met`, `not met` or `pending`: whether the criterion held. Set it when the result is in; never edit `criterion` after |
 | `next` | The next planned step, one sentence. Shown under Next steps on the overview. Remove it once done |
 | `tags` | Short labels for filtering the graph, e.g. `["7B", "analysis"]` |
 | `links` | `[{"label": "Kaggle run", "url": "https://..."}]`: notebooks, runs, papers, discussions |
@@ -152,7 +159,8 @@ When you finish a run that beats the previous best, update both the idea and the
    `experiments` (start each label with the model or run) and update `tested`, `stage`, `scope`, `final`, `code` and
    `results`. A new node is only for a changed method.
 2. **Record an idea when it is discussed**, as `idea` / `Planned`, before running it.
-3. **Write the success rule before the run**, in `summary`, and do not change it after seeing results.
+3. **Write the success rule before the run**, in `criterion`, and do not change it after seeing results. Record the
+   result in `outcome`.
 4. **Keep negative results.** Mark them `unp` and explain why in `final`. Do not delete the node.
 5. **Report only what was measured.** Say which split a number comes from, and flag choices made after seeing results.
 6. Recording an idea is not permission to run it. Ask the user before starting expensive runs.
@@ -178,11 +186,13 @@ be left out; the defaults are shown.
     "input": "Input",
     "output": "Expected output"
   },
-  "stages": ["Planned", "Not run", "Cheap test", "Full run", "Done"]
+  "stages": ["Planned", "Not run", "Cheap test", "Full run", "Done"],
+  "glossary": {"ID": "In-domain: test data from the same source as the training data."}
 }
 ```
 
-`stages` are the columns of the overview's pipeline board, in order; an idea whose `stage` is not one of them goes to
+`glossary` defines the project's terms and abbreviations; they are underlined in the idea text with the definition on
+hover. Add a term when you first use it in the data. `stages` are the columns of the overview's pipeline board, in order; an idea whose `stage` is not one of them goes to
 an Other column. `unit` is what `tested` and `total` count (questions, images, episodes, proteins). `sets` and `types` name the task
 tree's levels. `model`, `published`, `reproduced` and `best` are the columns of the `achieved` rows. When a project
 has no published reference, leave those scores `null`.

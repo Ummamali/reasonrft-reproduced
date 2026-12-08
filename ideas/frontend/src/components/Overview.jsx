@@ -5,6 +5,7 @@ import { useLabels } from "../labels.js";
 import Nav, { OVERVIEW } from "./Nav.jsx";
 import { chain } from "../lineage.js";
 import { Gloss } from "../Gloss.jsx";
+import Changes from "./Changes.jsx";
 
 const num = v => (v == null ? "—" : v.toFixed(1));
 const VERDICTS = LEGEND.map(([v]) => v);
@@ -78,12 +79,24 @@ function Body({ data, tasks, stages, L, IdeaLink }) {
         <Stat n={work.length} label="ideas" />
         {VERDICTS.filter(v => v !== "base").map(v => <Stat key={v} n={count(v)} label={LABEL[v].toLowerCase()} v={v} />)}
         <Stat n={tested.toLocaleString()} label={`${L.unit} tested`} />
+        {work.some(i => i.criterion) && (
+          <Stat n={`${work.filter(i => i.outcome === "met").length} / ${work.filter(i => i.criterion).length}`}
+            label="success rules met" />
+        )}
       </section>
+
+      <nav className="toc" aria-label="Sections">
+        {[["changes", "Changes"], ["attention", "Needs attention"], ["results", "Results"], ["pipeline", "Pipeline"],
+          ["lessons", "What we learned"], ["next", "Next steps"], ["activity", "Activity"], ["glossary", "Glossary"]]
+          .map(([id, label]) => <a key={id} href={"#" + id} onClick={e => { e.preventDefault(); document.getElementById(id)?.scrollIntoView({ behavior: "smooth" }); }}>{label}</a>)}
+      </nav>
+
+      <Changes ideas={ideas} title={title} IdeaLink={IdeaLink} />
 
       <Attention findings={findings} ideas={ideas} title={title} IdeaLink={IdeaLink} />
 
       <section>
-        <h2>Results by task</h2>
+        <h2 id="results">Results by task</h2>
         <p className="sub">For each {L.sets.replace(/s$/, "")}: the {L.published.toLowerCase()} score, our baseline, our best and the idea behind it.
           Δ is our best minus our baseline.</p>
         <div className="cards">
@@ -92,7 +105,7 @@ function Body({ data, tasks, stages, L, IdeaLink }) {
       </section>
 
       <section>
-        <h2>Pipeline</h2>
+        <h2 id="pipeline">Pipeline</h2>
         <p className="sub">Every idea by stage, across all tasks. The bar is how much of its task it has been tested on.</p>
         <div className="board">
           {columns.map(([stage, list]) => (
@@ -117,7 +130,7 @@ function Body({ data, tasks, stages, L, IdeaLink }) {
 
       <div className="two">
         <section>
-          <h2>Next steps</h2>
+          <h2 id="next">Next steps</h2>
           {next.length ? (
             <ul className="list">
               {next.map(i => <li key={i.task + i.id}><IdeaLink idea={i} /> <span className="small">{title(i.task)}</span><p><Gloss>{i.next}</Gloss></p></li>)}
@@ -125,7 +138,7 @@ function Body({ data, tasks, stages, L, IdeaLink }) {
           ) : <p className="sub">No idea has a next step yet. Add <code>"next"</code> to an idea in its <code>ideas.json</code>.</p>}
         </section>
         <section>
-          <h2>Activity</h2>
+          <h2 id="activity">Activity</h2>
           <p className="sub">Newest first, by each idea's date.</p>
           <table className="activity">
             <tbody>
@@ -151,7 +164,7 @@ function Lessons({ ideas, title, IdeaLink }) {
   const sorted = [...ideas].sort((a, b) => b.date.localeCompare(a.date));
   return (
     <section>
-      <h2>What we learned <span className="small">{ideas.length} negative results</span></h2>
+      <h2 id="lessons">What we learned <span className="small">{ideas.length} negative results</span></h2>
       <p className="sub">Ideas that did not work, with the verdict written for each. Check here before trying something similar.</p>
       <div className="lessons">
         {(open ? sorted : sorted.slice(0, 4)).map(i => (
@@ -170,14 +183,14 @@ function Lessons({ ideas, title, IdeaLink }) {
 function Attention({ findings, ideas, title, IdeaLink }) {
   const [all, setAll] = useState(false);
   if (!findings.length) return (
-    <section><h2>Needs attention</h2><p className="sub">Nothing: no stale plans, missing files or outdated summaries.</p></section>
+    <section><h2 id="attention">Needs attention</h2><p className="sub">Nothing: no stale plans, missing files or outdated summaries.</p></section>
   );
   const sorted = [...findings].sort((a, b) => (a.level === b.level ? 0 : a.level === "warn" ? -1 : 1));
   const shown = all ? sorted : sorted.slice(0, 6);
   const ideaOf = f => ideas.find(i => i.task === f.task && i.id === f.idea);
   return (
     <section>
-      <h2>Needs attention <span className="badge">{findings.length}</span></h2>
+      <h2 id="attention">Needs attention <span className="badge">{findings.length}</span></h2>
       <p className="sub">Checks run on the data each time the page loads: stale plans, files that no longer exist, results the
         task summary does not show yet.</p>
       <ul className="attention">

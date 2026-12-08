@@ -27,6 +27,8 @@
   "date": "2026-12-07",
   "summary": "Two steps. First the base Qwen2-VL-2B (Reason-RFT itself solved instead of listing in the smoke test) lists everything written or marked in the diagram: point names, given lengths and angles, expressions such as (3y - 11)°, which numbers are angle names rather than values, and marked relations (parallel, perpendicular, equal sides, tangent). Then Reason-RFT solves the question using that list. Per question: 5 plain answers at T=0.7; one transcription and answer at T=0.1; 5 transcriptions and answers at T=0.7. Four ways of combining (transcribe then solve at T=0.1; vote of 5; vote of 5 where a multiple-choice reply whose reasoning ends on no option counts half; vote of 10 with the plain answers); the choose half picks one. Go-on rule, fixed in advance: it scores higher than both the single answer and the plain vote of 5 on the score half (sign test reported).",
   "experiments": [],
+  "criterion": "The chosen method beats both the single answer and the plain vote of 5 on the score half of the pilot.",
+  "outcome": "pending",
   "final": "Not run. Analysis of the saved replies (2026-12-07) suggests little room: questions whose text already states the numbers score only 37.3 (2B) vs 33.6 for diagram-only questions, so a perfect list of the numbers would add little. Superseded by Theorem cards.",
   "code": ["transcribe.ipynb", "transcribe/"],
   "results": []
@@ -47,6 +49,8 @@
    ["All 200 q: theorem cards", 35.5, 35, "plain answer", "+20 / −19", "1.0", null],
    ["106 q with a card", 35.85, 34.91, "plain answer", "", "", null]
   ],
+  "criterion": "Cards beat the plain answer by at least 3 points on all 200 pilot questions.",
+  "outcome": "not met",
   "final": "Negative (pilot, 2026-12-07): cards 35.5 vs plain 35.0 on all 200 (+20 −19, p 1.0); 35.85 vs 34.91 on the 106 questions with a card. Rule fixed in advance (>= 3 points): stop. The cards neither help nor hurt; the 2B model does not use textbook facts given in the prompt. Results in assist/assist_out/. Data notes from the analysis: the authors' Geometry3K-train-3794-cot.json contains all 800 test questions with solutions (2847 of 3794 items reuse a test image), so it must never be used for retrieval; the model's own training file is clean apart from 64 test items whose image also appears in training (scores there 35.9 vs 35.1, no inflation); only 214 of the 800 test items come from the official Geometry3K test split.",
   "code": ["assist.ipynb", "assist/cards.py"],
   "results": ["assist/assist_out/"]
@@ -88,6 +92,8 @@
    ["Ceiling: one of the 8 answers is right, 200 q", 76.5, null, "", "", "", null],
    ["PRM separation within questions (AUC, lowest step)", 0.62, null, "", "", "", null]
   ],
+  "criterion": "The PRM pick chosen on the pilot beats the vote of 8 on the other 600 questions of 2B DS (sign test).",
+  "outcome": "not met",
   "final": "Not confirmed on the test split (2026-12-07): on the other 600 questions the PRM pick (product, chosen on the pilot) scores 40.3 vs the vote of 8 39.0 (+62 −54, p 0.52); the rule fixed in advance (higher and p < 0.05) is not met. It still beats the single answer (40.3 vs 35.8, +94 −67, p 0.040), about as much as the vote does. The pilot gain (48 vs 37 on the score half) did not repeat: the PRM separates right from wrong answers only weakly (AUC 0.59). The mean-step variant scored 42.0 on the test, but it was not the one chosen. Still the best Structure Perception number we have, but no better than voting. Pilot: score half 48.0 vs 37.0 vs 35.0; all 200 48.0 vs 43.0 vs 35.0. In-domain (SP-2B-RFT-ID, GeoMath, all 820, method fixed in advance, run 2026-12-07 on Kaggle, about 1 h): PRM pick 52.07 vs vote of 8 52.2 (+60 −61, p 1.0), not confirmed; both beat the single answer 48.8 (PRM +93 −66, p 0.039; vote +81 −53, p 0.019). 7B DS (SP-7B-RFT-DS, all 800, method fixed in advance, 2026-12-08, about 2.3 h on Kaggle): PRM pick 57.12 vs vote of 8 55.62 (+61 −49, p 0.29), not confirmed; both beat the single answer 49.4 (PRM +122 −60; vote +103 −53, p 0.0001). Results in assist/assist_out/ (report_pilot.json, report_test.json, report_SP-2B-RFT-ID_all.json, report_SP-7B-RFT-DS_all.json).",
   "next": "Run SP-7B-RFT-ID with the frozen product method (assist.ipynb, set RUN).",
   "code": ["assist.ipynb", "assist/prm.py"],

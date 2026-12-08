@@ -198,3 +198,17 @@ table.exp { border-collapse:collapse; width:100%; margin-top:4px; font-variant-n
   .keys { bottom:56px; right:14px; padding:12px 16px; font-size:13px; }
   .keys b { display:block; margin-bottom:6px; } .keys td { padding:3px 12px 3px 0; }
   kbd { font:12px Consolas, monospace; border:1px solid var(--line); border-bottom-width:2px; border-radius:4px; padding:0 5px; background:var(--bg); }
+  /* overview: section links and changes since the last visit */
+  .toc { position:sticky; top:-18px; z-index:2; background:var(--bg); padding:10px 0 8px; margin-top:14px; border-bottom:1px solid var(--line); }
+  #overview .toc a { border:0; padding:2px 8px; color:var(--muted); }
+  #overview .toc a:hover { color:var(--text); }
+  #overview h2[id] { scroll-margin-top:56px; }
+  .changes { list-style:none; padding:0; margin:0; display:grid; grid-template-columns:repeat(auto-fill, minmax(360px, 1fr)); gap:6px 16px; font-size:13px; }
+  .changes li { border-bottom:1px solid var(--line); padding:4px 0; display:flex; gap:8px; align-items:baseline; flex-wrap:wrap; }
+  .changes .what { margin-left:auto; color:var(--text); font-weight:600; }
+  /* success rule */
+  .criterion { margin-top:12px; border:1px solid var(--line); border-left:4px solid var(--idea); border-radius:8px; padding:8px 12px; }
+  .criterion span { font-size:11px; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); font-weight:600; }
+  .criterion p { margin:2px 0 4px !important; } .criterion strong { font-size:13px; color:var(--idea); }
+  .criterion.met { border-left-color:var(--pro); } .criterion.met strong { color:var(--pro); }
+  .criterion.not-met { border-left-color:var(--unp); } .criterion.not-met strong { color:var(--unp); }
