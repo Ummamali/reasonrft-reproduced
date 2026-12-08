@@ -5,6 +5,7 @@ import { Viewport } from "../viewport.js";
 import Canvas, { Edge, Node } from "./Canvas.jsx";
 import EdgeTip from "./EdgeTip.jsx";
 import Header, { matchesFilter } from "./Header.jsx";
+import { ancestors } from "../lineage.js";
 import SidePanel from "./SidePanel.jsx";
 import { useLabels } from "../labels.js";
 
@@ -23,6 +24,7 @@ export default function TaskPage({ tasks, task, ideas, onNavigate, leaving, fade
   const linked = useRef(location.hash.match(/^#idea=(.+)$/)?.[1]);
   const [view, setView] = useState(() => (location.hash === "#tree" ? "tree" : "idea"));  // the view drawn
   const [filter, setFilter] = useState({ q: "", verdicts: new Set(), tag: "" });
+  const [showPath, setShowPath] = useState(false);  // highlight the ideas that led to the best one
   const [pressed, setPressed] = useState(view);  // the view chosen (ahead of `view` while fading)
   const [hidden, setHidden] = useState(false);
   const [sel, setSel] = useState(null);  // selected node of the current layout
@@ -37,7 +39,12 @@ export default function TaskPage({ tasks, task, ideas, onNavigate, leaving, fade
   const layout = view === "tree" ? treeView : ideaView;
 
   useEffect(() => { document.title = `${task.title} · ${projectTitle}`; }, [task.title, projectTitle]);
-  const matching = useMemo(() => new Set(ideas.filter(i => matchesFilter(i, filter)).map(i => i.id)), [ideas, filter]);
+  const bestId = ideas.find(i => i.best)?.id;
+  const onPath = useMemo(() => (showPath && bestId ? ancestors(ideas, bestId) : null), [ideas, bestId, showPath]);
+  const matching = useMemo(() => new Set(ideas.filter(i => matchesFilter(i, filter) && (!onPath || onPath.has(i.id))).map(i => i.id)),
+    [ideas, filter, onPath]);
+  // with an idea open, its ancestry stays visible and its arrows are drawn strong
+  const lineage = useMemo(() => (sel?.idea ? ancestors(ideas, sel.key) : new Set()), [ideas, sel]);
 
   // open the idea named in the address once, then keep the address in step with what is shown
   useEffect(() => {
@@ -111,17 +118,20 @@ export default function TaskPage({ tasks, task, ideas, onNavigate, leaving, fade
           onBackground={close} onPanStart={() => setTip(null)}>
           {layout.edges.map(e => tree
             ? <Edge key={e.key} d={e.d} />
-            : <Edge key={e.key} d={e.d} on={tip?.edge === e} dim={!matching.has(e.to.key) || !matching.has(e.from.key)}
+            : <Edge key={e.key} d={e.d} on={tip?.edge === e || (lineage.has(e.to.key) && lineage.has(e.from.key))}
+                path={!!onPath && onPath.has(e.to.key) && onPath.has(e.from.key)}
+                dim={!matching.has(e.to.key) || !matching.has(e.from.key)}
                 onHover={(x, y) => setTip(x == null ? null : { edge: e, x, y })} />)}
           {layout.nodes.map(n => (
             <Node key={n.key} n={n} ref={el => { nodeEls.current[n.key] = el; }} selected={sel?.key === n.key}
-              dim={!tree && !matching.has(n.key)}
+              dim={!tree && !matching.has(n.key)} lineage={!tree && lineage.has(n.key)}
               onOpen={fromKey => (fromKey ? setSel(n) : open(n))} />
           ))}
         </Canvas>
       </div>
       <Header ref={topRef} tasks={tasks} task={task} ideas={ideas} view={view} pressed={pressed}
-        onView={switchTo} onNavigate={onNavigate} filter={filter} onFilter={setFilter} matches={matching.size} />
+        onView={switchTo} onNavigate={onNavigate} filter={filter} onFilter={setFilter} matches={matching.size}
+        showPath={showPath} onShowPath={bestId ? setShowPath : null} />
       <div className="panel zoom">
         <button title="Zoom in" aria-label="Zoom in" onClick={() => vp.current.zoomMiddle(1 / 1.25)}>+</button>
         <span>{zoomPct}%</span>

@@ -9,6 +9,7 @@ Every endpoint is GET; nothing can be changed through the web app. The data fold
     GET /api/tasks/{task}/ideas          the task's ideas, in drawing order
     GET /api/tasks/{task}/ideas/{idea}   one idea
     GET /api/ideas                       every idea of every task, each with its task id
+    GET /api/attention                   what needs attention: stale plans, missing paths, outdated summaries
     GET /api/report.md                   the whole project as a Markdown report
     GET /api/tasks/{task}/report.md      one task as a Markdown report
 """
@@ -21,13 +22,16 @@ from fastapi import APIRouter, FastAPI, HTTPException
 from fastapi.responses import FileResponse, PlainTextResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 
-from models import Error, Idea, IdeaInTask, Project, Task, TaskSummary
+from models import Error, Finding, Idea, IdeaInTask, Project, Task, TaskSummary
 from report import project_report, task_report
+import attention
 from store import NotFound, Store
 
 HERE = Path(__file__).resolve().parent
 DATA = Path(os.environ.get("IDEAS_DATA", HERE.parent / "data"))
 DIST = Path(os.environ.get("IDEAS_DIST", HERE.parent / "frontend" / "dist"))
+# the research project's folder: code and results paths in the data are relative to it
+ROOT = Path(os.environ.get("IDEAS_ROOT", HERE.parent.parent))
 store = Store(DATA)
 # The Windows registry can map .js to text/plain, and browsers refuse to run a module script served as that.
 for ext, kind in ((".js", "text/javascript"), (".css", "text/css"), (".svg", "image/svg+xml"), (".png", "image/png"),
@@ -58,6 +62,12 @@ def project_dict():
          summary="List every idea of every task")
 def list_all_ideas():
     return [{**i, "task": t} for t in store.task_ids() for i in store.ideas(t)]
+
+
+@api.get("/attention", response_model=list[Finding], summary="What needs attention")
+def get_attention():
+    tasks = [(t, store.task(t), store.ideas(t)) for t in store.task_ids()]
+    return attention.find(project_dict(), tasks, ROOT)
 
 
 MD = {"content": {"text/markdown": {}}, "description": "A Markdown report"}

@@ -44,9 +44,9 @@ export default function Canvas({ svgRef, vp, focus, hidden, label, onBackground,
 }
 
 // An arrow. With onHover it gets a wide invisible path so the thin line is easy to hover.
-export function Edge({ d, on, dim, onHover }) {
+export function Edge({ d, on, dim, path, onHover }) {
   return (
-    <g className={"edgeg" + (dim ? " dim" : "")}
+    <g className={"edgeg" + (dim ? " dim" : "") + (path ? " path" : "") + (on ? " lin" : "")}
       onMouseEnter={onHover && (e => onHover(e.clientX, e.clientY))}
       onMouseMove={onHover && (e => onHover(e.clientX, e.clientY))}
       onMouseLeave={onHover && (() => onHover(null))}>
@@ -57,12 +57,12 @@ export function Edge({ d, on, dim, onHover }) {
 }
 
 // A node of either view: an idea (n.idea set) or a task tree node (n.meta set).
-export const Node = forwardRef(function Node({ n, selected, dim, onOpen }, ref) {
+export const Node = forwardRef(function Node({ n, selected, dim, lineage, onOpen }, ref) {
   const v = n.idea?.verdict ?? "base", best = !!n.idea?.best;
   const meta = n.idea ? `${LABEL[v]} · ${n.idea.date}` : n.meta;
   const two = n.lines.length > 1;
   return (
-    <g ref={ref} className={"node" + (selected ? " sel" : "") + (dim ? " dim" : "")} tabIndex={0} role="button"
+    <g ref={ref} className={"node" + (selected ? " sel" : "") + (dim ? " dim" : "") + (lineage ? " lin" : "")} tabIndex={0} role="button"
       aria-label={n.idea ? `${n.title}, ${LABEL[v]}` : `${n.title}, ${n.meta}`}
       onClick={() => onOpen(false)}
       onKeyDown={e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onOpen(true); } }}>

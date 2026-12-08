@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { getAttention } from "../api.js";
 import { LABEL, signed, totalOf } from "../constants.js";
 import { useLabels } from "../labels.js";
 
@@ -20,6 +21,7 @@ export function IdeaDetails({ idea, task }) {
         {(idea.tags || []).map(t => <span key={t} className="tag">{t}</span>)}
         <CopyLink />
       </div>
+      <IdeaFindings task={task.id} idea={idea.id} />
       <b>Tested so far</b>
       <div className="pbar">
         <div className="pfill" style={{ width: Math.max(idea.tested > 0 ? 1 : 0, share) + "%", background: `var(--${v})` }} />
@@ -39,6 +41,18 @@ export function IdeaDetails({ idea, task }) {
       <PathList heading="Saved results" paths={idea.results} none="No results saved in the project." />
     </>
   );
+}
+
+// what the checks found about this idea, if anything
+function IdeaFindings({ task, idea }) {
+  const [list, setList] = useState([]);
+  useEffect(() => {
+    let live = true;
+    getAttention().then(all => { if (live) setList(all.filter(f => f.task === task && f.idea === idea)); }, () => {});
+    return () => { live = false; };
+  }, [task, idea]);
+  if (!list.length) return null;
+  return <ul className="findings">{list.map((f, k) => <li key={k} className={f.level}>{f.message}</li>)}</ul>;
 }
 
 // copies the address of the open idea (#idea=<id>), so it can be shared or put in notes

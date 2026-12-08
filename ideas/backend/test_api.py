@@ -104,6 +104,21 @@ class Api(unittest.TestCase):
         self.assertTrue(r.text.startswith(f"# {title}"))
         self.assertEqual(client.get("/api/tasks/no-such-task/report.md").status_code, 404)
 
+    def test_attention(self):
+        import attention
+        from datetime import date
+        project = client.get("/api/project").json()
+        task = {"total": 100, "about": {"achieved": [{"rows": [["m", 1.0, 2.0, None, ""]]}]}}
+        idea = lambda **k: {"id": "x", "title": "X", "verdict": "idea", "stage": project["stages"][0], "date": "2027-01-01",
+                            "tested": 0, "code": [], "results": [], **k}
+        kinds = lambda ideas: {f["kind"] for f in attention.find(project, [("t", task, ideas)], DATA, date(2027, 3, 1))}
+        self.assertIn("stale", kinds([idea()]))
+        self.assertNotIn("stale", kinds([idea(date="2027-02-25")]))
+        self.assertIn("missing-path", kinds([idea(code=["no/such/file.py"])]))
+        self.assertNotIn("missing-path", kinds([idea(code=["tasks.json", "*/task.json"])]))
+        self.assertIn("summary-behind", kinds([idea(verdict="pro", best=True, tested=5, stage="Done")]))
+        self.assertEqual(client.get("/api/attention").status_code, 200)
+
     def test_not_found(self):
         for url in ("/api/tasks/no-such-task", "/api/tasks/no-such-task/ideas", f"/api/tasks/{FIRST}/ideas/no-such-idea",
                     "/api/nope"):

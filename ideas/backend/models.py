@@ -110,5 +110,13 @@ class IdeaInTask(Idea):
     task: str = Field(description="Id of the task the idea belongs to")
 
 
+class Finding(BaseModel):
+    kind: str = Field(description="stale, missing-path, summary-behind, no-best, no-next, unknown-stage, verdict-without-test")
+    level: Literal["warn", "info"]
+    task: str
+    idea: Optional[str] = None
+    message: str
+
+
 class Error(BaseModel):
     detail: str

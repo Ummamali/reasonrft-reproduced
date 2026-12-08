@@ -5,7 +5,7 @@ import Nav from "./Nav.jsx";
 
 // Top-left panel: page tabs, title, view switch, search and filters, legend.
 // filter: { q, verdicts (Set; empty = all), tag ("" = all) }; matches: number of ideas passing it.
-const Header = forwardRef(function Header({ tasks, task, ideas, view, pressed, onView, onNavigate, filter, onFilter, matches }, ref) {
+const Header = forwardRef(function Header({ tasks, task, ideas, view, pressed, onView, onNavigate, filter, onFilter, matches, showPath, onShowPath }, ref) {
   const L = useLabels();
   const tree = view === "tree";
   const present = new Set(ideas.map(n => n.verdict));
@@ -42,6 +42,10 @@ const Header = forwardRef(function Header({ tasks, task, ideas, view, pressed, o
                 <option value="">All tags</option>
                 {tags.map(t => <option key={t}>{t}</option>)}
               </select>
+            )}
+            {onShowPath && (
+              <button className="chipf" aria-pressed={showPath} onClick={() => onShowPath(!showPath)}
+                title="Show only the ideas that led to the best one">★ Path to best</button>
             )}
             {active && <span className="count">{matches} of {ideas.length}
               <button className="link" onClick={() => onFilter({ q: "", verdicts: new Set(), tag: "" })}>clear</button></span>}

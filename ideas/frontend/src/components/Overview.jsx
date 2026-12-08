@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
-import { getAllIdeas, getTask } from "../api.js";
+import { getAllIdeas, getAttention, getTask } from "../api.js";
 import { LABEL, LEGEND, signed, totalOf } from "../constants.js";
 import { useLabels } from "../labels.js";
 import Nav, { OVERVIEW } from "./Nav.jsx";
+import { chain } from "../lineage.js";
 
 const num = v => (v == null ? "—" : v.toFixed(1));
 const VERDICTS = LEGEND.map(([v]) => v);
@@ -14,8 +15,8 @@ export default function Overview({ project, tasks, onNavigate }) {
   const [error, setError] = useState(null);
   useEffect(() => {
     document.title = `Overview · ${project.title}`;
-    Promise.all([getAllIdeas(), Promise.all(tasks.map(t => getTask(t.id)))])
-      .then(([ideas, full]) => setData({ ideas, byTask: Object.fromEntries(full.map(t => [t.id, t])) }), setError);
+    Promise.all([getAllIdeas(), Promise.all(tasks.map(t => getTask(t.id))), getAttention()])
+      .then(([ideas, full, findings]) => setData({ ideas, findings, byTask: Object.fromEntries(full.map(t => [t.id, t])) }), setError);
   }, [tasks, project.title]);
 
   // a link to one idea, opened in its task's graph
@@ -47,7 +48,7 @@ export default function Overview({ project, tasks, onNavigate }) {
 }
 
 function Body({ data, tasks, stages, L, IdeaLink }) {
-  const { ideas, byTask } = data;
+  const { ideas, byTask, findings } = data;
   const title = id => byTask[id]?.title ?? id;
   const work = ideas.filter(i => i.verdict !== "base");
   const count = v => ideas.filter(i => i.verdict === v).length;
@@ -67,6 +68,8 @@ function Body({ data, tasks, stages, L, IdeaLink }) {
         {VERDICTS.filter(v => v !== "base").map(v => <Stat key={v} n={count(v)} label={LABEL[v].toLowerCase()} v={v} />)}
         <Stat n={tested.toLocaleString()} label={`${L.unit} tested`} />
       </section>
+
+      <Attention findings={findings} ideas={ideas} title={title} IdeaLink={IdeaLink} />
 
       <section>
         <h2>Results by task</h2>
@@ -128,8 +131,54 @@ function Body({ data, tasks, stages, L, IdeaLink }) {
   );
 }
 
+// warnings first; info items are folded away when there are many
+function Attention({ findings, ideas, title, IdeaLink }) {
+  const [all, setAll] = useState(false);
+  if (!findings.length) return (
+    <section><h2>Needs attention</h2><p className="sub">Nothing: no stale plans, missing files or outdated summaries.</p></section>
+  );
+  const sorted = [...findings].sort((a, b) => (a.level === b.level ? 0 : a.level === "warn" ? -1 : 1));
+  const shown = all ? sorted : sorted.slice(0, 6);
+  const ideaOf = f => ideas.find(i => i.task === f.task && i.id === f.idea);
+  return (
+    <section>
+      <h2>Needs attention <span className="badge">{findings.length}</span></h2>
+      <p className="sub">Checks run on the data each time the page loads: stale plans, files that no longer exist, results the
+        task summary does not show yet.</p>
+      <ul className="attention">
+        {shown.map((f, k) => {
+          const idea = ideaOf(f);
+          return (
+            <li key={k} className={f.level}>
+              <span className="lvl">{f.level === "warn" ? "!" : "i"}</span>
+              <span>{idea ? <IdeaLink idea={idea} /> : <b>{title(f.task)}</b>}
+                {idea && <span className="small"> · {title(f.task)}</span>}: {f.message}</span>
+            </li>
+          );
+        })}
+      </ul>
+      {sorted.length > 6 && <button className="link" onClick={() => setAll(!all)}>{all ? "Show fewer" : `Show all ${sorted.length}`}</button>}
+    </section>
+  );
+}
+
 function Stat({ n, label, v }) {
   return <div className="stat" style={v ? { borderTopColor: `var(--${v})` } : undefined}><b>{n}</b>{label}</div>;
+}
+
+// how the project got to the best idea: each step with the reason on its arrow
+function Story({ steps, IdeaLink }) {
+  if (steps.length < 2) return null;
+  return (
+    <ol className="story" aria-label="Path to the best idea">
+      {steps.map((s, k) => (
+        <li key={s.id}>
+          {k > 0 && <span className="why" title={s.edgeWhy || ""}>{s.edge || "led to"} →</span>}
+          <span className={"step v-" + s.verdict}><IdeaLink idea={s} /></span>
+        </li>
+      ))}
+    </ol>
+  );
 }
 
 // one task: its best idea, and a row per set and model with the published, baseline and best scores
@@ -141,6 +190,7 @@ function TaskCard({ task, ideas, L, IdeaLink }) {
     <div className="tcard">
       <h3>{task.title}</h3>
       <p className="small">{ideas.length} ideas · best so far: {best ? <IdeaLink idea={best} /> : "none marked"}</p>
+      {best && <Story steps={chain(ideas, best.id)} IdeaLink={IdeaLink} />}
       <table>
         <thead><tr><th></th><th>{L.model}</th><th>{L.published}</th><th>{L.reproduced}</th><th>{L.best}</th><th>Δ</th></tr></thead>
         <tbody>

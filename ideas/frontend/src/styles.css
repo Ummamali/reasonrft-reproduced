@@ -159,3 +159,19 @@ table.exp { border-collapse:collapse; width:100%; margin-top:4px; font-variant-n
   .list p { margin:4px 0 0; }
   table.activity { width:100%; border-collapse:collapse; font-size:13px; }
   .activity td { padding:5px 6px; border-bottom:1px solid var(--line); vertical-align:top; } .activity .date { color:var(--muted); white-space:nowrap; font-variant-numeric:tabular-nums; }
+  /* needs attention */
+  .badge { font-size:12px; background:var(--unp-bg); color:var(--unp); border-radius:99px; padding:0 8px; vertical-align:2px; }
+  .attention { list-style:none; padding:0; margin:0 0 6px; display:grid; gap:6px; }
+  .attention li { display:flex; gap:10px; align-items:baseline; background:var(--card); border:1px solid var(--line); border-radius:8px; padding:7px 12px; font-size:13px; }
+  .attention .lvl { flex:none; width:18px; height:18px; border-radius:50%; text-align:center; font-weight:700; font-size:12px; line-height:18px; }
+  .attention .warn .lvl { background:var(--neu-bg); color:var(--neu); } .attention .info .lvl { background:var(--idea-bg); color:var(--idea); }
+  .findings { list-style:none; padding:0 !important; margin:10px 0 0 !important; }
+  .findings li { padding:5px 10px; border-radius:6px; margin-bottom:4px; font-size:12.5px; }
+  .findings .warn { background:var(--neu-bg); color:var(--neu); } .findings .info { background:var(--idea-bg); color:var(--idea); }
+  /* lineage and path to best */
+  svg.focus .node.lin:not(.sel) { opacity:.85; } svg.focus .edgeg.lin { opacity:1; }
+  .edgeg.path .edge { stroke:var(--best); stroke-width:3; }
+  .story { list-style:none; padding:0; margin:0 0 10px; display:flex; flex-wrap:wrap; gap:4px 6px; align-items:center; font-size:12px; }
+  .story li { display:flex; gap:6px; align-items:center; }
+  .story .why { color:var(--muted); font-style:italic; }
+  .story .step { border-radius:99px; padding:1px 9px; } .story .step a { color:inherit !important; text-decoration:none; font-weight:600; }
