@@ -1,0 +1,16 @@
+{
+  "title": "Reason-RFT ideas",
+  "description": "Inference-time ideas on the released Reason-RFT models (NeurIPS 2025).",
+  "labels": {
+    "unit": "questions",
+    "sets": "test sets",
+    "types": "question types",
+    "model": "Model",
+    "published": "Paper",
+    "reproduced": "Reproduced",
+    "best": "Our best",
+    "baseline": "Paper vs our reproduction",
+    "input": "Input to the model",
+    "output": "Expected output"
+  }
+}

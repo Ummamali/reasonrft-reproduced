@@ -45,11 +45,11 @@ export function ideaLayout(ideas) {
 
 // Task tree: the task at the top, one child per test set in a row below it, and each set's question types stacked
 // under it (a row of all of them would be too wide to read). i is the test set (-1 the task), j the question type.
-export function treeLayout(task) {
+export function treeLayout(task, setsLabel) {
   const sets = task.about.sets, groups = task.about.groups || [];
   const most = Math.max(0, ...groups.map(g => g.length));
   const node = (key, x, y, title, meta, i, j) => ({ key, x, y, title, meta, i, j, lines: titleLines(title) });
-  const root = node("root", PAD + (sets.length - 1) * COL / 2, PAD, task.title, sets.length + " test sets", -1);
+  const root = node("root", PAD + (sets.length - 1) * COL / 2, PAD, task.title, sets.length + " " + setsLabel, -1);
   const leaves = sets.map(([split, dataset, size], i) => node("set" + i, PAD + i * COL, PAD + DROP, split, dataset + " · " + size, i));
   const edges = leaves.map(n => ({ key: "root>" + n.key, d: `M${root.x + W / 2} ${root.y + H} L${n.x + W / 2} ${n.y - 2}` }));
   const types = leaves.flatMap(p => (groups[p.i] || []).map((t, j) => {

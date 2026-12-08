@@ -1,7 +1,8 @@
 {
  "id": "spatial_transformation",
  "title": "Spatial Transformation",
- "runs": 6,
+ "total": 6000,
+ "size": "6 runs × 1,000 questions",
  "about": {
   "line": "Given a starting scene, a final scene and the list of starting objects, name the steps that turn one into the other.",
   "examples": [

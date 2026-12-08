@@ -1,7 +1,8 @@
 {
  "id": "visual_counting",
  "title": "Visual Counting",
- "runs": 4,
+ "total": 4000,
+ "size": "4 runs × 1,000 questions",
  "about": {
   "line": "Given an image and a question that adds or removes objects, say how many objects are left.",
   "examples": [

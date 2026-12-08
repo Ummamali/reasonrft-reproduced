@@ -1,8 +1,10 @@
 import { forwardRef } from "react";
-import { LEGEND } from "../constants.js";
+import { LEGEND, totalOf } from "../constants.js";
+import { useLabels } from "../labels.js";
 
 // Top-left panel: task tabs, title, view switch, help line and legend.
 const Header = forwardRef(function Header({ tasks, task, ideas, view, pressed, onView, onNavigate }, ref) {
+  const L = useLabels();
   const tree = view === "tree";
   const present = new Set(ideas.map(n => n.verdict));
   const go = (e, id) => {
@@ -23,7 +25,7 @@ const Header = forwardRef(function Header({ tasks, task, ideas, view, pressed, o
         <button aria-pressed={pressed === "tree"} onClick={() => onView("tree")}>Task tree</button>
       </div>
       {tree ? (
-        <p className="sub">The task, its test sets and their question types. Click a node for its details.</p>
+        <p className="sub">The task, its {L.sets} and their {L.types}. Click a node for its details.</p>
       ) : (
         <>
           <p className="sub">Arrow = parent idea to the idea that grew out of it. Click a node for its details, hover an arrow for
@@ -35,8 +37,8 @@ const Header = forwardRef(function Header({ tasks, task, ideas, view, pressed, o
             {ideas.some(n => n.best) && (
               <span><i style={{ color: "var(--best)", background: "transparent", borderStyle: "dashed" }} />★ Best so far</span>
             )}
-            <span>The bar in a node's details shows how much of the benchmark
-              ({task.size || task.runs + " runs × 1000 questions"}) it has been tested on.</span>
+            <span>The bar in a node's details shows how much of the task
+              ({task.size || totalOf(task).toLocaleString() + " " + L.unit}) it has been tested on.</span>
           </div>
         </>
       )}

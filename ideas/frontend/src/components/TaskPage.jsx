@@ -6,10 +6,12 @@ import Canvas, { Edge, Node } from "./Canvas.jsx";
 import EdgeTip from "./EdgeTip.jsx";
 import Header from "./Header.jsx";
 import SidePanel from "./SidePanel.jsx";
+import { useLabels } from "../labels.js";
 
 // One task: the idea graph or the task tree on a zoomable canvas, a header, and a details panel.
 // leaving: another task is loading, so fade out (and close the details); fadeIn: start hidden and fade in.
-export default function TaskPage({ tasks, task, ideas, onNavigate, leaving, fadeIn }) {
+export default function TaskPage({ tasks, task, ideas, onNavigate, leaving, fadeIn, projectTitle }) {
+  const L = useLabels();
   const [entering, setEntering] = useState(fadeIn);
   useEffect(() => {
     if (!entering) return;
@@ -28,10 +30,10 @@ export default function TaskPage({ tasks, task, ideas, onNavigate, leaving, fade
   vp.current ??= new Viewport(setZoomPct);
 
   const ideaView = useMemo(() => ideaLayout(ideas), [ideas]);
-  const treeView = useMemo(() => treeLayout(task), [task]);
+  const treeView = useMemo(() => treeLayout(task, L.sets), [task, L.sets]);
   const layout = view === "tree" ? treeView : ideaView;
 
-  useEffect(() => { document.title = task.title + ": idea graph"; }, [task.title]);
+  useEffect(() => { document.title = `${task.title} · ${projectTitle}`; }, [task.title, projectTitle]);
   useEffect(() => { history.replaceState(null, "", view === "tree" ? "#tree" : location.pathname + location.search); }, [view]);
 
   // fit the view whenever it changes (also once the header has its final height) and on resize
@@ -89,7 +91,7 @@ export default function TaskPage({ tasks, task, ideas, onNavigate, leaving, fade
     <>
       <div id="wrap">
         <Canvas svgRef={svgRef} vp={vp.current} focus={!!sel} hidden={hidden || leaving || entering}
-          label={tree ? `Test sets of ${task.title}` : `Graph of ideas tried on ${task.title}`}
+          label={tree ? `${L.sets} of ${task.title}` : `Graph of ideas tried on ${task.title}`}
           onBackground={close} onPanStart={() => setTip(null)}>
           {layout.edges.map(e => tree
             ? <Edge key={e.key} d={e.d} />

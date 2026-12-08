@@ -1,10 +1,11 @@
 """Idea tracker backend: a read-only REST API over ../data, and the built React frontend (../frontend/dist).
 
 Run:   python ideas/backend/app.py            then open http://127.0.0.1:8000   (API docs: /api/docs)
-Every endpoint is GET; nothing can be changed through the web app.
+Every endpoint is GET; nothing can be changed through the web app. The data folder is ../data, or IDEAS_DATA.
 
+    GET /api/project                     project title and the interface's wording
     GET /api/tasks                       tasks in tab order
-    GET /api/tasks/{task}                one task: title, benchmark size, about (examples, test sets, scores)
+    GET /api/tasks/{task}                one task: title, size, about (examples, sets, scores)
     GET /api/tasks/{task}/ideas          the task's ideas, in drawing order
     GET /api/tasks/{task}/ideas/{idea}   one idea
 """
@@ -17,7 +18,7 @@ from fastapi import APIRouter, FastAPI, HTTPException
 from fastapi.responses import FileResponse, PlainTextResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 
-from models import Error, Idea, Task, TaskSummary
+from models import Error, Idea, Project, Task, TaskSummary
 from store import NotFound, Store
 
 HERE = Path(__file__).resolve().parent
@@ -38,6 +39,11 @@ def found(fn, *args):
 
 
 api = APIRouter(prefix="/api", tags=["ideas"], responses={404: {"model": Error}})
+
+
+@api.get("/project", response_model=Project, summary="Get the project title and interface wording")
+def get_project():
+    return Project.model_validate(store.project())
 
 
 @api.get("/tasks", response_model=list[TaskSummary], summary="List the tasks")
@@ -63,7 +69,7 @@ def get_idea(task_id: str, idea_id: str):
     return found(store.idea, task_id, idea_id)
 
 
-app = FastAPI(title="Idea tracker", version="2.0", description="Read-only API over the Reason-RFT idea tracker.",
+app = FastAPI(title="Idea tracker", version="2.0", description="Read-only API over a research project's tasks, ideas and results.",
               docs_url="/api/docs", redoc_url=None, openapi_url="/api/openapi.json")
 app.include_router(api)
 

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { getIdeas, getTask, getTasks } from "./api.js";
+import { getIdeas, getProject, getTask, getTasks } from "./api.js";
+import { Labels } from "./labels.js";
 import { reducedMotion } from "./constants.js";
 import TaskPage from "./components/TaskPage.jsx";
 
@@ -7,12 +8,13 @@ import TaskPage from "./components/TaskPage.jsx";
 const taskFromPath = () => decodeURIComponent(location.pathname.split("/").filter(Boolean)[0] || "");
 
 export default function App() {
+  const [project, setProject] = useState(null);
   const [tasks, setTasks] = useState(null);
   const [taskId, setTaskId] = useState(taskFromPath);
   const [page, setPage] = useState(null);  // { task, ideas } of the task being shown
   const [error, setError] = useState(null);
 
-  useEffect(() => { getTasks().then(setTasks, setError); }, []);
+  useEffect(() => { getProject().then(setProject, setError); getTasks().then(setTasks, setError); }, []);
   useEffect(() => {
     const back = () => setTaskId(taskFromPath());
     addEventListener("popstate", back);
@@ -55,7 +57,7 @@ export default function App() {
     </main>
   );
   // keep the previous task on screen until the next one has arrived
-  if (!tasks || !page) return null;
-  return <TaskPage key={page.task.id} tasks={tasks} task={page.task} ideas={page.ideas} onNavigate={navigate}
-    leaving={leaving} fadeIn={shown.current} />;
+  if (!project || !tasks || !page) return null;
+  return <Labels.Provider value={project.labels}><TaskPage key={page.task.id} tasks={tasks} task={page.task} ideas={page.ideas} onNavigate={navigate}
+    leaving={leaving} fadeIn={shown.current} projectTitle={project.title} /></Labels.Provider>;
 }

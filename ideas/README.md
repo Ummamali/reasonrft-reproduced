@@ -1,7 +1,10 @@
 # Idea tracker
 
-A read-only web app that shows the ideas tried on each Reason-RFT task: an idea graph (what grew out of what, verdicts,
-experiments) and a task tree (test sets, question types, scores). Python (FastAPI) REST backend, React (Vite) frontend.
+A read-only web app for any research project: for each task, an idea graph (what grew out of what, verdicts,
+experiments) and a task tree (sets, their types, examples, scores). Python (FastAPI) REST backend, React (Vite) frontend.
+The project's data is in `data/` (or the folder named by the `IDEAS_DATA` environment variable).
+
+AI agents: read [AGENTS.md](AGENTS.md) for how to record tasks, ideas and results.
 
 ## Setup (once)
 
@@ -34,8 +37,9 @@ backend/test_api.py     tests for the API and the data files: python ideas/backe
 frontend/src/           React app: App.jsx (routing, loading), components/, layout.js (node positions),
                         viewport.js (zoom and pan), styles.css
 frontend/public/assets/examples/   images used in the task tree
+data/project.json       optional: project title and the interface's wording
 data/tasks.json         task ids, in tab order
-data/<task>/task.json   the task: title, runs or total, about (examples, test sets, scores, question types)
+data/<task>/task.json   the task: title, total, about (examples, test sets, scores, question types)
 data/<task>/ideas.json  the ideas, in drawing order
 ```
 
@@ -45,6 +49,7 @@ Read-only: every endpoint is GET (other methods get 405).
 
 | Path | Returns |
 |---|---|
+| `/api/project` | project title and interface wording (defaults filled in) |
 | `/api/tasks` | tasks in tab order: `[{id, title, ideaCount, url}]` |
 | `/api/tasks/{task}` | the task (`task.json`) |
 | `/api/tasks/{task}/ideas` | the task's ideas (`ideas.json`) |
@@ -53,7 +58,7 @@ Read-only: every endpoint is GET (other methods get 405).
 ## Changing the data
 
 One node is one idea, for every model and run under study. Running an idea on another model or run (e.g. 7B after
-2B) is not a new idea: add its rows to the idea's experiments (labels start with the model, e.g. "7B DS-L, 1000 q"),
+2B) is not a new idea: add its rows to the idea's experiments (labels start with the model or run, e.g. "7B DS-L, 1000 q"),
 and update `tested`, `scope`, `final`, `code` and `results`. A new node is only for a changed method.
 
 Edit the JSON files. An idea has `id, title, verdict (pro|neu|unp|idea|base), parents, date, tested, stage, scope,

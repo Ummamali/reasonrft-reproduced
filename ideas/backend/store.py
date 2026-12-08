@@ -1,6 +1,7 @@
 """Read-only access to the idea tracker's JSON files.
 
 Layout of the data directory:
+    project.json          optional: project title and the interface's wording (labels)
     tasks.json            ordered list of task ids (the order of the navigation tabs)
     <task>/task.json      the task: title, size of the benchmark, and `about` (examples, test sets, scores)
     <task>/ideas.json     the ideas tried on the task, in drawing order
@@ -23,6 +24,10 @@ class Store:
     def _read(self, path):
         with open(path, encoding="utf-8") as f:
             return json.load(f)
+
+    def project(self):
+        path = self.root / "project.json"
+        return self._read(path) if path.is_file() else {}
 
     def task_ids(self):
         return self._read(self.root / "tasks.json")

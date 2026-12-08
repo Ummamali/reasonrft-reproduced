@@ -51,9 +51,8 @@ class TaskSummary(BaseModel):
 class Task(BaseModel):
     id: str
     title: str
-    runs: Optional[int] = Field(None, description="Number of runs; each has 1000 questions unless total is set")
-    total: Optional[int] = Field(None, description="Total number of questions in the benchmark")
-    size: Optional[str] = Field(None, description="Benchmark size as text, when it is not runs x 1000")
+    total: int = Field(description="Size of the task in units (see the project's labels.unit); an idea's `tested` is out of this")
+    size: Optional[str] = Field(None, description="The size as text, e.g. '4 runs × 1,000 questions'; default: total and unit")
     about: About
 
 
@@ -75,6 +74,26 @@ class Idea(BaseModel):
     best: Optional[bool] = None
     edge: Optional[str] = Field(None, description="Short label of the arrow from the parent")
     edgeWhy: Optional[str] = Field(None, description="Why this idea followed its parent")
+
+
+class Labels(BaseModel):
+    """Wording of the interface, so it fits the project. Every field has a default."""
+    unit: str = Field("samples", description="What `tested` and `total` count, plural, e.g. questions, images, episodes")
+    sets: str = Field("test sets", description="The task's parts, plural, e.g. test sets, benchmarks, environments")
+    types: str = Field("types", description="Subdivisions of a set, plural, e.g. question types, categories")
+    model: str = Field("Model", description="Column naming what an `achieved` row is about, e.g. Model, System")
+    published: str = Field("Published", description="Column of the published or reference score")
+    reproduced: str = Field("Baseline", description="Column of our own baseline score")
+    best: str = Field("Our best", description="Column of our best score")
+    baseline: str = Field("Published vs our baseline", description="Heading of the table in the baseline idea")
+    input: str = Field("Input", description="Heading over an example's input")
+    output: str = Field("Expected output", description="Heading over an example's expected output")
+
+
+class Project(BaseModel):
+    title: str = Field("Idea tracker", description="Project name, shown in the browser tab")
+    description: str = ""
+    labels: Labels = Field(default_factory=Labels)
 
 
 class Error(BaseModel):
