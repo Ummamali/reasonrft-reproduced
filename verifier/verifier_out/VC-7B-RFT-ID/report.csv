@@ -1,0 +1,8 @@
+questions,method,Overall,addition,adversarial,sub-multi,subtraction,vs Single answer (baseline),vs Majority vote
+all 1000,Single answer (baseline),95.2,99.2,95.6,88.0,98.0,,+6 -15 p 0.0784
+all 1000,Majority vote,96.1,98.8,96.8,90.0,98.8,+15 -6 p 0.0784,
+all 1000,Confidence-weighted vote (model's own probability),96.0,98.8,96.8,89.6,98.8,+14 -6 p 0.1153,+0 -1 p 1.0000
+all 1000,MLP-weighted vote,96.0,99.6,96.8,90.0,97.6,+16 -8 p 0.1516,+6 -7 p 1.0000
+all 1000,Linear-weighted vote,95.9,99.6,96.4,90.0,97.6,+16 -9 p 0.2295,+6 -8 p 0.7905
+all 1000,"MLP-weighted vote, labels shuffled (control)",96.1,98.8,97.2,89.6,98.8,+15 -6 p 0.0784,+1 -1 p 1.0000
+all 1000,Ceiling: one of the 5 is right,98.4,100.0,99.2,94.8,99.6,,

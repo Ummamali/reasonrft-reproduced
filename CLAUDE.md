@@ -68,6 +68,15 @@ University GenAI course project: reproduce the results of a published paper.
   download `verifier_out_small.zip`. The VC-2B-RFT-DS ceiling is unchanged.
   Earlier decision: no verifier on 7B; reversed 2026-12-08, code prepared for VC-7B-RFT-ID and DS (`verifier.ipynb`,
   Kaggle T4 x2 with the model split over both, same layers 7/14/21/28 as 2B; Colab did not give an L4).
+  VC-7B-RFT-ID done 2026-12-08 (Kaggle, interactive, about 1 h extraction + 20 min training): MLP-weighted vote 96.0 vs
+  majority vote 96.1 (+6 -7, p 1.0): no gain, as on 2B ID. Only 63 of 1000 questions have both right and wrong replies;
+  ceiling 98.4. AUC MLP 0.46, probability 0.63, agreement 0.62. Results in `verifier/verifier_out/VC-7B-RFT-ID/`;
+  tracker row "Hidden-state verifier" under 7B (ID cell).
+  VC-7B-RFT-DS NOT finished: the Kaggle quota ran out. Ceiling 76.1 vs majority vote 54.1 (room 22 points).
+  17 of 23 feature chunks (chunk_000-016, about 5 min each on T4 x2) are saved locally in
+  `verifier/verifier_out/VC-7B-RFT-DS/features/` (115 MB, not committed). To finish: upload that folder as a Kaggle
+  dataset, attach it as input (the notebook restores chunk_*.npz), set RUNS = ["VC-7B-RFT-DS"] and run all
+  (about 30 min extraction + about 20 min training).
   Done 2026-12-06 (about 35 min on Kaggle, T4 x2, run by Claude through Chrome in an interactive session). The checks
   against the counting report passed (single answer 96.5, majority vote 97.0). Ceiling only 98.4 (1.4 above the vote).
   Only 58 of 1000 questions have both right and wrong replies. MLP-weighted vote 96.8 vs majority vote 97.0 (+2 -4,
@@ -170,6 +179,11 @@ University GenAI course project: reproduce the results of a published paper.
   points are schematic guesses (correct answer passes 14/34 checks), only 34/200 measurable; even the hand-annotated
   arm loses (+0 -2 on 63). Verdict Unpromising; other 600 not run. Note: Inter-GPS point positions are in a shifted
   frame (not image pixels), so the report's point-distance number is not meaningful. Results in `measure/measure_out/`.
+- Second small model (`mix.ipynb`, `mix/`, idea node `mix`), 2026-12-08, Colab T4, stopped after 2 of 8 InternVL3.5-2B
+  passes (about 47 min per pass of 200). Light regex scorer on the 200 pilot questions: InternVL alone 64.5 / 70.0 single,
+  vote of 2 66.0 vs Reason-RFT vote of 8 43.0 (also 65.1 vs 50.8 on the 63 official Geometry3K test diagrams). Mixes only
+  dilute it (2+2 58.0, 6+2 56.0), so the rule (mix beats both votes of 8) cannot be met. Verdict Unpromising: a newer 2B
+  model would replace Reason-RFT, not improve it. Partial replies in `mix/mix_out/`.
 - Never run CPU-heavy jobs on the laptop either (a local report dry run with math_verify froze it, 2026-12-07).
 - VC-7B-RFT-ID, done 2026-12-08 (Colab Pro L4, about 1 h 50 min, run by Claude). Vote of 10: 96.1 vs majority vote 96.1
   (+13 -13, p 1.0): no gain, as on 2B ID. Single answer 95.2 (matches the tracker). Ceiling 97.6. Results in

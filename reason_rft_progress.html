@@ -133,7 +133,7 @@
       <b>AVG</b> is the mean of the task's columns. † The paper prints 33.74, which is the mean of DS-L and DS-R only. The mean of all three is 36.54.</p>
     <p class="foot"><b>Our improvements</b> (rows under 2B and 7B Reason-RFT) change only how the released model is asked and how answers are combined, nothing is trained.
       Their small number is the change from our Reason-RFT run of the same size. The numbers in the columns are on all questions of the benchmark (1000 for Visual Counting and Spatial Transformation, 800 for Structure Perception DS).
-      <span class="nr">not run</span> means the method has not been tried on that benchmark or model yet: so far Visual Counting (2B and 7B models; no verifier on 7B), Spatial Transformation with the 2B and 7B models (detector moves + learned checker), and Structure Perception with the 2B and 7B models (majority vote of 8, PRM pick).</p>
+      <span class="nr">not run</span> means the method has not been tried on that benchmark or model yet: so far Visual Counting (2B and 7B models; verifier on 7B: ID only so far), Spatial Transformation with the 2B and 7B models (detector moves + learned checker), and Structure Perception with the 2B and 7B models (majority vote of 8, PRM pick).</p>
   </div>
 
   <h3>Reason-RFT: paper, our reproduction, and our improvement</h3>
@@ -359,6 +359,8 @@ const IMPROVEMENTS = [
     overall: 42.25, overallLabel: "Overall SP-DS", test: "40.3 on the 600 held-out test questions: +94 -67 vs single answer (35.8), p 0.040, but only +62 -54 vs the vote of 8 (39.0), p 0.52, so the main comparison fixed in advance is not passed. Pilot (200): 48.0. Values in the columns are all 800 (pilot + test). ID (method fixed in advance, all 820): 52.07 vs vote of 8 52.2, +60 -61, p 1.0: no gain over the vote; +93 -66 vs single answer (48.8), p 0.039", ours: { "SP-DS|Overall": 42.25, "SP-ID|Overall": 52.07, "SP-ID|choice": 66.78, "SP-ID|non-choice": 43.68 } },
   { size: "7B", base: "RFT", name: "Majority vote of 5", what: "5 answers at T=0.7, the most common one wins",
     overall: 54.1, test: "+99 -72 vs single answer, p 0.047. ID: 96.1, +15 -6 vs single answer (95.2), p 0.078", ours: { "VC-ID|Overall": 96.1, "VC-DS|DS-D": 59.73, "VC-DS|DS-M": 37.2 } },
+  { size: "7B", base: "RFT", name: "Hidden-state verifier", what: "an MLP on the hidden states weights the 5-answer vote (settings fixed on 2B)",
+    overall: null, test: "ID (all 1000): 96.0, +6 -7 vs majority vote (96.1), p 1.0: no gain. DS not finished yet", ours: { "VC-ID|Overall": 96.0 } },
   { size: "7B", base: "RFT", name: "Counts + program", what: "the model answers plain counts, a program adds and subtracts them; vote of 10 with the saved answers",
     overall: 68.9, test: "method fixed in advance from the 2B pilot, so all 1000 are test questions: +191 -43 vs majority vote, p &lt; 0.0001. ID (all 1000): 96.1, +13 -13 vs majority vote, p 1.0: no gain", ours: { "VC-ID|Overall": 96.1, "VC-DS|DS-D": 69.6, "VC-DS|DS-M": 66.8 } },
   { size: "7B", base: "RFT", name: "Detector moves + learned checker", what: "Spatial Transformation: the 2B method unchanged (detector moves, objects matched by colour and position, learned checker drops attribute changes it does not see) on the 7B model's answers",

@@ -1,0 +1,113 @@
+{
+ "run": "VC-7B-RFT-ID",
+ "replies": 5999,
+ "questions with mixed replies": 63,
+ "signal (within-question AUC)": {
+  "MLP": 0.458,
+  "Linear": 0.486,
+  "MLP, labels shuffled (control)": 0.6434,
+  "MLP, layer 7 only": 0.507,
+  "MLP, layer 14 only": 0.5385,
+  "MLP, layer 21 only": 0.5734,
+  "MLP, layer 28 only": 0.5315,
+  "Model's own answer probability": 0.6329,
+  "Agreement (how many of 5 give the same answer)": 0.6241
+ },
+ "results": {
+  "all 1000": [
+   {
+    "method": "Single answer (baseline)",
+    "Overall": 95.2,
+    "addition": 99.2,
+    "adversarial": 95.6,
+    "sub-multi": 88.0,
+    "subtraction": 98.0,
+    "vs Majority vote": "+6 -15 p 0.0784"
+   },
+   {
+    "method": "Majority vote",
+    "Overall": 96.1,
+    "addition": 98.8,
+    "adversarial": 96.8,
+    "sub-multi": 90.0,
+    "subtraction": 98.8,
+    "vs Single answer (baseline)": "+15 -6 p 0.0784"
+   },
+   {
+    "method": "Confidence-weighted vote (model's own probability)",
+    "Overall": 96.0,
+    "addition": 98.8,
+    "adversarial": 96.8,
+    "sub-multi": 89.6,
+    "subtraction": 98.8,
+    "vs Single answer (baseline)": "+14 -6 p 0.1153",
+    "vs Majority vote": "+0 -1 p 1.0000"
+   },
+   {
+    "method": "MLP-weighted vote",
+    "Overall": 96.0,
+    "addition": 99.6,
+    "adversarial": 96.8,
+    "sub-multi": 90.0,
+    "subtraction": 97.6,
+    "vs Single answer (baseline)": "+16 -8 p 0.1516",
+    "vs Majority vote": "+6 -7 p 1.0000"
+   },
+   {
+    "method": "Linear-weighted vote",
+    "Overall": 95.9,
+    "addition": 99.6,
+    "adversarial": 96.4,
+    "sub-multi": 90.0,
+    "subtraction": 97.6,
+    "vs Single answer (baseline)": "+16 -9 p 0.2295",
+    "vs Majority vote": "+6 -8 p 0.7905"
+   },
+   {
+    "method": "MLP-weighted vote, labels shuffled (control)",
+    "Overall": 96.1,
+    "addition": 98.8,
+    "adversarial": 97.2,
+    "sub-multi": 89.6,
+    "subtraction": 98.8,
+    "vs Single answer (baseline)": "+15 -6 p 0.0784",
+    "vs Majority vote": "+1 -1 p 1.0000"
+   },
+   {
+    "method": "Ceiling: one of the 5 is right",
+    "Overall": 98.4,
+    "addition": 100.0,
+    "adversarial": 99.2,
+    "sub-multi": 94.8,
+    "subtraction": 99.6
+   }
+  ]
+ },
+ "fold splits alone": [
+  96.1,
+  95.6,
+  95.7
+ ],
+ "settings": {
+  "layers": [
+   7,
+   14,
+   21,
+   28
+  ],
+  "folds": 5,
+  "splits": [
+   0,
+   1,
+   2
+  ],
+  "seeds": [
+   0,
+   1
+  ],
+  "hidden": 256,
+  "dropout": 0.3,
+  "learning rate": 0.001,
+  "weight decay": 0.01
+ }
+}

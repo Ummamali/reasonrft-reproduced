@@ -11,6 +11,8 @@ reason_rft_out/logs/
 improvement/improvement_out/logs/
 verifier/verifier_out/logs/
 verifier/verifier_out/features/
+verifier/verifier_out/*/features/
+verifier/verifier_out/*/logs/
 
 # Secrets and local settings
 .env
