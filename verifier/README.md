@@ -80,7 +80,8 @@ The same verifier, unchanged, on the in-domain run of the 2B model (`RUNS` in th
 
 Handled exactly like VC-2B-RFT-ID: the answers saved by `counting/`, all 1000 questions are test questions, same
 training settings and main comparison. The one change: the 7B model has 32 layers, so layers 8, 16, 24 and 32 are read
-(the same relative depths as 7, 14, 21, 28 of 28). Needs one GPU with at least 22 GB (Colab L4).
+(the same relative depths as 7, 14, 21, 28 of 28). Runs on Kaggle (T4 x2, the model split over both,
+float16) or on one GPU with at least 22 GB.
 
 ## Files
 

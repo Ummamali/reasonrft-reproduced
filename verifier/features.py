@@ -28,20 +28,26 @@ def extract():
     gpus = check_gpus("hf")
     dtype = pick_dtype("auto", gpus)
     job, _ = find_run(RUN)
-    if job["size"] == "7B" and gpus[0]["gb"] < 22:
-        sys.exit("The 7B model needs one GPU with at least 22 GB. On Colab choose L4 GPU.")
     make_large_image_folder(job)  # the same image size limit as when the replies were written
     FEATURES.mkdir(parents=True, exist_ok=True)
     logs = FEATURES.parent / "logs"
     logs.mkdir(parents=True, exist_ok=True)
 
+    # One worker per GPU. A 7B model does not fit on one GPU under 22 GB (T4): one worker, split over two GPUs.
+    if job["size"] == "7B" and gpus[0]["gb"] < 22:
+        if len(gpus) < 2:
+            sys.exit("The 7B model needs two T4 GPUs (Kaggle: GPU T4 x2) or one GPU with at least 22 GB.")
+        groups = [",".join(g["id"] for g in gpus[:2])]
+    else:
+        groups = [g["id"] for g in gpus]
+
     workers = []
-    for part, gpu in enumerate(gpus):
-        command = [sys.executable, "-m", "verifier.run", "worker", "--part", str(part), "--parts", str(len(gpus)),
+    for part, ids in enumerate(groups):
+        command = [sys.executable, "-m", "verifier.run", "worker", "--part", str(part), "--parts", str(len(groups)),
                    "--dtype", dtype]
         log = logs / f"extract-{part}.log"
         process = subprocess.Popen(command, stdout=open(log, "w"), stderr=subprocess.STDOUT, cwd=ROOT,
-                                   env=clean_env(CUDA_VISIBLE_DEVICES=gpu["id"]))
+                                   env=clean_env(CUDA_VISIBLE_DEVICES=ids))
         workers.append((process, log))
 
     while any(process.poll() is None for process, _ in workers):
@@ -75,8 +81,10 @@ def worker(part, parts, dtype):
     processor = AutoProcessor.from_pretrained(folder)
     if processor.image_processor.max_pixels != LIMITS["pixels"]:
         sys.exit(f"Images would be resized to {processor.image_processor.max_pixels} pixels, not as in the replies.")
+    split = torch.cuda.device_count() > 1  # the worker sees two GPUs only when the model is split over them
     model = Qwen2VLForConditionalGeneration.from_pretrained(
-        folder, torch_dtype=getattr(torch, dtype), attn_implementation="sdpa").to("cuda").eval()
+        folder, torch_dtype=getattr(torch, dtype), attn_implementation="sdpa",
+        device_map="balanced" if split else {"": 0}).eval()
     by_i = {q["i"]: q for q in questions()}
 
     for k, chunk in todo:
@@ -94,6 +102,7 @@ def worker(part, parts, dtype):
 def read_reply(model, processor, question, reply):
     """(hidden states (len(LAYERS), hidden size) at the last token before </answer> as float16,
         log-probability of the tokens between <answer> and </answer>)."""
+    import numpy as np
     import torch
     from reason_rft.models import chat_text, open_images
 
@@ -111,10 +120,12 @@ def read_reply(model, processor, question, reply):
                     pixel_values=prompt["pixel_values"].to("cuda", model.dtype),
                     image_grid_thw=prompt["image_grid_thw"].to("cuda"), output_hidden_states=True)
     before = prompt["input_ids"].shape[1]
-    hidden = torch.stack([out.hidden_states[layer][0, before + last] for layer in LAYERS]).cpu().half().numpy()
+    hidden = torch.stack([out.hidden_states[layer][0, before + last].cpu() for layer in LAYERS]).half().numpy()
+    if not np.isfinite(hidden).all():
+        raise SystemExit("Hidden states are not finite (float16 overflow). Stop and check.")
     logprob = 0.0
     for j in answer_tokens:  # the token at position p is predicted by the logits at p - 1
-        logprob += torch.log_softmax(out.logits[0, before + j - 1].float(), dim=-1)[ids[0, before + j]].item()
+        logprob += torch.log_softmax(out.logits[0, before + j - 1].float(), dim=-1)[ids[0, before + j].item()].item()
     return hidden, logprob
 
 
