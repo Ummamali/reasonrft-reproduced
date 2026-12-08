@@ -127,13 +127,12 @@
 
   <h2>4. Results</h2>
   <div class="paper results">
-    <p class="cap"><b>Paper vs. ours, one table per task (%).</b> The same numbers as Table 1 in the paper, for the models we could run. The small number is ours minus the paper.</p>
+    <p class="cap"><b>Paper vs. ours, one table per task (%).</b> The same numbers as Table 1 in the paper, for the models we could run.</p>
     <div id="main"></div>
-    <p class="foot"><b class="best">Green:</b> best of our numbers in that column (reproduction and improvements), for the same model size. The paper's numbers are not marked.
-      <span class="d far" style="display:inline">Red:</span> more than 2 points from the paper. ID is in-domain, DS is domain-shift (D direct, M mixed, L left view, R right view).
-      <b>AVG</b> is the mean of the task's columns. † The paper prints 33.74, which is the mean of DS-L and DS-R only. The mean of all three is 36.54, and our difference is taken from that.</p>
+    <p class="foot"><b class="best">Green:</b> best of our numbers in that column (reproduction and improvements), for the same model size. The paper's numbers are not marked. ID is in-domain, DS is domain-shift (D direct, M mixed, L left view, R right view).
+      <b>AVG</b> is the mean of the task's columns. † The paper prints 33.74, which is the mean of DS-L and DS-R only. The mean of all three is 36.54.</p>
     <p class="foot"><b>Our improvements</b> (rows under 2B and 7B Reason-RFT) change only how the released model is asked and how answers are combined, nothing is trained.
-      Their small number is the change from our Reason-RFT run of the same size, not from the paper. The numbers in the columns are on all questions of the benchmark (1000 for Visual Counting and Spatial Transformation, 800 for Structure Perception DS).
+      Their small number is the change from our Reason-RFT run of the same size. The numbers in the columns are on all questions of the benchmark (1000 for Visual Counting and Spatial Transformation, 800 for Structure Perception DS).
       <span class="nr">not run</span> means the method has not been tried on that benchmark or model yet: so far Visual Counting (with the 2B model, and DS with the 7B model: majority vote and counts + program only; no verifier on 7B) Spatial Transformation with the 2B and 7B models (detector moves + learned checker), and Structure Perception with the 2B model and DS with the 7B model (majority vote of 8, PRM pick).</p>
   </div>
 
@@ -403,12 +402,7 @@ function mainTable(task) {
       const end = i === methods.length - 1 ? "final" : "end";
       html += `<tr class="p"><td class="l ${end}" rowspan="2">${METHODS[m]}</td><td class="l">Paper</td>` +
         COLS_T.map(c => `<td class="${gap(c)}">${f2(value(size, m, c, "paper"))}${isAvg(c) && `${size}-${m}-${c[0]}` === AVG_NOT_MEAN ? "†" : ""}</td>`).join("") + `</tr>`;
-      html += `<tr class="o ${end}"><td class="l">Ours</td>` + COLS_T.map(c => {
-        const odd = isAvg(c) && `${size}-${m}-${c[0]}` === AVG_NOT_MEAN;
-        const p = odd ? mean(size, m, c[0], "paper") : value(size, m, c, "paper"), o = value(size, m, c, "ours");
-        const far = o != null && Math.abs(o - p) > FAR ? " far" : "";
-        return `<td class="${gap(c)}">${num(o, c, "ours")}<span class="d${far}">${diff(o, p)}${odd ? "†" : ""}</span></td>`;
-      }).join("") + `</tr>`;
+      html += `<tr class="o ${end}"><td class="l">Ours</td>` + COLS_T.map(c => `<td class="${gap(c)}">${num(value(size, m, c, "ours"), c, "ours")}</td>`).join("") + `</tr>`;
     });
     const imps = IMPROVEMENTS.filter(x => x.size === size && Object.keys(x.ours).some(k => k.startsWith(task + "-")));
     if (imps.length) {
