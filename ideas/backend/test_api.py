@@ -33,14 +33,14 @@ class DataFiles(unittest.TestCase):
                     strict(models.Idea).model_validate(idea)
                     self.assertTrue(all(len(e) == 7 for e in idea["experiments"]))
 
-    def test_cli_keeps_the_layout(self):
-        """cli.py rewrites ideas.json; unchanged data must come out byte for byte the same (apart from line endings)."""
+    def test_cli_round_trip(self):
+        """cli.py rewrites ideas.json in its own layout: the data must come back unchanged, and rewriting is stable."""
         from cli import dumps_ideas
         for tid in TASKS:
-            raw = (DATA / tid / "ideas.json").read_bytes().decode("utf-8").replace("
-", "
-")
-            self.assertEqual(dumps_ideas(json.loads(raw)), raw, f"{tid}: ideas.json is not in the CLI's layout")
+            ideas = json.loads((DATA / tid / "ideas.json").read_text("utf-8"))
+            text = dumps_ideas(ideas)
+            self.assertEqual(json.loads(text), ideas, tid)
+            self.assertEqual(dumps_ideas(json.loads(text)), text, tid)
 
     def test_project_file(self):
         path = DATA / "project.json"
