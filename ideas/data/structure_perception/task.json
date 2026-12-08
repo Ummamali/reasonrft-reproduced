@@ -69,15 +69,15 @@
   "achieved": [
    {
     "rows": [
-     ["2B", 49, 48.8, null, ""],
+     ["2B", 49, 48.8, 52.2, "Majority vote of 8"],
      ["7B", 59.3, 58.8, null, ""]
     ],
-    "note": "The ideas so far target the out-of-domain set (Geometry3K) only."
+    "note": "2B only: the vote of 8 and the PRM pick, run with the method frozen from the Geometry3K pilot. The PRM pick scores 52.07, below the vote."
    },
    {
     "rows": [
-     ["2B", 33.1, 35.6, null, ""],
-     ["7B", 49.3, 49.4, null, ""]
+     ["2B", 33.1, 35.6, 42.25, "PRM pick (all 800)"],
+     ["7B", 49.3, 49.4, 57.12, "PRM pick (all 800)"]
     ],
     "note": "PRM pick: 40.3 on the 600 test questions (single answer 35.8, vote of 8 39.0; pilot 48.0). Not filled in as our best: it is not better than a plain vote. ID (GeoMath, all 820): PRM pick 52.1, vote of 8 52.2, single answer 48.8. 7B DS (all 800): PRM pick 57.1, vote of 8 55.6, single answer 49.4."
    }

@@ -12,6 +12,24 @@ reads it.**
 - An **idea** is one method or hypothesis tried on a task. Each idea is a node in the task's graph.
 - The **task tree** is a second view: the task, its test sets, their question types, example inputs and scores.
 
+## The command line (preferred for changes)
+
+`ideas/backend/cli.py` changes ideas safely: every change is validated (fields, verdicts, parents, cycles) and nothing
+is written if it fails. It keeps the files' layout, so a change shows as a small diff.
+
+```
+python ideas/backend/cli.py check                                   validate everything, then list what needs attention
+python ideas/backend/cli.py show <task> [<idea>]
+python ideas/backend/cli.py new-idea <task> <id> --title "..." --parent base --criterion "..." --edge "..." --why "..."
+python ideas/backend/cli.py set <task> <idea> stage="Full run" tested=1000 verdict=pro outcome=met next=
+python ideas/backend/cli.py add-result <task> <idea> "2B DS, 800 q" 61.5 --ref 54.0 --ref-name "majority vote" --wl "+30 -15" --p 0.036
+python ideas/backend/cli.py best <task> <idea>
+```
+
+`set` reads values as JSON when they parse (`1000`, `true`, `["a", "b"]`) and as text otherwise; `field=` removes an
+optional field. Edit the JSON by hand only for what the CLI does not cover (tasks, `task.json`, `project.json`), then
+run `check`.
+
 ## How you interact with it
 
 **There is no write API.** The REST API is read-only (any method other than GET returns 405). You save tasks, ideas and

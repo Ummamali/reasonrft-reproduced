@@ -101,7 +101,7 @@
  },
  {
   "id": "facts",
-  "tested": 0,
+  "tested": 214,
   "stage": "Done",
   "scope": "Diagnostic on SP-2B-RFT DS: the 214 questions whose diagram is in the official Geometry3K test split (108 diagrams), three passes at T=0.1.",
   "title": "Structure facts from a parser (diagnostic)",
