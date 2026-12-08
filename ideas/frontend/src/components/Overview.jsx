@@ -47,6 +47,7 @@ export default function Overview({ project, tasks, onNavigate }) {
           </div>
         </div>
       </header>
+      <Intro unit={L.unit} />
       {error && <p className="message">Could not load the overview: {error.message}.</p>}
       {data && <Body data={data} tasks={tasks} stages={project.stages} L={L} IdeaLink={IdeaLink} />}
       {data && Object.keys(project.glossary).length > 0 && (
@@ -90,7 +91,7 @@ function Body({ data, tasks, stages, L, IdeaLink }) {
       </section>
 
       <nav className="toc" aria-label="Sections">
-        {[["changes", "Changes"], ["attention", "Needs attention"], ["results", "Results"], ["pipeline", "Pipeline"],
+        {[["changes", "Changes"], ["attention", "Needs attention"], ["results", "Results"], ["pipeline", "Pipeline"], ["backlog", "Backlog"],
           ["lessons", "What we learned"], ["next", "Next steps"], ["activity", "Activity"], ["glossary", "Glossary"]]
           .map(([id, label]) => <a key={id} href={"#" + id} onClick={e => { e.preventDefault(); document.getElementById(id)?.scrollIntoView({ behavior: "smooth" }); }}>{label}</a>)}
       </nav>
@@ -130,6 +131,9 @@ function Body({ data, tasks, stages, L, IdeaLink }) {
         </div>
       </section>
 
+      <Backlog ideas={work.filter(i => i.verdict === "idea")} byId={Object.fromEntries(ideas.map(i => [i.task + "/" + i.id, i]))}
+        title={title} IdeaLink={IdeaLink} />
+
       <Lessons ideas={work.filter(i => i.verdict === "unp")} title={title} IdeaLink={IdeaLink} />
 
       <div className="two">
@@ -158,6 +162,31 @@ function Body({ data, tasks, stages, L, IdeaLink }) {
         </section>
       </div>
     </main>
+  );
+}
+
+// untested ideas, best value for effort first: what to try next
+const RANK = { high: 3, medium: 2, low: 1 };
+function Backlog({ ideas, byId, title, IdeaLink }) {
+  if (!ideas.length) return null;
+  const score = i => (RANK[i.impact] || 2) / (RANK[i.effort] || 2);
+  const sorted = [...ideas].sort((a, b) => score(b) - score(a) || b.date.localeCompare(a.date));
+  return (
+    <section>
+      <h2 id="backlog">Backlog <span className="small">{ideas.length} untested ideas</span></h2>
+      <p className="sub">Ideas not tried yet, highest expected impact for the effort first (when <code>impact</code> and <code>effort</code> are
+        given). Each shows why it came up and the rule it will be judged by.</p>
+      <div className="lessons">
+        {sorted.map(i => (
+          <div key={i.task + i.id} className="lesson todo">
+            <div><IdeaLink idea={i} /> <span className="small">{title(i.task)} · from {i.parents.map(p => byId[i.task + "/" + p]?.title || p).join(", ")}</span></div>
+            {(i.impact || i.effort) && <div className="ie">{i.impact && <span>impact: {i.impact}</span>}{i.effort && <span>effort: {i.effort}</span>}</div>}
+            {i.edgeWhy && <p><Gloss>{i.edgeWhy}</Gloss></p>}
+            <p className="rule">{i.criterion ? <>Success rule: <Gloss>{i.criterion}</Gloss></> : "No success rule written yet."}</p>
+          </div>
+        ))}
+      </div>
+    </section>
   );
 }
 
@@ -211,6 +240,29 @@ function Attention({ findings, ideas, title, IdeaLink }) {
       </ul>
       {sorted.length > 6 && <button className="link" onClick={() => setAll(!all)}>{all ? "Show fewer" : `Show all ${sorted.length}`}</button>}
     </section>
+  );
+}
+
+// how to read the dashboard, for a first visit; hidden once dismissed (remembered in this browser)
+function Intro({ unit }) {
+  const [open, setOpen] = useState(() => localStorage.getItem("ideas-tracker-intro") !== "hidden");
+  const toggle = v => { setOpen(v); localStorage.setItem("ideas-tracker-intro", v ? "shown" : "hidden"); };
+  if (!open) return <p className="intro-link"><button className="link" onClick={() => toggle(true)}>How to read this dashboard</button></p>;
+  return (
+    <aside className="intro">
+      <button className="link close" onClick={() => toggle(false)}>Hide</button>
+      <b>How to read this dashboard</b>
+      <ul>
+        <li>The project is split into <b>tasks</b> (the tabs). Each task has a <b>baseline</b> and the <b>ideas</b> tried to beat it.</li>
+        <li>An idea's colour is its <b>verdict</b>: <span className="pill v-pro">Promising</span> <span className="pill v-neu">Neutral</span>{" "}
+          <span className="pill v-unp">Unpromising</span> <span className="pill v-idea">Untested</span>. ★ marks the best so far.</li>
+        <li>An idea moves through <b>stages</b> (the pipeline): from a plan, to a cheap test, to a full run on all {unit}.</li>
+        <li>A <b>success rule</b> is written before the run; afterwards it is marked met or not met, so results cannot move the goalposts.</li>
+        <li>In a task, the <b>idea graph</b> shows what grew out of what (hover an arrow for why), the <b>table</b> lists every idea,
+          and the <b>task tree</b> shows the data and example questions. Press <kbd>?</kbd> there for shortcuts.</li>
+        <li>Underlined terms have a definition on hover; all of them are in the <b>glossary</b> at the bottom.</li>
+      </ul>
+    </aside>
   );
 }
 

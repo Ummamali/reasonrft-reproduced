@@ -139,7 +139,14 @@ function PaperTable({ about }) {
 function ExperimentTable({ rows }) {
   return (
     <table className="exp">
-      <thead><tr><th>Experiment</th><th>Score</th><th>vs</th><th>Δ</th><th>+ / −</th><th>p</th></tr></thead>
+      <thead><tr>
+        <th title="What was run, on which model and data">Experiment</th>
+        <th title="The idea's score">Score</th>
+        <th title="The score it is compared with, and what that is">vs</th>
+        <th title="Score minus the reference: green is better, red is worse">Δ</th>
+        <th title="Paired comparison: questions only this idea got right (+) and only the reference got right (−)">+ / −</th>
+        <th title="Sign test p-value: the chance of a split at least this uneven if both were equally good. Below 0.05 is usually called significant">p</th>
+      </tr></thead>
       <tbody>
         {rows.map(([label, score, ref, refName, wl, p, delta], k) => {
           const both = typeof score === "number" && typeof ref === "number";

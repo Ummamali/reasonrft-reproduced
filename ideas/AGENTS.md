@@ -94,7 +94,8 @@ So the overview is only right if you keep `stage`, `verdict`, `date`, `next`, `b
 }
 ```
 
-All fields are required except `best`, `edge`, `edgeWhy`, `criterion`, `outcome`, `next`, `tags` and `links`.
+All fields are required except `best`, `edge`, `edgeWhy`, `criterion`, `outcome`, `effort`, `impact`, `next`, `tags` and
+`links`.
 
 | Field | Meaning |
 |---|---|
@@ -114,6 +115,7 @@ All fields are required except `best`, `edge`, `edgeWhy`, `criterion`, `outcome`
 | `best` | `true` on the idea with the best result so far; remove it from the previous one |
 | `criterion` | The success rule, written **before** the run, e.g. "beats the majority vote on the 800 test questions (sign test)" |
 | `outcome` | `met`, `not met` or `pending`: whether the criterion held. Set it when the result is in; never edit `criterion` after |
+| `effort`, `impact` | `low`, `medium` or `high`: rough cost to test it, and expected gain. They rank the overview's Backlog |
 | `next` | The next planned step, one sentence. Shown under Next steps on the overview. Remove it once done |
 | `tags` | Short labels for filtering the graph, e.g. `["7B", "analysis"]` |
 | `links` | `[{"label": "Kaggle run", "url": "https://..."}]`: notebooks, runs, papers, discussions |

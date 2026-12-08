@@ -79,6 +79,8 @@ class Idea(BaseModel):
     best: Optional[bool] = None
     criterion: Optional[str] = Field(None, description="The success rule, written before the run")
     outcome: Optional[Literal["met", "not met", "pending"]] = Field(None, description="Whether the criterion was met")
+    effort: Optional[Literal["low", "medium", "high"]] = Field(None, description="Rough cost to test it (time, compute)")
+    impact: Optional[Literal["low", "medium", "high"]] = Field(None, description="Expected gain if it works")
     next: Optional[str] = Field(None, description="The next step planned for this idea; shown on the overview")
     tags: list[str] = Field(default_factory=list, description="Free labels for filtering, e.g. 7B, cheap, analysis")
     links: list[Link] = Field(default_factory=list, description="Notebooks, runs, papers, discussions")
