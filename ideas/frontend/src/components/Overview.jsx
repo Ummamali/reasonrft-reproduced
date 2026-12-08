@@ -40,7 +40,11 @@ export default function Overview({ project, tasks, onNavigate }) {
             <h1>{project.title}</h1>
             {project.description && <p className="sub">{project.description}</p>}
           </div>
-          <a className="btn" href="/api/report.md" download="report.md" title="Every task and idea as one Markdown report">Report ↓</a>
+          <div className="btns">
+            <a className="btn" href="/api/digest.md?days=7" download="digest.md" title="What happened in the last 7 days, for a meeting">Weekly digest ↓</a>
+            <a className="btn" href="/api/report.md" download="report.md" title="Every task and idea as one Markdown report">Report ↓</a>
+            <button className="btn" onClick={() => print()} title="Print or save as PDF">Print</button>
+          </div>
         </div>
       </header>
       {error && <p className="message">Could not load the overview: {error.message}.</p>}

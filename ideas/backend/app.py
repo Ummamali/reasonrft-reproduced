@@ -10,6 +10,7 @@ Every endpoint is GET; nothing can be changed through the web app. The data fold
     GET /api/tasks/{task}/ideas/{idea}   one idea
     GET /api/ideas                       every idea of every task, each with its task id
     GET /api/attention                   what needs attention: stale plans, missing paths, outdated summaries
+    GET /api/digest.md?days=7            what happened in the last days, for a meeting
     GET /api/report.md                   the whole project as a Markdown report
     GET /api/tasks/{task}/report.md      one task as a Markdown report
 """
@@ -23,7 +24,7 @@ from fastapi.responses import FileResponse, PlainTextResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 
 from models import Error, Finding, Idea, IdeaInTask, Project, Task, TaskSummary
-from report import project_report, task_report
+from report import digest, project_report, task_report
 import attention
 from store import NotFound, Store
 
@@ -77,6 +78,14 @@ MD = {"content": {"text/markdown": {}}, "description": "A Markdown report"}
 def get_project_report():
     tasks = [(t, store.task(t), store.ideas(t)) for t in store.task_ids()]
     return PlainTextResponse(project_report(project_dict(), tasks), media_type="text/markdown; charset=utf-8")
+
+
+@api.get("/digest.md", response_class=PlainTextResponse, responses={200: MD},
+         summary="What happened in the last days, as Markdown (for a meeting)")
+def get_digest(days: int = 7):
+    from datetime import date
+    tasks = [(t, store.task(t), store.ideas(t)) for t in store.task_ids()]
+    return PlainTextResponse(digest(project_dict(), tasks, max(1, days), date.today()), media_type="text/markdown; charset=utf-8")
 
 
 @api.get("/tasks/{task_id}/report.md", response_class=PlainTextResponse, responses={200: MD},

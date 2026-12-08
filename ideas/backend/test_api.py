@@ -128,6 +128,11 @@ class Api(unittest.TestCase):
         self.assertIn("summary-behind", kinds([idea(verdict="pro", best=True, tested=5, stage="Done")]))
         self.assertEqual(client.get("/api/attention").status_code, 200)
 
+    def test_digest(self):
+        r = client.get("/api/digest.md?days=3650")
+        self.assertEqual(r.status_code, 200)
+        self.assertIn("the last 3650 days", r.text)
+
     def test_not_found(self):
         for url in ("/api/tasks/no-such-task", "/api/tasks/no-such-task/ideas", f"/api/tasks/{FIRST}/ideas/no-such-idea",
                     "/api/nope"):

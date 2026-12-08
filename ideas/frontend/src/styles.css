@@ -228,3 +228,15 @@ table.exp { border-collapse:collapse; width:100%; margin-top:4px; font-variant-n
   .itable .mini i { display:block; height:100%; }
   .itable .oc.met { color:var(--pro); } .itable .oc.not-met { color:var(--unp); } .itable .nxt { color:var(--muted); max-width:320px; }
   .itable .empty { color:var(--muted); padding:12px; }
+  .panel[hidden] { display:none !important; }
+  /* printing the overview (e.g. for a meeting): the page flows on paper, interactive bits are left out */
+  @media print {
+    html, body { height:auto; overflow:visible; background:#fff; color:#000; }
+    #overview { position:static; overflow:visible; padding:0; }
+    #overview nav, .toc, .btn, button.link, #changes { display:none !important; }
+    .col { max-height:none; overflow:visible; } .board { flex-wrap:wrap; }
+    .tcard, .stat, .lesson, .col .card, .attention li { break-inside:avoid; box-shadow:none; }
+    .lesson p { -webkit-line-clamp:unset; }
+    #overview a { color:inherit; text-decoration:none; }
+  }
+  .btns { display:flex; gap:6px; flex-wrap:wrap; } button.btn { font:inherit; font-size:13px; cursor:pointer; }

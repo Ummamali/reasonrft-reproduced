@@ -55,6 +55,45 @@ def task_report(task_id, task, ideas, project, level=1):
     return "\n".join(out)
 
 
+def digest(project, tasks, days, today):
+    """What happened in the last `days` days, by idea date: for a weekly meeting. tasks: list of (task_id, task, ideas)."""
+    from datetime import date, timedelta
+    since = today - timedelta(days=days)
+    out = [f"# {project['title']}: the last {days} days", "", f"{since.isoformat()} to {today.isoformat()}, by each idea's date.", ""]
+    undated = []
+    for tid, task, ideas in tasks:
+        recent = []
+        for i in ideas:
+            try:
+                d = date.fromisoformat(i["date"][:10]) if len(i["date"]) >= 10 else None
+            except ValueError:
+                d = None
+            if d is None:
+                undated.append(i["title"])
+            elif d >= since:
+                recent.append(i)
+        if not recent:
+            continue
+        out += [f"## {task['title']}", ""]
+        for i in sorted(recent, key=lambda i: i["date"], reverse=True):
+            line = f"- **{i['title']}** ({LABEL[i['verdict']]}, {i['stage']}, {i['date']})"
+            if i.get("criterion"):
+                line += f". Success rule {i.get('outcome', 'pending')}"
+            out.append(line)
+            out.append(f"  {i['final']}")
+            if i.get("next"):
+                out.append(f"  *Next:* {i['next']}")
+        out.append("")
+    if len(out) == 4:
+        out += ["Nothing dated in this period.", ""]
+    nxt = [(task["title"], i) for _, task, ideas in tasks for i in ideas if i.get("next")]
+    if nxt:
+        out += ["## Next steps", ""] + [f"- {t}: **{i['title']}**: {i['next']}" for t, i in nxt] + [""]
+    if undated:
+        out += [f"_{len(undated)} ideas have only a month as their date and are not included._", ""]
+    return "\n".join(out)
+
+
 def project_report(project, tasks):
     """tasks: list of (task_id, task, ideas)"""
     out = [f"# {project['title']}", ""]

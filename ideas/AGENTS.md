@@ -56,7 +56,8 @@ already running first. To read through the API: `GET /api/project`, `/api/tasks`
 
 - **Overview** (`/overview`, the start page): totals, results per task (from each task's `achieved` rows), a pipeline
   board of ideas by `stage`, Next steps (ideas with `next`) and recent activity (by `date`).
-- **Idea graph** per task (`/<task>`): search, verdict and tag filters, and the details of an idea.
+- **Idea graph** per task (`/<task>`): search, verdict and tag filters, and the details of an idea. The same ideas as a
+  sortable table: `/<task>#table`. Pressing `?` lists the keyboard shortcuts.
   `/<task>#idea=<id>` opens one idea; use such links when you report to the user.
 - **Task tree** (`/<task>#tree`).
 - **Needs attention** (on the overview, and in an idea's details): checks run on every load (`GET /api/attention`):
@@ -65,6 +66,8 @@ already running first. To read through the API: `GET /api/project`, `/api/tasks`
   `/api/attention` and fix what it reports.
 - **Since your last visit**, **What we learned** (the `unp` ideas and their `final`), and the **Glossary**.
 - **Reports**: `/api/report.md` (whole project) and `/api/tasks/<task>/report.md`, Markdown made from the same data.
+  `/api/digest.md?days=7` lists what happened in the last days (by idea date) and the next steps: use it to
+  prepare a progress update. Give ideas full dates (`2027-01-15`) so they appear in it.
   Read them for a quick summary of the state of the project.
 
 So the overview is only right if you keep `stage`, `verdict`, `date`, `next`, `best` and the `achieved` rows current.
