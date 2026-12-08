@@ -29,6 +29,11 @@ class Store:
         path = self.root / "project.json"
         return self._read(path) if path.is_file() else {}
 
+    def version(self):
+        """Changes whenever any data file changes: the newest modification time and the number of files."""
+        files = list(self.root.rglob("*.json"))
+        return f"{max((f.stat().st_mtime_ns for f in files), default=0)}-{len(files)}"
+
     def task_ids(self):
         return self._read(self.root / "tasks.json")
 

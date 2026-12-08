@@ -128,6 +128,10 @@ class Api(unittest.TestCase):
         self.assertIn("summary-behind", kinds([idea(verdict="pro", best=True, tested=5, stage="Done")]))
         self.assertEqual(client.get("/api/attention").status_code, 200)
 
+    def test_version(self):
+        v = client.get("/api/version").json()["version"]
+        self.assertEqual(client.get("/api/version").json()["version"], v)
+
     def test_digest(self):
         r = client.get("/api/digest.md?days=3650")
         self.assertEqual(r.status_code, 200)

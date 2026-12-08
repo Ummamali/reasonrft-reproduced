@@ -247,3 +247,5 @@ table.exp { border-collapse:collapse; width:100%; margin-top:4px; font-variant-n
   .intro ul { margin:4px 0 0; padding-left:18px; } .intro li { margin:3px 0; } .intro .close { position:absolute; top:10px; right:14px; }
   .intro-link { margin:10px 0 0; }
   @media print { .intro, .intro-link { display:none; } }
+  .updates { position:fixed; z-index:30; bottom:14px; left:50%; transform:translateX(-50%); padding:8px 10px 8px 16px; display:flex; gap:12px; align-items:center; font-size:13px; border-color:var(--idea); }
+  @media print { .updates { display:none; } }

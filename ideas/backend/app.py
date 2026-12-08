@@ -8,6 +8,7 @@ Every endpoint is GET; nothing can be changed through the web app. The data fold
     GET /api/tasks/{task}                one task: title, size, about (examples, sets, scores)
     GET /api/tasks/{task}/ideas          the task's ideas, in drawing order
     GET /api/tasks/{task}/ideas/{idea}   one idea
+    GET /api/version                     changes whenever a data file changes
     GET /api/ideas                       every idea of every task, each with its task id
     GET /api/attention                   what needs attention: stale plans, missing paths, outdated summaries
     GET /api/digest.md?days=7            what happened in the last days, for a meeting
@@ -57,6 +58,11 @@ def get_project():
 
 def project_dict():
     return get_project().model_dump()
+
+
+@api.get("/version", summary="A value that changes whenever the data changes (polled by the page)")
+def get_version():
+    return {"version": store.version()}
 
 
 @api.get("/ideas", response_model=list[IdeaInTask], response_model_exclude_none=True,
