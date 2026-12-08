@@ -66,7 +66,6 @@ Decided before running it:
 ## VC-2B-RFT-ID
 
 The same verifier, unchanged, on the in-domain run of the 2B model (`RUNS` in the notebook's Settings cell).
-The verifier is not run on the 7B models.
 
 - **Replies:** the 5 answers at T=0.7 saved by `counting/` (`counting/counting_out/VC-2B-RFT-ID/high0-4.jsonl`) and, as
   the single answer, the reproduction's own answer (`reason_rft_out/preds/VC-2B-RFT-ID.jsonl`, the number in the tracker).
@@ -76,6 +75,12 @@ The verifier is not run on the 7B models.
   same answers.
 - **Columns:** by question type (addition, adversarial, sub-multi, subtraction), as in the tracker.
 - Output: `verifier_out/VC-2B-RFT-ID/` with the same files. Follow-up 1 (`combine`) is not run on it.
+
+## VC-7B-RFT-DS and VC-7B-RFT-ID (decided 2026-12-08, before running)
+
+Handled exactly like VC-2B-RFT-ID: the answers saved by `counting/`, all 1000 questions are test questions, same
+training settings and main comparison. The one change: the 7B model has 32 layers, so layers 8, 16, 24 and 32 are read
+(the same relative depths as 7, 14, 21, 28 of 28). Needs one GPU with at least 22 GB (Colab L4).
 
 ## Files
 

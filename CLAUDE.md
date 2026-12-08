@@ -66,7 +66,8 @@ University GenAI course project: reproduce the results of a published paper.
   counting/ answers (high0-4) and the reproduction's answer as the single answer. All 1000 are test questions. The
   ceiling step checks single answer and majority vote against the counting report. Output `verifier_out/VC-2B-RFT-ID/`,
   download `verifier_out_small.zip`. The VC-2B-RFT-DS ceiling is unchanged.
-  The user decided: no hidden-state verifier on the 7B models.
+  Earlier decision: no verifier on 7B; reversed 2026-12-08, code prepared for VC-7B-RFT-ID and DS (`verifier.ipynb`,
+  Colab L4, layers 8/16/24/32).
   Done 2026-12-06 (about 35 min on Kaggle, T4 x2, run by Claude through Chrome in an interactive session). The checks
   against the counting report passed (single answer 96.5, majority vote 97.0). Ceiling only 98.4 (1.4 above the vote).
   Only 58 of 1000 questions have both right and wrong replies. MLP-weighted vote 96.8 vs majority vote 97.0 (+2 -4,

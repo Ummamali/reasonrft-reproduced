@@ -28,6 +28,8 @@ def extract():
     gpus = check_gpus("hf")
     dtype = pick_dtype("auto", gpus)
     job, _ = find_run(RUN)
+    if job["size"] == "7B" and gpus[0]["gb"] < 22:
+        sys.exit("The 7B model needs one GPU with at least 22 GB. On Colab choose L4 GPU.")
     make_large_image_folder(job)  # the same image size limit as when the replies were written
     FEATURES.mkdir(parents=True, exist_ok=True)
     logs = FEATURES.parent / "logs"
