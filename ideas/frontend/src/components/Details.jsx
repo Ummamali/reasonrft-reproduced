@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { LABEL, signed, totalOf } from "../constants.js";
 import { useLabels } from "../labels.js";
 
@@ -14,6 +15,11 @@ export function IdeaDetails({ idea, task }) {
         <span className={"pill v-" + v}>{LABEL[v]}</span>
         {idea.best && <span className="pill best">★ Best so far</span>}
       </h3>
+      <div className="meta">
+        {idea.date} · {idea.stage}
+        {(idea.tags || []).map(t => <span key={t} className="tag">{t}</span>)}
+        <CopyLink />
+      </div>
       <b>Tested so far</b>
       <div className="pbar">
         <div className="pfill" style={{ width: Math.max(idea.tested > 0 ? 1 : 0, share) + "%", background: `var(--${v})` }} />
@@ -25,10 +31,21 @@ export function IdeaDetails({ idea, task }) {
       {idea.experiments.length > 0 && <><b>Experiments</b><ExperimentTable rows={idea.experiments} /></>}
       <b>Final verdict</b>
       <p>{idea.final}</p>
+      {idea.next && <><b>Next step</b><p className="next">{idea.next}</p></>}
+      {idea.links?.length > 0 && (
+        <><b>Links</b><ul>{idea.links.map(l => <li key={l.url}><a href={l.url} target="_blank" rel="noreferrer">{l.label}</a></li>)}</ul></>
+      )}
       <PathList heading="Code" paths={idea.code} none="No code written yet." />
       <PathList heading="Saved results" paths={idea.results} none="No results saved in the project." />
     </>
   );
+}
+
+// copies the address of the open idea (#idea=<id>), so it can be shared or put in notes
+function CopyLink() {
+  const [done, setDone] = useState(false);
+  const copy = () => navigator.clipboard?.writeText(location.href).then(() => { setDone(true); setTimeout(() => setDone(false), 1500); });
+  return <button className="link" onClick={copy} title="Copy a link that opens this idea">{done ? "Copied" : "Copy link"}</button>;
 }
 
 // the baseline: every row's published score and our own

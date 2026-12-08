@@ -9,6 +9,8 @@ import models
 from app import DATA, app
 
 client = TestClient(app, follow_redirects=False)
+TASKS = json.loads((DATA / "tasks.json").read_text("utf-8"))
+FIRST = TASKS[0]
 
 
 def strict(model):
@@ -38,6 +40,11 @@ class DataFiles(unittest.TestCase):
             strict(models.Project).model_validate(project)
             strict(models.Labels).model_validate(project.get("labels", {}))
 
+    def test_task_ids(self):
+        for tid in TASKS:
+            self.assertNotEqual(tid, "overview", "'overview' is the address of the overview page")
+            self.assertRegex(tid, r"^[A-Za-z0-9_-]+$")
+
     def test_graph_is_consistent(self):
         for tid in json.loads((DATA / "tasks.json").read_text("utf-8")):
             ideas = json.loads((DATA / tid / "ideas.json").read_text("utf-8"))
@@ -58,10 +65,6 @@ class DataFiles(unittest.TestCase):
                 state[i] = 2
             for i in by_id:
                 visit(i)
-
-
-TASKS = json.loads((DATA / "tasks.json").read_text("utf-8"))
-FIRST = TASKS[0]
 
 
 class Api(unittest.TestCase):
@@ -86,6 +89,21 @@ class Api(unittest.TestCase):
             one = client.get(f"/api/tasks/{FIRST}/ideas/{ideas[-1]['id']}").json()
             self.assertEqual(one["parents"], ideas[-1]["parents"])
 
+    def test_all_ideas(self):
+        ideas = client.get("/api/ideas").json()
+        self.assertEqual(len(ideas), sum(t["ideaCount"] for t in client.get("/api/tasks").json()))
+        self.assertTrue(all(i["task"] in TASKS for i in ideas))
+
+    def test_reports(self):
+        r = client.get("/api/report.md")
+        self.assertEqual(r.status_code, 200)
+        self.assertTrue(r.headers["content-type"].startswith("text/markdown"))
+        title = client.get(f"/api/tasks/{FIRST}").json()["title"]
+        self.assertIn(f"## {title}", r.text)
+        r = client.get(f"/api/tasks/{FIRST}/report.md")
+        self.assertTrue(r.text.startswith(f"# {title}"))
+        self.assertEqual(client.get("/api/tasks/no-such-task/report.md").status_code, 404)
+
     def test_not_found(self):
         for url in ("/api/tasks/no-such-task", "/api/tasks/no-such-task/ideas", f"/api/tasks/{FIRST}/ideas/no-such-idea",
                     "/api/nope"):
@@ -100,7 +118,8 @@ class Api(unittest.TestCase):
 
     def test_pages(self):
         r = client.get("/")
-        self.assertEqual((r.status_code, r.headers["location"]), (302, f"/{FIRST}"))
+        self.assertEqual((r.status_code, r.headers["location"]), (302, "/overview"))
+        self.assertIn(client.get("/overview").status_code, (200, 503))
         r = client.get(f"/{FIRST}.html")
         self.assertEqual((r.status_code, r.headers["location"]), (301, f"/{FIRST}"))
         self.assertIn(client.get(f"/{FIRST}").status_code, (200, 503))  # 503 until the frontend is built

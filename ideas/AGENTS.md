@@ -31,8 +31,20 @@ Files are read on every request, so an edit shows after a page reload. No restar
 - Validate after every edit, from `ideas/backend`: `python -m unittest test_api`
 
 To start the server: `python ideas/backend/app.py` (http://127.0.0.1:8000, `--port` to change). Check whether it is
-already running first. To read through the API: `GET /api/project`, `/api/tasks`, `/api/tasks/{task}`, `/api/tasks/{task}/ideas`,
+already running first. To read through the API: `GET /api/project`, `/api/tasks`, `/api/ideas` (every idea, with its `task`), `/api/tasks/{task}`, `/api/tasks/{task}/ideas`,
 `/api/tasks/{task}/ideas/{idea}`; the schema is at `/api/docs`.
+
+## What the user sees
+
+- **Overview** (`/overview`, the start page): totals, results per task (from each task's `achieved` rows), a pipeline
+  board of ideas by `stage`, Next steps (ideas with `next`) and recent activity (by `date`).
+- **Idea graph** per task (`/<task>`): search, verdict and tag filters, and the details of an idea.
+  `/<task>#idea=<id>` opens one idea; use such links when you report to the user.
+- **Task tree** (`/<task>#tree`).
+- **Reports**: `/api/report.md` (whole project) and `/api/tasks/<task>/report.md`, Markdown made from the same data.
+  Read them for a quick summary of the state of the project.
+
+So the overview is only right if you keep `stage`, `verdict`, `date`, `next`, `best` and the `achieved` rows current.
 
 ## An idea
 
@@ -56,7 +68,7 @@ already running first. To read through the API: `GET /api/project`, `/api/tasks`
 }
 ```
 
-All fields are required except `best`, `edge` and `edgeWhy`.
+All fields are required except `best`, `edge`, `edgeWhy`, `next`, `tags` and `links`.
 
 | Field | Meaning |
 |---|---|
@@ -67,13 +79,16 @@ All fields are required except `best`, `edge` and `edgeWhy`.
 | `edge`, `edgeWhy` | Short arrow label, and why this idea followed its parent (shown on hover) |
 | `date` | Text, e.g. `2027-01-15` |
 | `tested` | How many units (see `unit` in the project file) the idea has been run on, as an integer |
-| `stage` | Free text. Use `Planned`, `Not run`, `Cheap test`, `Full run` or `Done` |
+| `stage` | One of the project's `stages` (see the project file), so it lands in the right pipeline column |
 | `scope` | What was or will be run, on which models and data, and what was left out |
 | `summary` | The method, and any success rule fixed before running |
 | `experiments` | Result rows, see below |
 | `final` | The conclusion so far, in plain words, including why it failed if it did |
 | `code`, `results` | Paths relative to the project root. List only paths that exist |
 | `best` | `true` on the idea with the best result so far; remove it from the previous one |
+| `next` | The next planned step, one sentence. Shown under Next steps on the overview. Remove it once done |
+| `tags` | Short labels for filtering the graph, e.g. `["7B", "analysis"]` |
+| `links` | `[{"label": "Kaggle run", "url": "https://..."}]`: notebooks, runs, papers, discussions |
 
 | Verdict | Use when |
 |---|---|
@@ -162,11 +177,13 @@ be left out; the defaults are shown.
     "baseline": "Published vs our baseline",
     "input": "Input",
     "output": "Expected output"
-  }
+  },
+  "stages": ["Planned", "Not run", "Cheap test", "Full run", "Done"]
 }
 ```
 
-`unit` is what `tested` and `total` count (questions, images, episodes, proteins). `sets` and `types` name the task
+`stages` are the columns of the overview's pipeline board, in order; an idea whose `stage` is not one of them goes to
+an Other column. `unit` is what `tested` and `total` count (questions, images, episodes, proteins). `sets` and `types` name the task
 tree's levels. `model`, `published`, `reproduced` and `best` are the columns of the `achieved` rows. When a project
 has no published reference, leave those scores `null`.
 

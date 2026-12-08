@@ -3,8 +3,10 @@ import { getIdeas, getProject, getTask, getTasks } from "./api.js";
 import { Labels } from "./labels.js";
 import { reducedMotion } from "./constants.js";
 import TaskPage from "./components/TaskPage.jsx";
+import Overview from "./components/Overview.jsx";
+import { OVERVIEW } from "./components/Nav.jsx";
 
-// The address is /<task>; "/" goes to the first task.
+// The address is /overview or /<task>; "/" goes to the overview.
 const taskFromPath = () => decodeURIComponent(location.pathname.split("/").filter(Boolean)[0] || "");
 
 export default function App() {
@@ -21,30 +23,31 @@ export default function App() {
     return () => removeEventListener("popstate", back);
   }, []);
   useEffect(() => {
-    if (tasks && !taskId && tasks.length) {
-      history.replaceState(null, "", "/" + tasks[0].id);
-      setTaskId(tasks[0].id);
+    if (tasks && !taskId) {
+      history.replaceState(null, "", "/" + OVERVIEW);
+      setTaskId(OVERVIEW);
     }
   }, [tasks, taskId]);
   // Switching task: the current graph fades out while the next task loads, then the next one fades in.
   const shown = useRef(false);  // a task has been on screen, so the next one fades in
   const [leaving, setLeaving] = useState(false);
   useEffect(() => {
-    if (!taskId) return;
+    if (!taskId || taskId === OVERVIEW) return;
     let live = true;
     setError(null);
     if (shown.current) setLeaving(true);
     const fade = new Promise(r => setTimeout(r, shown.current && !reducedMotion() ? 200 : 0));
     Promise.all([getTask(taskId), getIdeas(taskId), fade])
-      .then(([task, ideas]) => { if (live) { setPage({ task, ideas }); setLeaving(false); } },
+      .then(([task, ideas]) => { if (live) { setPage({ task, ideas, load: Date.now() }); setLeaving(false); } },
         e => { if (live) { setError(e); setLeaving(false); } });
     return () => { live = false; };
   }, [taskId]);
   useEffect(() => { if (page) shown.current = true; }, [page]);
 
-  const navigate = id => {
+  // hash: e.g. "#idea=vote" to open one idea of the task
+  const navigate = (id, hash = "") => {
     if (id === taskId) return;
-    history.pushState(null, "", "/" + id);
+    history.pushState(null, "", "/" + id + hash);
     setTaskId(id);
   };
 
@@ -57,7 +60,10 @@ export default function App() {
     </main>
   );
   // keep the previous task on screen until the next one has arrived
-  if (!project || !tasks || !page) return null;
-  return <Labels.Provider value={project.labels}><TaskPage key={page.task.id} tasks={tasks} task={page.task} ideas={page.ideas} onNavigate={navigate}
+  if (!project || !tasks) return null;
+  if (taskId === OVERVIEW) return <Labels.Provider value={project.labels}>
+    <Overview project={project} tasks={tasks} onNavigate={navigate} /></Labels.Provider>;
+  if (!page) return null;
+  return <Labels.Provider value={project.labels}><TaskPage key={page.task.id + page.load} tasks={tasks} task={page.task} ideas={page.ideas} onNavigate={navigate}
     leaving={leaving} fadeIn={shown.current} projectTitle={project.title} /></Labels.Provider>;
 }

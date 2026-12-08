@@ -4,7 +4,7 @@ import { ideaLayout, treeLayout } from "../layout.js";
 import { Viewport } from "../viewport.js";
 import Canvas, { Edge, Node } from "./Canvas.jsx";
 import EdgeTip from "./EdgeTip.jsx";
-import Header from "./Header.jsx";
+import Header, { matchesFilter } from "./Header.jsx";
 import SidePanel from "./SidePanel.jsx";
 import { useLabels } from "../labels.js";
 
@@ -19,7 +19,10 @@ export default function TaskPage({ tasks, task, ideas, onNavigate, leaving, fade
     let id = requestAnimationFrame(() => { id = requestAnimationFrame(() => setEntering(false)); });
     return () => cancelAnimationFrame(id);
   }, [entering]);
+  // the address: #tree for the task tree, #idea=<id> for one open idea
+  const linked = useRef(location.hash.match(/^#idea=(.+)$/)?.[1]);
   const [view, setView] = useState(() => (location.hash === "#tree" ? "tree" : "idea"));  // the view drawn
+  const [filter, setFilter] = useState({ q: "", verdicts: new Set(), tag: "" });
   const [pressed, setPressed] = useState(view);  // the view chosen (ahead of `view` while fading)
   const [hidden, setHidden] = useState(false);
   const [sel, setSel] = useState(null);  // selected node of the current layout
@@ -34,7 +37,20 @@ export default function TaskPage({ tasks, task, ideas, onNavigate, leaving, fade
   const layout = view === "tree" ? treeView : ideaView;
 
   useEffect(() => { document.title = `${task.title} · ${projectTitle}`; }, [task.title, projectTitle]);
-  useEffect(() => { history.replaceState(null, "", view === "tree" ? "#tree" : location.pathname + location.search); }, [view]);
+  const matching = useMemo(() => new Set(ideas.filter(i => matchesFilter(i, filter)).map(i => i.id)), [ideas, filter]);
+
+  // open the idea named in the address once, then keep the address in step with what is shown
+  useEffect(() => {
+    if (!linked.current) return;
+    const n = ideaView.nodes.find(x => x.key === decodeURIComponent(linked.current));
+    linked.current = null;
+    if (n) setSel(n);
+  }, [ideaView]);
+  useEffect(() => {
+    if (linked.current) return;
+    const hash = view === "tree" ? "#tree" : sel?.idea ? "#idea=" + encodeURIComponent(sel.key) : "";
+    history.replaceState(null, "", location.pathname + location.search + hash);
+  }, [view, sel]);
 
   // fit the view whenever it changes (also once the header has its final height) and on resize
   useLayoutEffect(() => {
@@ -95,16 +111,17 @@ export default function TaskPage({ tasks, task, ideas, onNavigate, leaving, fade
           onBackground={close} onPanStart={() => setTip(null)}>
           {layout.edges.map(e => tree
             ? <Edge key={e.key} d={e.d} />
-            : <Edge key={e.key} d={e.d} on={tip?.edge === e}
+            : <Edge key={e.key} d={e.d} on={tip?.edge === e} dim={!matching.has(e.to.key) || !matching.has(e.from.key)}
                 onHover={(x, y) => setTip(x == null ? null : { edge: e, x, y })} />)}
           {layout.nodes.map(n => (
             <Node key={n.key} n={n} ref={el => { nodeEls.current[n.key] = el; }} selected={sel?.key === n.key}
+              dim={!tree && !matching.has(n.key)}
               onOpen={fromKey => (fromKey ? setSel(n) : open(n))} />
           ))}
         </Canvas>
       </div>
       <Header ref={topRef} tasks={tasks} task={task} ideas={ideas} view={view} pressed={pressed}
-        onView={switchTo} onNavigate={onNavigate} />
+        onView={switchTo} onNavigate={onNavigate} filter={filter} onFilter={setFilter} matches={matching.size} />
       <div className="panel zoom">
         <button title="Zoom in" aria-label="Zoom in" onClick={() => vp.current.zoomMiddle(1 / 1.25)}>+</button>
         <span>{zoomPct}%</span>

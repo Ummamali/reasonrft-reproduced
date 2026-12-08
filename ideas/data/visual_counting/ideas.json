@@ -122,6 +122,7 @@
    ["7B ID, 1000 q", "not run", null, "", "", "", null]
   ],
   "final": "Large, significant gain where the model fails at the steps (out-of-domain 2-step questions): 2B DS 67.6 vs majority vote 53.5 on the 800 test questions (+150 −37), and it carries over unchanged to 7B DS (68.9 vs 54.1, +191 −43). Best Visual Counting result so far. No gain in-domain, where the baseline is already about 96% (2B ID 96.4 vs 97.0). Next: improve the counts themselves (the off-by-one errors); 7B ID still to run.",
+  "next": "Run VC-7B-RFT-ID with the frozen vote of 10 (counting.ipynb, set RUN; about 5-6 h on Kaggle).",
   "code": ["counting.ipynb", "counting/"],
   "results": ["counting/counting_out/report_pilot.json", "counting/counting_out/report_test.json", "counting/counting_out/choice.json", "counting/counting_out/VC-2B-RFT-DS/", "counting/counting_out/report_VC-2B-RFT-ID_all.json", "counting/counting_out/report_VC-7B-RFT-DS_all.json", "counting/counting_out/VC-2B-RFT-ID/", "counting/counting_out/VC-7B-RFT-DS/"]
  }

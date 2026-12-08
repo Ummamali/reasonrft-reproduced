@@ -56,6 +56,11 @@ class Task(BaseModel):
     about: About
 
 
+class Link(BaseModel):
+    label: str
+    url: str
+
+
 class Idea(BaseModel):
     id: str
     title: str
@@ -72,6 +77,9 @@ class Idea(BaseModel):
     code: list[str]
     results: list[str]
     best: Optional[bool] = None
+    next: Optional[str] = Field(None, description="The next step planned for this idea; shown on the overview")
+    tags: list[str] = Field(default_factory=list, description="Free labels for filtering, e.g. 7B, cheap, analysis")
+    links: list[Link] = Field(default_factory=list, description="Notebooks, runs, papers, discussions")
     edge: Optional[str] = Field(None, description="Short label of the arrow from the parent")
     edgeWhy: Optional[str] = Field(None, description="Why this idea followed its parent")
 
@@ -94,6 +102,12 @@ class Project(BaseModel):
     title: str = Field("Idea tracker", description="Project name, shown in the browser tab")
     description: str = ""
     labels: Labels = Field(default_factory=Labels)
+    stages: list[str] = Field(default_factory=lambda: ["Planned", "Not run", "Cheap test", "Full run", "Done"],
+                              description="Columns of the pipeline board, in order; ideas in other stages go to 'Other'")
+
+
+class IdeaInTask(Idea):
+    task: str = Field(description="Id of the task the idea belongs to")
 
 
 class Error(BaseModel):

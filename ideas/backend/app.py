@@ -8,6 +8,9 @@ Every endpoint is GET; nothing can be changed through the web app. The data fold
     GET /api/tasks/{task}                one task: title, size, about (examples, sets, scores)
     GET /api/tasks/{task}/ideas          the task's ideas, in drawing order
     GET /api/tasks/{task}/ideas/{idea}   one idea
+    GET /api/ideas                       every idea of every task, each with its task id
+    GET /api/report.md                   the whole project as a Markdown report
+    GET /api/tasks/{task}/report.md      one task as a Markdown report
 """
 import argparse
 import mimetypes
@@ -18,7 +21,8 @@ from fastapi import APIRouter, FastAPI, HTTPException
 from fastapi.responses import FileResponse, PlainTextResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 
-from models import Error, Idea, Project, Task, TaskSummary
+from models import Error, Idea, IdeaInTask, Project, Task, TaskSummary
+from report import project_report, task_report
 from store import NotFound, Store
 
 HERE = Path(__file__).resolve().parent
@@ -44,6 +48,32 @@ api = APIRouter(prefix="/api", tags=["ideas"], responses={404: {"model": Error}}
 @api.get("/project", response_model=Project, summary="Get the project title and interface wording")
 def get_project():
     return Project.model_validate(store.project())
+
+
+def project_dict():
+    return get_project().model_dump()
+
+
+@api.get("/ideas", response_model=list[IdeaInTask], response_model_exclude_none=True,
+         summary="List every idea of every task")
+def list_all_ideas():
+    return [{**i, "task": t} for t in store.task_ids() for i in store.ideas(t)]
+
+
+MD = {"content": {"text/markdown": {}}, "description": "A Markdown report"}
+
+
+@api.get("/report.md", response_class=PlainTextResponse, responses={200: MD}, summary="The whole project as Markdown")
+def get_project_report():
+    tasks = [(t, store.task(t), store.ideas(t)) for t in store.task_ids()]
+    return PlainTextResponse(project_report(project_dict(), tasks), media_type="text/markdown; charset=utf-8")
+
+
+@api.get("/tasks/{task_id}/report.md", response_class=PlainTextResponse, responses={200: MD},
+         summary="One task as Markdown")
+def get_task_report(task_id: str):
+    task, ideas = found(store.task, task_id), store.ideas(task_id)
+    return PlainTextResponse(task_report(task_id, task, ideas, project_dict()), media_type="text/markdown; charset=utf-8")
 
 
 @api.get("/tasks", response_model=list[TaskSummary], summary="List the tasks")
@@ -91,9 +121,12 @@ def index():
     return FileResponse(DIST / "index.html", headers={"Cache-Control": "no-cache"})
 
 
+OVERVIEW = "overview"  # address of the overview page; a task cannot use this id
+
+
 @app.get("/", include_in_schema=False)
 def home():
-    return RedirectResponse("/" + store.task_ids()[0], status_code=302)
+    return RedirectResponse("/" + OVERVIEW, status_code=302)
 
 
 @app.get("/{page}", include_in_schema=False)
@@ -101,7 +134,7 @@ def page(page: str):
     tasks = store.task_ids()
     if page.endswith(".html") and page[:-5] in tasks:  # addresses of the old static pages
         return RedirectResponse("/" + page[:-5], status_code=301)
-    if page in tasks:
+    if page in tasks or page == OVERVIEW:
         return index()
     file = (DIST / page).resolve()  # top-level files of the build, e.g. favicon.svg
     if file.parent == DIST.resolve() and file.is_file():

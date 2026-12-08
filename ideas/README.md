@@ -1,6 +1,6 @@
 # Idea tracker
 
-A read-only web app for any research project: for each task, an idea graph (what grew out of what, verdicts,
+A read-only web app for any research project: an overview page (results, pipeline board, next steps, activity) and, for each task, an idea graph (what grew out of what, verdicts,
 experiments) and a task tree (sets, their types, examples, scores). Python (FastAPI) REST backend, React (Vite) frontend.
 The project's data is in `data/` (or the folder named by the `IDEAS_DATA` environment variable).
 
@@ -33,6 +33,7 @@ http://localhost:5173 (changes show at once; `/api` is passed to the backend).
 backend/app.py          FastAPI app: the REST API and the built frontend
 backend/models.py       response models (the shape of every resource)
 backend/store.py        reads the JSON files
+backend/report.py       the Markdown reports
 backend/test_api.py     tests for the API and the data files: python ideas/backend/test_api.py
 frontend/src/           React app: App.jsx (routing, loading), components/, layout.js (node positions),
                         viewport.js (zoom and pan), styles.css
@@ -50,6 +51,9 @@ Read-only: every endpoint is GET (other methods get 405).
 | Path | Returns |
 |---|---|
 | `/api/project` | project title and interface wording (defaults filled in) |
+| `/api/ideas` | every idea of every task, each with its `task` |
+| `/api/report.md` | the whole project as a Markdown report |
+| `/api/tasks/{task}/report.md` | one task as a Markdown report |
 | `/api/tasks` | tasks in tab order: `[{id, title, ideaCount, url}]` |
 | `/api/tasks/{task}` | the task (`task.json`) |
 | `/api/tasks/{task}/ideas` | the task's ideas (`ideas.json`) |

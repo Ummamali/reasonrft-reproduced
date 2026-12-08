@@ -89,6 +89,7 @@
    ["PRM separation within questions (AUC, lowest step)", 0.62, null, "", "", "", null]
   ],
   "final": "Not confirmed on the test split (2026-12-07): on the other 600 questions the PRM pick (product, chosen on the pilot) scores 40.3 vs the vote of 8 39.0 (+62 −54, p 0.52); the rule fixed in advance (higher and p < 0.05) is not met. It still beats the single answer (40.3 vs 35.8, +94 −67, p 0.040), about as much as the vote does. The pilot gain (48 vs 37 on the score half) did not repeat: the PRM separates right from wrong answers only weakly (AUC 0.59). The mean-step variant scored 42.0 on the test, but it was not the one chosen. Still the best Structure Perception number we have, but no better than voting. Pilot: score half 48.0 vs 37.0 vs 35.0; all 200 48.0 vs 43.0 vs 35.0. In-domain (SP-2B-RFT-ID, GeoMath, all 820, method fixed in advance, run 2026-12-07 on Kaggle, about 1 h): PRM pick 52.07 vs vote of 8 52.2 (+60 −61, p 1.0), not confirmed; both beat the single answer 48.8 (PRM +93 −66, p 0.039; vote +81 −53, p 0.019). 7B DS (SP-7B-RFT-DS, all 800, method fixed in advance, 2026-12-08, about 2.3 h on Kaggle): PRM pick 57.12 vs vote of 8 55.62 (+61 −49, p 0.29), not confirmed; both beat the single answer 49.4 (PRM +122 −60; vote +103 −53, p 0.0001). Results in assist/assist_out/ (report_pilot.json, report_test.json, report_SP-2B-RFT-ID_all.json, report_SP-7B-RFT-DS_all.json).",
+  "next": "Run SP-7B-RFT-ID with the frozen product method (assist.ipynb, set RUN).",
   "code": ["assist.ipynb", "assist/prm.py"],
   "results": ["assist/assist_out/"]
  },
