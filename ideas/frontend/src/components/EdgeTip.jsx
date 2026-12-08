@@ -1,4 +1,5 @@
 import { useLayoutEffect, useRef } from "react";
+import { Gloss } from "../Gloss.jsx";
 
 // Tooltip for a hovered arrow: why the child idea followed the parent. Placed beside the pointer, kept on screen.
 export default function EdgeTip({ edge, x, y }) {
@@ -17,7 +18,7 @@ export default function EdgeTip({ edge, x, y }) {
       <h3>{from.title} → {to.title}</h3>
       {to.idea.edge && <b>{to.idea.edge}</b>}
       <b>Why this idea followed</b>
-      <p>{to.idea.edgeWhy || "No explanation written yet."}</p>
+      <p><Gloss>{to.idea.edgeWhy || "No explanation written yet."}</Gloss></p>
     </div>
   );
 }

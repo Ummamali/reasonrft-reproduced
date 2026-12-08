@@ -12,5 +12,30 @@
     "baseline": "Paper vs our reproduction",
     "input": "Input to the model",
     "output": "Expected output"
+  },
+  "glossary": {
+    "ID": "In-domain: test data from the same source as the training data.",
+    "DS": "Domain shift: test data that looks different from the training data.",
+    "DS-D": "Visual Counting domain shift, direct questions (750).",
+    "DS-M": "Visual Counting domain shift, mixed add-and-subtract questions (250).",
+    "DS-L": "Spatial Transformation domain shift: the after image is seen from the left camera.",
+    "DS-R": "Spatial Transformation domain shift: the after image is seen from the right camera.",
+    "VC": "Visual Counting task.",
+    "SP": "Structure Perception task (geometry).",
+    "ST": "Spatial Transformation task.",
+    "RFT": "Reason-RFT: supervised warm-up with worked reasoning, then reinforcement learning (GRPO). The paper's method.",
+    "GRPO": "Group Relative Policy Optimization, the reinforcement learning method used to train Reason-RFT.",
+    "PRM": "Process reward model: scores each reasoning step, not only the final answer.",
+    "2B": "Qwen2-VL-2B, the smaller model (2 billion parameters).",
+    "7B": "Qwen2-VL-7B, the larger model (7 billion parameters).",
+    "pilot": "A small first run (usually 200 questions) to choose settings before the held-out test questions are scored.",
+    "sign test": "Counts questions one method gets right and the other wrong (+ / −); p is the chance of such a split if both were equal.",
+    "majority vote": "Several answers are sampled and the most common one is kept.",
+    "CLEVR": "Synthetic scenes of simple 3D shapes; the Visual Counting training and in-domain data.",
+    "Super-CLEVR": "CLEVR-style scenes with vehicles; the Visual Counting domain-shift data.",
+    "TRANCE": "Before/after scene pairs for Spatial Transformation.",
+    "Geometry3K": "Geometry diagram questions; the Structure Perception domain-shift data.",
+    "GeoMath": "Geometry questions; the Structure Perception in-domain data.",
+    "OWLv2": "An open-vocabulary object detector, used to find objects in Spatial Transformation scenes."
   }
 }

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { getAttention } from "../api.js";
+import { Gloss } from "../Gloss.jsx";
 import { LABEL, signed, totalOf } from "../constants.js";
 import { useLabels } from "../labels.js";
 
@@ -7,8 +8,10 @@ const num = v => (v == null ? "—" : v.toFixed(1));
 const imgSrc = src => (/^(\/|https?:)/.test(src) ? src : "/" + src);
 
 // ---- an idea
-export function IdeaDetails({ idea, task }) {
+export function IdeaDetails({ idea, task, ideas }) {
   const L = useLabels();
+  const [other, setOther] = useState(null);  // the idea compared with this one
+  if (other) return <Compare a={idea} b={other} task={task} ideas={ideas} onBack={() => setOther(null)} />;
   const v = idea.verdict, total = totalOf(task), share = 100 * idea.tested / total;
   return (
     <>
@@ -20,26 +23,62 @@ export function IdeaDetails({ idea, task }) {
         {idea.date} · {idea.stage}
         {(idea.tags || []).map(t => <span key={t} className="tag">{t}</span>)}
         <CopyLink />
+        {ideas?.length > 1 && (
+          <select className="cmp" aria-label="Compare with another idea" value=""
+            onChange={e => setOther(ideas.find(i => i.id === e.target.value))}>
+            <option value="">Compare with…</option>
+            {ideas.filter(i => i.id !== idea.id).map(i => <option key={i.id} value={i.id}>{i.title}</option>)}
+          </select>
+        )}
       </div>
       <IdeaFindings task={task.id} idea={idea.id} />
       <b>Tested so far</b>
       <div className="pbar">
         <div className="pfill" style={{ width: Math.max(idea.tested > 0 ? 1 : 0, share) + "%", background: `var(--${v})` }} />
       </div>
-      <p>{idea.stage}: {idea.tested.toLocaleString()} of {total.toLocaleString()} {L.unit} ({share.toFixed(1)}%). {idea.scope}</p>
+      <p>{idea.stage}: {idea.tested.toLocaleString()} of {total.toLocaleString()} {L.unit} ({share.toFixed(1)}%). <Gloss>{idea.scope}</Gloss></p>
       <b>The idea</b>
-      <p>{idea.summary}</p>
+      <p><Gloss>{idea.summary}</Gloss></p>
       {v === "base" && <PaperTable about={task.about} />}
       {idea.experiments.length > 0 && <><b>Experiments</b><ExperimentTable rows={idea.experiments} /></>}
       <b>Final verdict</b>
-      <p>{idea.final}</p>
-      {idea.next && <><b>Next step</b><p className="next">{idea.next}</p></>}
+      <p><Gloss>{idea.final}</Gloss></p>
+      {idea.next && <><b>Next step</b><p className="next"><Gloss>{idea.next}</Gloss></p></>}
       {idea.links?.length > 0 && (
         <><b>Links</b><ul>{idea.links.map(l => <li key={l.url}><a href={l.url} target="_blank" rel="noreferrer">{l.label}</a></li>)}</ul></>
       )}
       <PathList heading="Code" paths={idea.code} none="No code written yet." />
       <PathList heading="Saved results" paths={idea.results} none="No results saved in the project." />
     </>
+  );
+}
+
+// two ideas side by side
+function Compare({ a, b, task, ideas, onBack }) {
+  const L = useLabels();
+  const total = totalOf(task);
+  const title = id => ideas.find(i => i.id === id)?.title ?? id;
+  const rows = [
+    ["Verdict", i => <span className={"pill v-" + i.verdict}>{LABEL[i.verdict]}{i.best ? " ★" : ""}</span>],
+    ["Stage", i => `${i.stage} · ${i.date}`],
+    ["Tested", i => `${i.tested.toLocaleString()} of ${total.toLocaleString()} ${L.unit} (${(100 * i.tested / total).toFixed(1)}%)`],
+    ["Grew out of", i => i.parents.map(title).join(", ") || "—"],
+    ["The idea", i => <Gloss>{i.summary}</Gloss>],
+    ["Experiments", i => i.experiments.length ? (
+      <ul>{i.experiments.map(([label, score, ref, refName], k) => (
+        <li key={k}><Gloss>{label}</Gloss>: <b className="num">{typeof score === "number" ? score.toFixed(1) : score}</b>
+          {typeof ref === "number" && <span className="muted"> vs {ref.toFixed(1)} {refName}</span>}</li>))}</ul>) : "—"],
+    ["Final verdict", i => <Gloss>{i.final}</Gloss>],
+    ["Next step", i => i.next ? <Gloss>{i.next}</Gloss> : "—"],
+  ];
+  return (
+    <div className="compare">
+      <button className="link back" onClick={onBack}>← Back to {a.title}</button>
+      <table>
+        <thead><tr><th></th><th>{a.title}</th><th>{b.title}</th></tr></thead>
+        <tbody>{rows.map(([name, f]) => <tr key={name}><th>{name}</th><td>{f(a)}</td><td>{f(b)}</td></tr>)}</tbody>
+      </table>
+    </div>
   );
 }
 
@@ -100,7 +139,7 @@ function ExperimentTable({ rows }) {
           const tone = /^\+[0-9.]*[1-9]/.test(d) ? "up" : /^[−-]/.test(d) ? "down" : "";
           return (
             <tr key={k}>
-              <td>{label}</td>
+              <td><Gloss>{label}</Gloss></td>
               <td className={typeof score === "number" ? "r" : "r wrap"}>{typeof score === "number" ? score.toFixed(1) : score}</td>
               <td className="r muted">{typeof ref === "number" ? ref.toFixed(1) + " " : ""}{refName && <small>{refName}</small>}</td>
               <td className={"r " + tone}>{d}</td>

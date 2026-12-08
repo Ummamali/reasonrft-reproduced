@@ -175,3 +175,26 @@ table.exp { border-collapse:collapse; width:100%; margin-top:4px; font-variant-n
   .story li { display:flex; gap:6px; align-items:center; }
   .story .why { color:var(--muted); font-style:italic; }
   .story .step { border-radius:99px; padding:1px 9px; } .story .step a { color:inherit !important; text-decoration:none; font-weight:600; }
+  /* glossary */
+  abbr.gloss { text-decoration:underline dotted var(--muted); text-underline-offset:3px; cursor:help; }
+  .glossary { display:grid; grid-template-columns:repeat(auto-fill, minmax(300px, 1fr)); gap:8px 20px; margin:0; font-size:13px; }
+  .glossary div { border-bottom:1px solid var(--line); padding:4px 0 6px; } .glossary dt { font-weight:600; } .glossary dd { margin:0; color:var(--muted); }
+  /* what we learned */
+  .lessons { display:grid; grid-template-columns:repeat(auto-fill, minmax(380px, 1fr)); gap:10px; margin-bottom:6px; }
+  .lesson { background:var(--card); border:1px solid var(--line); border-left:4px solid var(--unp); border-radius:8px; padding:8px 12px; font-size:13px; }
+  .lesson a { font-weight:600; } .lesson p { margin:4px 0 0; color:var(--muted); display:-webkit-box; -webkit-line-clamp:4; -webkit-box-orient:vertical; overflow:hidden; }
+  .lesson:hover p { -webkit-line-clamp:unset; }
+  /* compare two ideas */
+  #side:has(.compare) { width:min(1000px, 100vw); }
+  select.cmp { font:inherit; font-size:12px; padding:1px 4px; border:1px solid var(--line); border-radius:6px; background:var(--bg); color:var(--text); margin-left:auto; }
+  .compare .back { padding:0; margin-bottom:8px; font-size:13px; }
+  .compare table { width:100%; border-collapse:collapse; table-layout:fixed; }
+  .compare th, .compare td { text-align:left; vertical-align:top; padding:8px 10px 8px 0; border-bottom:1px solid var(--line); }
+  .compare thead th { font-size:15px; } .compare tbody th { width:110px; color:var(--muted); font-size:12px; font-weight:600; }
+  .compare ul { padding-left:16px !important; } #side .compare b.num { display:inline; margin:0; color:var(--text); font-size:13px; text-transform:none; letter-spacing:0; }
+  .compare .muted { color:var(--muted); }
+  /* keyboard shortcuts */
+  .keyhint { bottom:14px; right:14px; width:32px; height:32px; font:inherit; font-weight:700; color:var(--muted); cursor:pointer; }
+  .keys { bottom:56px; right:14px; padding:12px 16px; font-size:13px; }
+  .keys b { display:block; margin-bottom:6px; } .keys td { padding:3px 12px 3px 0; }
+  kbd { font:12px Consolas, monospace; border:1px solid var(--line); border-bottom-width:2px; border-radius:4px; padding:0 5px; background:var(--bg); }

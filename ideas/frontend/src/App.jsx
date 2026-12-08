@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { getIdeas, getProject, getTask, getTasks } from "./api.js";
 import { Labels } from "./labels.js";
+import { Glossary } from "./Gloss.jsx";
 import { reducedMotion } from "./constants.js";
 import TaskPage from "./components/TaskPage.jsx";
 import Overview from "./components/Overview.jsx";
@@ -61,9 +62,9 @@ export default function App() {
   );
   // keep the previous task on screen until the next one has arrived
   if (!project || !tasks) return null;
-  if (taskId === OVERVIEW) return <Labels.Provider value={project.labels}>
-    <Overview project={project} tasks={tasks} onNavigate={navigate} /></Labels.Provider>;
+  if (taskId === OVERVIEW) return <Labels.Provider value={project.labels}><Glossary.Provider value={project.glossary}>
+    <Overview project={project} tasks={tasks} onNavigate={navigate} /></Glossary.Provider></Labels.Provider>;
   if (!page) return null;
-  return <Labels.Provider value={project.labels}><TaskPage key={page.task.id + page.load} tasks={tasks} task={page.task} ideas={page.ideas} onNavigate={navigate}
-    leaving={leaving} fadeIn={shown.current} projectTitle={project.title} /></Labels.Provider>;
+  return <Labels.Provider value={project.labels}><Glossary.Provider value={project.glossary}><TaskPage key={page.task.id + page.load} tasks={tasks} task={page.task} ideas={page.ideas} onNavigate={navigate}
+    leaving={leaving} fadeIn={shown.current} projectTitle={project.title} /></Glossary.Provider></Labels.Provider>;
 }

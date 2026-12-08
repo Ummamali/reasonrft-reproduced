@@ -102,6 +102,8 @@ class Project(BaseModel):
     title: str = Field("Idea tracker", description="Project name, shown in the browser tab")
     description: str = ""
     labels: Labels = Field(default_factory=Labels)
+    glossary: dict[str, str] = Field(default_factory=dict,
+                                     description="Terms and abbreviations used in the data, with a short definition each")
     stages: list[str] = Field(default_factory=lambda: ["Planned", "Not run", "Cheap test", "Full run", "Done"],
                               description="Columns of the pipeline board, in order; ideas in other stages go to 'Other'")
 

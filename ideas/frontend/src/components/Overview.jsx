@@ -4,6 +4,7 @@ import { LABEL, LEGEND, signed, totalOf } from "../constants.js";
 import { useLabels } from "../labels.js";
 import Nav, { OVERVIEW } from "./Nav.jsx";
 import { chain } from "../lineage.js";
+import { Gloss } from "../Gloss.jsx";
 
 const num = v => (v == null ? "—" : v.toFixed(1));
 const VERDICTS = LEGEND.map(([v]) => v);
@@ -43,6 +44,16 @@ export default function Overview({ project, tasks, onNavigate }) {
       </header>
       {error && <p className="message">Could not load the overview: {error.message}.</p>}
       {data && <Body data={data} tasks={tasks} stages={project.stages} L={L} IdeaLink={IdeaLink} />}
+      {data && Object.keys(project.glossary).length > 0 && (
+        <section>
+          <h2 id="glossary">Glossary</h2>
+          <p className="sub">Terms used in this project. In the idea details they are underlined; hover one for its meaning.</p>
+          <dl className="glossary">
+            {Object.entries(project.glossary).sort(([a], [b]) => a.localeCompare(b, undefined, { sensitivity: "base" }))
+              .map(([term, def]) => <div key={term}><dt>{term}</dt><dd>{def}</dd></div>)}
+          </dl>
+        </section>
+      )}
     </div>
   );
 }
@@ -102,12 +113,14 @@ function Body({ data, tasks, stages, L, IdeaLink }) {
         </div>
       </section>
 
+      <Lessons ideas={work.filter(i => i.verdict === "unp")} title={title} IdeaLink={IdeaLink} />
+
       <div className="two">
         <section>
           <h2>Next steps</h2>
           {next.length ? (
             <ul className="list">
-              {next.map(i => <li key={i.task + i.id}><IdeaLink idea={i} /> <span className="small">{title(i.task)}</span><p>{i.next}</p></li>)}
+              {next.map(i => <li key={i.task + i.id}><IdeaLink idea={i} /> <span className="small">{title(i.task)}</span><p><Gloss>{i.next}</Gloss></p></li>)}
             </ul>
           ) : <p className="sub">No idea has a next step yet. Add <code>"next"</code> to an idea in its <code>ideas.json</code>.</p>}
         </section>
@@ -128,6 +141,28 @@ function Body({ data, tasks, stages, L, IdeaLink }) {
         </section>
       </div>
     </main>
+  );
+}
+
+// negative results and why they failed, so the same dead end is not tried twice
+function Lessons({ ideas, title, IdeaLink }) {
+  const [open, setOpen] = useState(false);
+  if (!ideas.length) return null;
+  const sorted = [...ideas].sort((a, b) => b.date.localeCompare(a.date));
+  return (
+    <section>
+      <h2>What we learned <span className="small">{ideas.length} negative results</span></h2>
+      <p className="sub">Ideas that did not work, with the verdict written for each. Check here before trying something similar.</p>
+      <div className="lessons">
+        {(open ? sorted : sorted.slice(0, 4)).map(i => (
+          <div key={i.task + i.id} className="lesson">
+            <div><IdeaLink idea={i} /> <span className="small">{title(i.task)} · {i.date}</span></div>
+            <p><Gloss>{i.final}</Gloss></p>
+          </div>
+        ))}
+      </div>
+      {sorted.length > 4 && <button className="link" onClick={() => setOpen(!open)}>{open ? "Show fewer" : `Show all ${sorted.length}`}</button>}
+    </section>
   );
 }
 

@@ -24,7 +24,8 @@ export default function TaskPage({ tasks, task, ideas, onNavigate, leaving, fade
   const linked = useRef(location.hash.match(/^#idea=(.+)$/)?.[1]);
   const [view, setView] = useState(() => (location.hash === "#tree" ? "tree" : "idea"));  // the view drawn
   const [filter, setFilter] = useState({ q: "", verdicts: new Set(), tag: "" });
-  const [showPath, setShowPath] = useState(false);  // highlight the ideas that led to the best one
+  const [showPath, setShowPath] = useState(false);
+  const [help, setHelp] = useState(false);  // the list of keyboard shortcuts  // highlight the ideas that led to the best one
   const [pressed, setPressed] = useState(view);  // the view chosen (ahead of `view` while fading)
   const [hidden, setHidden] = useState(false);
   const [sel, setSel] = useState(null);  // selected node of the current layout
@@ -90,9 +91,21 @@ export default function TaskPage({ tasks, task, ideas, onNavigate, leaving, fade
     setSel(null);
   };
   useEffect(() => {
-    const esc = e => { if (e.key === "Escape") close(); };
-    addEventListener("keydown", esc);
-    return () => removeEventListener("keydown", esc);
+    const keys = e => {
+      if (e.key === "Escape") { if (help) setHelp(false); else close(); return; }
+      if (e.ctrlKey || e.metaKey || e.altKey || e.target.closest?.("input, select, textarea")) return;
+      const act = {
+        "/": () => document.querySelector("#top input[type=search]")?.focus(),
+        "?": () => setHelp(h => !h),
+        t: () => switchTo(view === "tree" ? "idea" : "tree"),
+        f: () => vp.current.fit(),
+        b: () => bestId && view === "idea" && setShowPath(p => !p),
+        o: () => onNavigate("overview"),
+      }[e.key];
+      if (act) { e.preventDefault(); act(); }
+    };
+    addEventListener("keydown", keys);
+    return () => removeEventListener("keydown", keys);
   });
 
   // switching view fades the canvas out, swaps the view, then fades it back in
@@ -139,7 +152,18 @@ export default function TaskPage({ tasks, task, ideas, onNavigate, leaving, fade
         <button title="Fit the whole graph" onClick={() => vp.current.fit()}>Fit</button>
       </div>
       {tip && <EdgeTip {...tip} />}
-      <SidePanel ref={sideRef} sel={sel} task={task} onClose={close} />
+      <button className="panel keyhint" onClick={() => setHelp(h => !h)} title="Keyboard shortcuts (?)">?</button>
+      {help && (
+        <div className="panel keys" role="dialog" aria-label="Keyboard shortcuts">
+          <b>Keyboard shortcuts</b>
+          <table><tbody>
+            {[["/", "Search ideas"], ["t", "Switch idea graph / task tree"], ["b", "Path to the best idea"], ["f", "Fit the whole graph"],
+              ["o", "Overview"], ["Tab, Enter", "Move between ideas, open one"], ["Esc", "Close details or this list"], ["?", "Show or hide this list"]]
+              .map(([k, what]) => <tr key={k}><td><kbd>{k}</kbd></td><td>{what}</td></tr>)}
+          </tbody></table>
+        </div>
+      )}
+      <SidePanel ref={sideRef} sel={sel} task={task} ideas={ideas} onClose={close} />
     </>
   );
 }
