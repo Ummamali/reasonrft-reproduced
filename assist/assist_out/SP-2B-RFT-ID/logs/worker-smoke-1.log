@@ -1,0 +1,41 @@
+SP-2B-RFT-ID/s0: 0/4 already done
+Fetching 11 files:   0%|          | 0/11 [00:00<?, ?it/s]Fetching 11 files: 100%|██████████| 11/11 [00:00<00:00, 1740.97it/s]
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.50, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+INFO 12-07 17:25:20 __init__.py:207] Automatically detected platform cuda.
+WARNING 12-07 17:25:20 config.py:2448] Casting torch.bfloat16 to torch.float16.
+INFO 12-07 17:25:31 config.py:549] This model supports multiple tasks: {'classify', 'embed', 'score', 'generate', 'reward'}. Defaulting to 'generate'.
+WARNING 12-07 17:25:31 arg_utils.py:1131] --enable-prefix-caching is currently not supported for multimodal models in v0 and has been disabled.
+WARNING 12-07 17:25:31 cuda.py:95] To see benefits of async output processing, enable CUDA graph. Since, enforce-eager is enabled, async output processor cannot be used
+WARNING 12-07 17:25:31 config.py:685] Async output processing is not supported on the current platform type cuda.
+INFO 12-07 17:25:31 llm_engine.py:234] Initializing a V0 LLM engine (v0.7.3) with config: model='/tmp/reason_rft/models/Reason-RFT-Structure-Perception-Qwen2-VL-2B', speculative_config=None, tokenizer='/tmp/reason_rft/models/Reason-RFT-Structure-Perception-Qwen2-VL-2B', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, override_neuron_config=None, tokenizer_revision=None, trust_remote_code=True, dtype=torch.float16, max_seq_len=8192, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, disable_custom_all_reduce=False, quantization=None, enforce_eager=True, kv_cache_dtype=auto,  device_config=cuda, decoding_config=DecodingConfig(guided_decoding_backend='xgrammar'), observability_config=ObservabilityConfig(otlp_traces_endpoint=None, collect_model_forward_time=False, collect_model_execute_time=False), seed=0, served_model_name=/tmp/reason_rft/models/Reason-RFT-Structure-Perception-Qwen2-VL-2B, num_scheduler_steps=1, multi_step_stream_outputs=True, enable_prefix_caching=False, chunked_prefill_enabled=False, use_async_output_proc=False, disable_mm_preprocessor_cache=False, mm_processor_kwargs={'min_pixels': 3136, 'max_pixels': 480000}, pooler_config=None, compilation_config={"splitting_ops":[],"compile_sizes":[],"cudagraph_capture_sizes":[],"max_capture_size":0}, use_cached_outputs=False, 
+INFO 12-07 17:25:33 cuda.py:178] Cannot use FlashAttention-2 backend for Volta and Turing GPUs.
+INFO 12-07 17:25:33 cuda.py:226] Using XFormers backend.
+INFO 12-07 17:25:34 model_runner.py:1110] Starting to load model /tmp/reason_rft/models/Reason-RFT-Structure-Perception-Qwen2-VL-2B...
+INFO 12-07 17:25:35 config.py:3054] cudagraph sizes specified by model runner [] is overridden by config []
+Loading safetensors checkpoint shards:   0% Completed | 0/1 [00:00<?, ?it/s]
+Loading safetensors checkpoint shards: 100% Completed | 1/1 [00:04<00:00,  4.67s/it]
+Loading safetensors checkpoint shards: 100% Completed | 1/1 [00:04<00:00,  4.67s/it]
+
+INFO 12-07 17:25:40 model_runner.py:1115] Loading model weights took 4.1512 GB
+Keyword argument `min_pixels` is not a valid argument for this processor and will be ignored.
+Keyword argument `max_pixels` is not a valid argument for this processor and will be ignored.
+It looks like you are trying to rescale already rescaled images. If the input images have pixel values between 0 and 1, set `do_rescale=False` to avoid rescaling them again.
+Token indices sequence length is longer than the specified maximum sequence length for this model (5760 > 4096). Running this sequence through the model will result in indexing errors
+INFO 12-07 17:25:51 worker.py:267] Memory profiling takes 11.45 seconds
+INFO 12-07 17:25:51 worker.py:267] the current vLLM instance can use total_gpu_memory (14.56GiB) x gpu_memory_utilization (0.90) = 13.11GiB
+INFO 12-07 17:25:51 worker.py:267] model weights take 4.15GiB; non_torch_memory takes 0.05GiB; PyTorch activation peak memory takes 1.01GiB; the rest of the memory reserved for KV Cache is 7.90GiB.
+INFO 12-07 17:25:52 executor_base.py:111] # cuda blocks: 18484, # CPU blocks: 9362
+INFO 12-07 17:25:52 executor_base.py:116] Maximum concurrency for 8192 tokens per request: 36.10x
+INFO 12-07 17:25:56 llm_engine.py:436] init engine (profile, create kv cache, warmup model) took 16.69 seconds
+WARNING 12-07 17:26:00 utils.py:1445] The following intended overrides are not keyword-only args and and will be dropped: {'max_pixels', 'min_pixels'}
+WARNING 12-07 17:26:00 utils.py:1445] The following intended overrides are not keyword-only args and and will be dropped: {'max_pixels', 'min_pixels'}
+WARNING 12-07 17:26:00 utils.py:1445] The following intended overrides are not keyword-only args and and will be dropped: {'max_pixels', 'min_pixels'}
+WARNING 12-07 17:26:00 utils.py:1445] The following intended overrides are not keyword-only args and and will be dropped: {'max_pixels', 'min_pixels'}
+SP-2B-RFT-ID/s0: 4/4 in 10s
+SP-2B-RFT-ID/s1: 0/4 already done
+WARNING 12-07 17:26:07 utils.py:1445] The following intended overrides are not keyword-only args and and will be dropped: {'max_pixels', 'min_pixels'}
+WARNING 12-07 17:26:07 utils.py:1445] The following intended overrides are not keyword-only args and and will be dropped: {'max_pixels', 'min_pixels'}
+WARNING 12-07 17:26:07 utils.py:1445] The following intended overrides are not keyword-only args and and will be dropped: {'max_pixels', 'min_pixels'}
+WARNING 12-07 17:26:07 utils.py:1445] The following intended overrides are not keyword-only args and and will be dropped: {'max_pixels', 'min_pixels'}
+SP-2B-RFT-ID/s1: 4/4 in 7s
+[rank0]:[W1207 17:26:14.243222286 ProcessGroupNCCL.cpp:1250] Warning: WARNING: process group has NOT been destroyed before we destruct ProcessGroupNCCL. On normal program exit, the application should call destroy_process_group to ensure that any pending NCCL operations have finished in this process. In rare cases this process can exit before this point and block the progress of another member of the process group. This constraint has always been present,  but this warning has only been added since PyTorch 2.4 (function operator())

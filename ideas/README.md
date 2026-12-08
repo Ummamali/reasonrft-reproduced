@@ -52,6 +52,10 @@ Read-only: every endpoint is GET (other methods get 405).
 
 ## Changing the data
 
+One node is one idea, for every model and run under study. Running an idea on another model or run (e.g. 7B after
+2B) is not a new idea: add its rows to the idea's experiments (labels start with the model, e.g. "7B DS-L, 1000 q"),
+and update `tested`, `scope`, `final`, `code` and `results`. A new node is only for a changed method.
+
 Edit the JSON files. An idea has `id, title, verdict (pro|neu|unp|idea|base), parents, date, tested, stage, scope,
 summary, experiments, final, code, results` and optionally `best, edge, edgeWhy`. Each experiment is
 `[label, score, reference score, reference name, wins-losses, p, delta or null]`. Then run

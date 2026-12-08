@@ -1,0 +1,77 @@
+{
+ "run": "SP-7B-RFT-DS",
+ "split": "all",
+ "questions": 800,
+ "PRM method (chosen on the pilot)": "PRM pick (product of step scores)",
+ "main comparison (decided before running)": {
+  "PRM pick (product of step scores)": 57.12,
+  "Majority vote (8 answers)": 55.62,
+  "sign test": {
+   "wins": 61,
+   "losses": 49,
+   "p": 0.2942
+  },
+  "verdict": "not confirmed"
+ },
+ "against the single answer": {
+  "wins": 122,
+  "losses": 60,
+  "p": 0.0
+ },
+ "vote of 8 against the single answer": {
+  "wins": 103,
+  "losses": 53,
+  "p": 0.0001
+ },
+ "scores": {
+  "Single answer (reproduction)": {
+   "Overall": 49.38,
+   "choice": 56.75,
+   "non-choice": 42.0
+  },
+  "One sampled answer (T=0.7)": {
+   "Overall": 47.12,
+   "choice": 57.75,
+   "non-choice": 36.5
+  },
+  "Majority vote (8 answers)": {
+   "Overall": 55.62,
+   "choice": 64.25,
+   "non-choice": 47.0
+  },
+  "PRM pick (lowest step score)": {
+   "Overall": 54.12,
+   "choice": 64.5,
+   "non-choice": 43.75
+  },
+  "PRM pick (mean step score)": {
+   "Overall": 56.88,
+   "choice": 67.25,
+   "non-choice": 46.5
+  },
+  "PRM pick (last step score)": {
+   "Overall": 51.0,
+   "choice": 61.25,
+   "non-choice": 40.75
+  },
+  "PRM pick (product of step scores)": {
+   "Overall": 57.12,
+   "choice": 68.25,
+   "non-choice": 46.0
+  },
+  "PRM-weighted vote (lowest step score)": {
+   "Overall": 57.38,
+   "choice": 66.25,
+   "non-choice": 48.5
+  },
+  "Ceiling: one of the 8 answers is right": {
+   "Overall": 79.5,
+   "choice": 91.25,
+   "non-choice": 67.75
+  }
+ },
+ "PRM separation": {
+  "pairs": 5597,
+  "AUC (lowest step score)": 0.607
+ }
+}

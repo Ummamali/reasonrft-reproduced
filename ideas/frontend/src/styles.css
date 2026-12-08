@@ -100,3 +100,13 @@ table.exp { border-collapse:collapse; width:100%; margin-top:4px; font-variant-n
 /* shown when the backend cannot be reached */
 .message { max-width:40rem; margin:4rem auto; padding:0 1rem; overflow:auto; height:100%; }
 .message a { margin-right:8px; }
+/* scrollbars in the theme's colours: thin, rounded thumb on a transparent track (light and dark follow the variables) */
+::-webkit-scrollbar { width:10px; height:10px; }
+::-webkit-scrollbar-track { background:transparent; }
+::-webkit-scrollbar-thumb { background:var(--line); border-radius:99px; border:2px solid var(--card); }
+::-webkit-scrollbar-thumb:hover { background:var(--muted); }
+::-webkit-scrollbar-corner { background:transparent; }
+/* Firefox has no ::-webkit-scrollbar; Chrome ignores the rules above once scrollbar-color is set, so only here */
+@supports not selector(::-webkit-scrollbar) { * { scrollbar-width:thin; scrollbar-color:var(--line) transparent; } }
+/* text in a numeric column (e.g. "94.8 / 93.9 / 92.2 / 94.6", a long reference name) wraps, so tables fit the panel */
+.exp td.r.wrap, .exp small { white-space:normal; }

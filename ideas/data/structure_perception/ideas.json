@@ -54,7 +54,7 @@
  {
   "id": "prm",
   "best": true,
-  "tested": 800,
+  "tested": 2420,
   "stage": "Full run",
   "scope": "Pilot on SP-2B-RFT DS (Geometry3K): every 4th question (200). The choose half (i%8==0, 100) picks how the PRM scores are used, the score half (i%8==4, 100) scores it once. Run 2026-12-07 on Kaggle (T4 x2, about 30 min) in the same session as Theorem cards (assist.ipynb). Test: the other 600 (i%4!=0), run 2026-12-07 on Kaggle (about 1.5 h) with the method chosen on the pilot and the main comparison fixed before any test reply was generated.",
   "title": "PRM pick (process reward model)",
@@ -65,6 +65,14 @@
   "date": "2026-12-07",
   "summary": "Reason-RFT writes 8 answers at T=0.7. Qwen-VL-PRM-3B (arXiv 2509.23250; Qwen2.5-VL-3B trained on VL-PRM300K from RAVEN, AI2D, DVQA, VQAv2, CLEVR-Math and InfoVQA, so no Geometry3K) sees the image, the question and the answer split into steps (sentences merged into at most 8, then the final answer), and gives every step the probability that the solution is still correct (its authors' prompt and '+'/'-' reading). Candidates (choose half picks one): keep the answer with the highest lowest-step, mean, last-step or product score; or a vote weighted by the lowest-step score. Go-on rule, fixed in advance: higher than both the majority vote of the same 8 answers and the single answer on the score half (sign tests reported). Also reported: how well the PRM separates right from wrong answers of the same question (AUC).",
   "experiments": [
+   ["7B DS, all 800 q: PRM pick (product, fixed)", 57.12, 55.62, "vote of 8", "+61 / −49", "0.29", null],
+   ["7B DS, all 800 q: PRM pick (product, fixed)", 57.12, 49.38, "single answer", "+122 / −60", "<0.0001", null],
+   ["7B DS, all 800 q: vote of 8", 55.62, 49.38, "single answer", "+103 / −53", "0.0001", null],
+   ["7B DS: ceiling / AUC (lowest step)", "79.5 / 0.607", null, "", "", "", null],
+   ["ID (GeoMath), all 820 q: PRM pick (product, fixed)", 52.07, 52.2, "vote of 8", "+60 / −61", "1.0", null],
+   ["ID, all 820 q: PRM pick (product, fixed)", 52.07, 48.78, "single answer", "+93 / −66", "0.039", null],
+   ["ID, all 820 q: vote of 8", 52.2, 48.78, "single answer", "+81 / −53", "0.019", null],
+   ["ID: ceiling / AUC (lowest step)", "75.5 / 0.587", null, "", "", "", null],
    ["TEST, 600 q: PRM pick (product)", 40.33, 39, "vote of 8", "+62 / −54", "0.52", null],
    ["TEST, 600 q: PRM pick (product)", 40.33, 35.83, "single answer", "+94 / −67", "0.040", null],
    ["TEST, 600 q: vote of 8", 39, 35.83, "single answer", "+84 / −65", "0.14", null],
@@ -80,7 +88,7 @@
    ["Ceiling: one of the 8 answers is right, 200 q", 76.5, null, "", "", "", null],
    ["PRM separation within questions (AUC, lowest step)", 0.62, null, "", "", "", null]
   ],
-  "final": "Not confirmed on the test split (2026-12-07): on the other 600 questions the PRM pick (product, chosen on the pilot) scores 40.3 vs the vote of 8 39.0 (+62 −54, p 0.52); the rule fixed in advance (higher and p < 0.05) is not met. It still beats the single answer (40.3 vs 35.8, +94 −67, p 0.040), about as much as the vote does. The pilot gain (48 vs 37 on the score half) did not repeat: the PRM separates right from wrong answers only weakly (AUC 0.59). The mean-step variant scored 42.0 on the test, but it was not the one chosen. Still the best Structure Perception number we have, but no better than voting. Pilot: score half 48.0 vs 37.0 vs 35.0; all 200 48.0 vs 43.0 vs 35.0. Results in assist/assist_out/ (report_pilot.json, report_test.json).",
+  "final": "Not confirmed on the test split (2026-12-07): on the other 600 questions the PRM pick (product, chosen on the pilot) scores 40.3 vs the vote of 8 39.0 (+62 −54, p 0.52); the rule fixed in advance (higher and p < 0.05) is not met. It still beats the single answer (40.3 vs 35.8, +94 −67, p 0.040), about as much as the vote does. The pilot gain (48 vs 37 on the score half) did not repeat: the PRM separates right from wrong answers only weakly (AUC 0.59). The mean-step variant scored 42.0 on the test, but it was not the one chosen. Still the best Structure Perception number we have, but no better than voting. Pilot: score half 48.0 vs 37.0 vs 35.0; all 200 48.0 vs 43.0 vs 35.0. In-domain (SP-2B-RFT-ID, GeoMath, all 820, method fixed in advance, run 2026-12-07 on Kaggle, about 1 h): PRM pick 52.07 vs vote of 8 52.2 (+60 −61, p 1.0), not confirmed; both beat the single answer 48.8 (PRM +93 −66, p 0.039; vote +81 −53, p 0.019). 7B DS (SP-7B-RFT-DS, all 800, method fixed in advance, 2026-12-08, about 2.3 h on Kaggle): PRM pick 57.12 vs vote of 8 55.62 (+61 −49, p 0.29), not confirmed; both beat the single answer 49.4 (PRM +122 −60; vote +103 −53, p 0.0001). Results in assist/assist_out/ (report_pilot.json, report_test.json, report_SP-2B-RFT-ID_all.json, report_SP-7B-RFT-DS_all.json).",
   "code": ["assist.ipynb", "assist/prm.py"],
   "results": ["assist/assist_out/"]
  },

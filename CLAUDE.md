@@ -150,6 +150,12 @@ University GenAI course project: reproduce the results of a published paper.
   scores chosen; score half 48 vs vote 37 vs single 35 (go on). TEST (other 600): PRM 40.3 vs vote of 8 39.0 (+62 -54,
   p 0.52): NOT confirmed; vs single answer 35.8 (+94 -67, p 0.040). AUC 0.59, ceiling 70.0. Idea page: Neutral, still
   marked best (highest SP number). Results in `assist/assist_out/`.
+  SP-2B-RFT-ID (GeoMath, all 820, frozen product method, `RUN` in assist.ipynb, 2026-12-07, about 1 h on Kaggle): PRM
+  pick 52.07 vs vote of 8 52.2 (+60 -61, p 1.0): not confirmed; vs single answer 48.78 (+93 -66, p 0.039); vote vs
+  single +81 -53 (p 0.019). Ceiling 75.5, AUC 0.587. Added to the tracker (SP-ID cells) and the `prm` idea node.
+  SP-7B-RFT-DS (all 800, frozen method, 2026-12-08, about 2.3 h on Kaggle, run by Claude unattended): PRM pick 57.12 vs
+  vote of 8 55.62 (+61 -49, p 0.29): not confirmed; vs single answer 49.38 (+122 -60, p < 0.0001); vote vs single +103 -53.
+  Ceiling 79.5, AUC 0.607. Added to the tracker (7B rows) and the `prm` node. Next for SP: SP-7B-RFT-ID (set RUN).
 - Never run CPU-heavy jobs on the laptop either (a local report dry run with math_verify froze it, 2026-12-07).
 - Next: VC-7B-RFT-ID, about 5-6 hours (set `RUN` in the Settings cell). Run each one in its own *Save Version → Save & Run All*
   session (12 h limit). If a session stops, attach its output as an input: finished replies are restored.

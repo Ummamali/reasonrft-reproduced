@@ -46,6 +46,7 @@
   select { font:inherit; padding:4px 8px; border:1px solid var(--line); border-radius:6px; background:var(--card); color:var(--text); }
   details { margin-top:4px; } summary { cursor:pointer; color:var(--accent); font-size:13px; }
   td details table { font-size:13px; margin-top:4px; width:auto; } td details td, td details th { padding:2px 12px 2px 0; border:0; }
+  div.paper.results { padding:0; } #main .panel { margin:0 0 32px; } #main h3 { margin:0 0 12px; font-size:18px; }
   .paper { padding:22px 24px; font-family:Inter,"Segoe UI Variable","Segoe UI",system-ui,sans-serif; }
   .paper .cap { font-size:14.5px; margin:0 0 14px; }
   .paper table { font-size:14.5px; min-width:900px; border-collapse:separate; border-spacing:0; border-top:2px solid var(--text); border-bottom:2px solid var(--text); }
@@ -58,7 +59,7 @@
   .paper thead tr.sub th.avg { font-size:13px; color:var(--text); font-weight:600; vertical-align:bottom; padding-bottom:4px; border-bottom:1.5px solid var(--text); }
   .paper th.gap, .paper td.gap { border-left:2px solid var(--muted); padding-left:16px; }
   .paper .l { text-align:left; }
-  .paper tr.size td { background:var(--soft); font-weight:600; text-align:left; padding:6px 9px; border-top:1px solid var(--text); border-bottom:1px solid var(--line); }
+  .paper tr.size td { background:#1d4494; color:#fff; font-size:15px; font-weight:600; text-align:left; padding:6px 9px; border-top:1px solid var(--text); border-bottom:1px solid var(--line); }
   .paper tr.p td { color:var(--muted); padding-top:8px; }
   .paper tr.p td.l[rowspan] { color:var(--text); }
   .paper tr.o td { padding-bottom:8px; }
@@ -83,7 +84,7 @@
   .legend i { width:12px; height:12px; border-radius:3px; display:inline-block; }
   .chart svg { width:100%; height:auto; display:block; overflow:visible; }
   .chart svg text { fill:var(--muted); font:12px "Segoe UI",system-ui,sans-serif; }
-  .chart svg text.v { fill:var(--text); font-weight:600; }
+  .chart svg text.v { fill:var(--text); font-weight:600; font-size:10.5px; }
   .chart svg text.size { fill:var(--text); font-weight:600; font-size:13px; }
   .chart .hit { fill:transparent; cursor:default; }
   .chart .hit:hover + .bar, .chart .bar:hover { opacity:.8; }
@@ -125,20 +126,20 @@
   <div class="panel scroll"><table id="models"></table></div>
 
   <h2>4. Results</h2>
-  <div class="panel paper scroll">
-    <p class="cap"><b>Paper vs. ours on the three tasks (%).</b> The same numbers as Table 1 in the paper, for the models we could run. The small number is ours minus the paper.</p>
-    <table id="main"></table>
-    <p class="foot"><b class="best">Green:</b> best of the three methods in that column, for the same model size, separately for paper and ours.
+  <div class="paper results">
+    <p class="cap"><b>Paper vs. ours, one table per task (%).</b> The same numbers as Table 1 in the paper, for the models we could run. The small number is ours minus the paper.</p>
+    <div id="main"></div>
+    <p class="foot"><b class="best">Green:</b> best of our numbers in that column (reproduction and improvements), for the same model size. The paper's numbers are not marked.
       <span class="d far" style="display:inline">Red:</span> more than 2 points from the paper. ID is in-domain, DS is domain-shift (D direct, M mixed, L left view, R right view).
       <b>AVG</b> is the mean of the task's columns. † The paper prints 33.74, which is the mean of DS-L and DS-R only. The mean of all three is 36.54, and our difference is taken from that.</p>
     <p class="foot"><b>Our improvements</b> (rows under 2B and 7B Reason-RFT) change only how the released model is asked and how answers are combined, nothing is trained.
-      Their small number is the change from our Reason-RFT run of the same size, not from the paper. Scores are on all 1000 Super-CLEVR questions; for 2B DS the 800 held-out test questions are in each row's note.
-      <span class="nr">not run</span> means the method has not been tried on that benchmark or model yet: so far only Visual Counting: with the 2B model (the verifier on DS only), and DS with the 7B model.</p>
+      Their small number is the change from our Reason-RFT run of the same size, not from the paper. The numbers in the columns are on all questions of the benchmark (1000 for Visual Counting and Spatial Transformation, 800 for Structure Perception DS).
+      <span class="nr">not run</span> means the method has not been tried on that benchmark or model yet: so far Visual Counting (with the 2B model, and DS with the 7B model: majority vote and counts + program only; no verifier on 7B) Spatial Transformation with the 2B and 7B models (detector moves + learned checker), and Structure Perception with the 2B model and DS with the 7B model (majority vote of 8, PRM pick).</p>
   </div>
 
   <h3>Reason-RFT: paper, our reproduction, and our improvement</h3>
-  <p class="small muted">One chart per task, Reason-RFT models only. Accuracy in % (Spatial Transformation: step score). Hover a bar for its value; every number is also in the table above.
-    A short <b>gray stub</b> means the number has not been produced yet: it is not a score.</p>
+  <p class="small muted">One chart per task, Reason-RFT models only. Accuracy in % (Spatial Transformation: step score). Hover a bar for its value; every number is also in the tables above.
+    <b>Striped bars</b> are our improvements. A short <b>gray stub</b> means the number has not been produced yet: it is not a score.</p>
   <div id="charts"></div>
 
   <details class="all"><summary>All runs in detail: question types and models</summary>
@@ -348,13 +349,25 @@ const IMPROVEMENTS = [
   { size: "2B", base: "RFT", name: "Majority vote of 5", what: "5 answers at T=0.7, the most common one wins",
     overall: 54.3, test: "53.5 on the 800 test questions. ID: 97.0, +11 -6 vs single answer, p 0.33", ours: { "VC-ID|Overall": 97.0, "VC-DS|DS-D": 61.73, "VC-DS|DS-M": 32.0 } },
   { size: "2B", base: "RFT", name: "Hidden-state verifier", what: "an MLP on the hidden states weights the 5-answer vote",
-    overall: 56.3, test: "55.5 on test, +38 -22 vs majority vote, p 0.052", ours: { "VC-DS|DS-D": 62.93, "VC-DS|DS-M": 36.4 } },
+    overall: 56.3, test: "55.5 on test, +38 -22 vs majority vote, p 0.052. ID (settings fixed in advance, all 1000): 96.8, +2 -4 vs majority vote, p 0.69: no gain", ours: { "VC-ID|Overall": 96.8, "VC-DS|DS-D": 62.93, "VC-DS|DS-M": 36.4 } },
   { size: "2B", base: "RFT", name: "Counts + program", what: "the model answers plain counts, a program adds and subtracts them; vote of 10 with the saved answers",
     overall: 68.0, test: "67.6 on test, +150 -37 vs majority vote, p &lt; 0.0001. ID (method fixed in advance, all 1000): 96.4, +14 -20 vs majority vote, p 0.39: no gain", ours: { "VC-ID|Overall": 96.4, "VC-DS|DS-D": 69.73, "VC-DS|DS-M": 62.8 } },
+  { size: "2B", base: "RFT", name: "Detector moves + learned checker", what: "Spatial Transformation: an object detector (OWLv2) finds the moved object, objects matched by colour and position; a small image classifier drops Reason-RFT's attribute changes it does not see",
+    overall: 77.4, overallLabel: "Overall ST", test: "77.4 on the 2400 held-out test questions vs 74.5 for detector moves alone, +352 -121, p &lt; 0.001; Reason-RFT's own answer 67.6. Settings frozen from the 200-question pilot per test set; values in the columns are all 1000 (pilot + test)", ours: { "ST-ID|Overall": 88.11, "ST-DSL|Overall": 67.08, "ST-DSR|Overall": 75.91 } },
+  { size: "2B", base: "RFT", name: "Majority vote of 8", what: "Structure Perception (Geometry3K): 8 answers at T=0.7, the most common one wins",
+    overall: 40.0, overallLabel: "Overall SP-DS", test: "39.0 on the 600 held-out test questions, +84 -65 vs single answer, p 0.14; values in the columns are all 800 (pilot + test). ID (all 820, same settings): 52.2, +81 -53 vs single answer (48.8), p 0.019", ours: { "SP-DS|Overall": 40.0, "SP-ID|Overall": 52.2, "SP-ID|choice": 67.11, "SP-ID|non-choice": 43.68 } },
+  { size: "2B", base: "RFT", name: "PRM pick", what: "Structure Perception (Geometry3K): a separately trained process reward model (Qwen-VL-PRM-3B) scores every step of the same 8 answers; the answer with the highest product of step scores is kept",
+    overall: 42.25, overallLabel: "Overall SP-DS", test: "40.3 on the 600 held-out test questions: +94 -67 vs single answer (35.8), p 0.040, but only +62 -54 vs the vote of 8 (39.0), p 0.52, so the main comparison fixed in advance is not passed. Pilot (200): 48.0. Values in the columns are all 800 (pilot + test). ID (method fixed in advance, all 820): 52.07 vs vote of 8 52.2, +60 -61, p 1.0: no gain over the vote; +93 -66 vs single answer (48.8), p 0.039", ours: { "SP-DS|Overall": 42.25, "SP-ID|Overall": 52.07, "SP-ID|choice": 66.78, "SP-ID|non-choice": 43.68 } },
   { size: "7B", base: "RFT", name: "Majority vote of 5", what: "5 answers at T=0.7, the most common one wins",
     overall: 54.1, test: "+99 -72 vs single answer, p 0.047", ours: { "VC-DS|DS-D": 59.73, "VC-DS|DS-M": 37.2 } },
   { size: "7B", base: "RFT", name: "Counts + program", what: "the model answers plain counts, a program adds and subtracts them; vote of 10 with the saved answers",
-    overall: 68.9, test: "method fixed in advance from the 2B pilot, so all 1000 are test questions: +191 -43 vs majority vote, p &lt; 0.0001", ours: { "VC-DS|DS-D": 69.6, "VC-DS|DS-M": 66.8 } }
+    overall: 68.9, test: "method fixed in advance from the 2B pilot, so all 1000 are test questions: +191 -43 vs majority vote, p &lt; 0.0001", ours: { "VC-DS|DS-D": 69.6, "VC-DS|DS-M": 66.8 } },
+  { size: "7B", base: "RFT", name: "Detector moves + learned checker", what: "Spatial Transformation: the 2B method unchanged (detector moves, objects matched by colour and position, learned checker drops attribute changes it does not see) on the 7B model's answers",
+    overall: 76.8, overallLabel: "Overall ST", test: "all settings frozen from the 2B run, so all 3000 are test questions: 76.8 vs 73.5 for detector moves alone, +511 -164, p &lt; 0.001; Reason-RFT 7B's own answer 63.6", ours: { "ST-ID|Overall": 89.24, "ST-DSL|Overall": 65.61, "ST-DSR|Overall": 75.61 } },
+  { size: "7B", base: "RFT", name: "Majority vote of 8", what: "Structure Perception (Geometry3K): 8 answers at T=0.7, the most common one wins",
+    overall: 55.62, overallLabel: "Overall SP-DS", test: "all 800 (method fixed in advance from the 2B pilot): +103 -53 vs single answer (49.4), p 0.0001", ours: { "SP-DS|Overall": 55.62, "SP-DS|choice": 64.25, "SP-DS|non-choice": 47.0 } },
+  { size: "7B", base: "RFT", name: "PRM pick", what: "Structure Perception (Geometry3K): Qwen-VL-PRM-3B scores every step of the same 8 answers; the answer with the highest product of step scores is kept (method frozen from the 2B pilot)",
+    overall: 57.12, overallLabel: "Overall SP-DS", test: "all 800: 57.1 vs vote of 8 55.6, +61 -49, p 0.29, so the main comparison fixed in advance is not passed; +122 -60 vs single answer (49.4), p &lt; 0.0001", ours: { "SP-DS|Overall": 57.12, "SP-DS|choice": 68.25, "SP-DS|non-choice": 46.0 } }
 ];
 const mean = (size, m, task, key) => {
   const v = COLS.filter(c => !isAvg(c) && taskOf(c) === task).map(c => value(size, m, c, key));
@@ -366,49 +379,54 @@ const value = (size, m, col, key) => {
   const part = r.parts.find(x => x.l === col[1]);
   return key === "paper" ? part.p : r.ours[part.l];
 };
-function mainTable() {
+const impValue = (x, c) => {
+  if (!isAvg(c)) return x.ours[`${c[0]}|${c[1]}`];
+  const parts = COLS.filter(d => !isAvg(d) && taskOf(d) === c[0]).map(d => x.ours[`${d[0]}|${d[1]}`]);
+  return parts.some(u => u == null) ? null : Number((parts.reduce((a, b) => a + b, 0) / parts.length).toFixed(2));
+};
+function mainTable(task) {
+  const COLS_T = COLS.filter(c => taskOf(c) === task);
   const methods = Object.keys(METHODS), gap = c => c[3] ? "gap" : isAvg(c) ? "avg" : "";
-  const tasks = Object.keys(TASKS).map(t => [t, COLS.filter(c => taskOf(c) === t).length]);
+  const tasks = [[task, COLS_T.length]];
   let html = `<thead><tr><th rowspan="3" class="l">Method</th><th rowspan="3"></th>` +
     tasks.map(([t, n]) => `<th class="rule gap" colspan="${n}">${TASKS[t].name}</th>`).join("") + `</tr><tr class="sub">` +
     tasks.map(([t]) => Object.entries(SPLITS).filter(([, s]) => s.task === t).map(([id, s]) => {
       const cs = COLS.filter(c => c[0] === id); return `<th class="${gap(cs[0])}" colspan="${cs.length}">${s.name}</th>`; }).join("") +
       `<th class="avg" rowspan="2">AVG</th>`).join("") +
-    `</tr><tr class="last">` + COLS.filter(c => !isAvg(c)).map(c => `<th class="${gap(c)}">${c[2]}</th>`).join("") + `</tr></thead><tbody>`;
+    `</tr><tr class="last">` + COLS_T.filter(c => !isAvg(c)).map(c => `<th class="${gap(c)}">${c[2]}</th>`).join("") + `</tr></thead><tbody>`;
   SIZES.forEach((size, k) => {
-    html += `<tr class="size"><td colspan="${COLS.length + 2}">Qwen2-VL-${size}</td></tr>`;
-    const best = (c, key) => Math.max(...methods.map(m => value(size, m, c, key) ?? -1));
+    html += `<tr class="size"><td colspan="${COLS_T.length + 2}">Qwen2-VL-${size}</td></tr>`;
+    const best = (c, key) => Math.max(...methods.map(m => value(size, m, c, key) ?? -1),
+      ...IMPROVEMENTS.filter(x => x.size === size).map(x => impValue(x, c) ?? -1));
     const num = (v, c, key) => v != null && v === best(c, key) ? `<b class="best">${f2(v)}</b>` : f2(v);
     methods.forEach((m, i) => {
       const end = i === methods.length - 1 ? "final" : "end";
       html += `<tr class="p"><td class="l ${end}" rowspan="2">${METHODS[m]}</td><td class="l">Paper</td>` +
-        COLS.map(c => `<td class="${gap(c)}">${num(value(size, m, c, "paper"), c, "paper")}${isAvg(c) && `${size}-${m}-${c[0]}` === AVG_NOT_MEAN ? "†" : ""}</td>`).join("") + `</tr>`;
-      html += `<tr class="o ${end}"><td class="l">Ours</td>` + COLS.map(c => {
+        COLS_T.map(c => `<td class="${gap(c)}">${f2(value(size, m, c, "paper"))}${isAvg(c) && `${size}-${m}-${c[0]}` === AVG_NOT_MEAN ? "†" : ""}</td>`).join("") + `</tr>`;
+      html += `<tr class="o ${end}"><td class="l">Ours</td>` + COLS_T.map(c => {
         const odd = isAvg(c) && `${size}-${m}-${c[0]}` === AVG_NOT_MEAN;
         const p = odd ? mean(size, m, c[0], "paper") : value(size, m, c, "paper"), o = value(size, m, c, "ours");
         const far = o != null && Math.abs(o - p) > FAR ? " far" : "";
         return `<td class="${gap(c)}">${num(o, c, "ours")}<span class="d${far}">${diff(o, p)}${odd ? "†" : ""}</span></td>`;
       }).join("") + `</tr>`;
     });
-    const imps = IMPROVEMENTS.filter(x => x.size === size);
+    const imps = IMPROVEMENTS.filter(x => x.size === size && Object.keys(x.ours).some(k => k.startsWith(task + "-")));
     if (imps.length) {
-      html += `<tr class="impgroup"><td colspan="${COLS.length + 2}">Our improvements on Reason-RFT ${size} (inference only)</td></tr>`;
+      html += `<tr class="impgroup"><td colspan="${COLS_T.length + 2}">Our improvements on Reason-RFT ${size} (inference only)</td></tr>`;
       imps.forEach(x => {
-        html += `<tr class="imp"><td class="l">${x.name}<span class="small">${x.what}. Overall DS ${f2(x.overall)}; ${x.test}</span></td><td class="l">Ours</td>` +
-          COLS.map(c => {
-            const parts = COLS.filter(d => !isAvg(d) && taskOf(d) === c[0]).map(d => x.ours[`${d[0]}|${d[1]}`]);
-            const v = isAvg(c) ? (parts.some(u => u == null) ? null : Number((parts.reduce((a, b) => a + b, 0) / parts.length).toFixed(2)))
-                               : x.ours[`${c[0]}|${c[1]}`];
+        html += `<tr class="imp"><td class="l">${x.name}</td><td class="l">Ours</td>` +
+          COLS_T.map(c => {
+            const v = impValue(x, c);
             if (v == null) return `<td class="${gap(c)}"><span class="nr">not run</span></td>`;
             const b = value(size, x.base, c, "ours"), up = b != null && v > b ? " up" : "";
-            return `<td class="${gap(c)}">${f2(v)}<span class="d${up}">${diff(v, b)}</span></td>`;
+            return `<td class="${gap(c)}">${num(v, c, "ours")}<span class="d${up}">${diff(v, b)}</span></td>`;
           }).join("") + `</tr>`;
       });
     }
   });
-  $("main").innerHTML = html + `</tbody>`;
+  return `<div class="panel paper scroll"><h3>${TASKS[task].name}</h3><table>${html}</tbody></table></div>`;
 }
-mainTable();
+$("main").innerHTML = Object.keys(TASKS).map(mainTable).join("");
 
 // ---- charts: one per task. Groups = model size x benchmark column; series in a fixed order.
 // An improvement's value in one column, from the IMPROVEMENTS list (undefined = not run yet).
@@ -419,7 +437,10 @@ const SERIES = [
   { name: "Our reproduction", color: "var(--s2)", get: (size, c) => value(size, "RFT", c, "ours") },
   { name: "Ours + majority vote of 5", color: "var(--s4)", tasks: ["VC"], get: improved("Majority vote of 5") },
   { name: "Ours + hidden-state verifier", color: "var(--s5)", tasks: ["VC"], get: improved("Hidden-state verifier") },
-  { name: "Ours + counts and program", color: "var(--s3)", label: true, get: improved("Counts + program") }
+  { name: "Ours + counts and program", color: "var(--s3)", label: true, tasks: ["VC"], get: improved("Counts + program") },
+  { name: "Ours + detector moves and learned checker", color: "var(--s3)", label: true, tasks: ["ST"], get: improved("Detector moves + learned checker") },
+  { name: "Ours + majority vote of 8", color: "var(--s4)", tasks: ["SP"], get: improved("Majority vote of 8") },
+  { name: "Ours + PRM pick", color: "var(--s3)", label: true, tasks: ["SP"], get: improved("PRM pick") }
 ];
 const seriesOf = task => SERIES.filter(se => !se.tasks || se.tasks.includes(task));
 function chartSVG(task, box) {
@@ -433,6 +454,8 @@ function chartSVG(task, box) {
   for (const t of [0, 25, 50, 75, 100])
     s += `<line x1="${L}" x2="${W - R}" y1="${y(t)}" y2="${y(t)}" stroke="var(${t ? "--grid" : "--axis"})" stroke-width="1"/>` +
          `<text x="${L - 8}" y="${y(t) + 4}" text-anchor="end">${t}</text>`;
+  // our improvements (series 0 and 1 are paper and reproduction) get gray stripes over their color
+  s += `<defs>` + series.map((se, j) => j > 1 ? `<pattern id="hatch-${task}-${j}" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" style="fill:${se.color}"/><rect width="2" height="6" fill="#333a45" opacity="0.5"/></pattern>` : "").join("") + `</defs>`;
   const marks = [];
   groups.forEach((g, k) => {
     const x0 = L + band * k + (band - (bw * series.length + gap * (series.length - 1))) / 2;
@@ -447,8 +470,8 @@ function chartSVG(task, box) {
         mark = `<rect class="bar" x="${x}" y="${base - 5}" width="${bw}" height="5" rx="1" fill="var(--ghost)"/>`;
       } else {
         const top = y(v), r = Math.min(4, base - top);
-        mark = `<path class="bar" fill="${se.color}" d="M${x},${base}V${top + r}Q${x},${top} ${x + r},${top}H${x + bw - r}Q${x + bw},${top} ${x + bw},${top + r}V${base}Z"/>`;
-        if (se.label) s += `<text class="v" x="${x + bw / 2}" y="${top - 5}" text-anchor="middle">${v.toFixed(1)}</text>`;
+        mark = `<path class="bar" fill="${j > 1 ? `url(#hatch-${task}-${j})` : se.color}" d="M${x},${base}V${top + r}Q${x},${top} ${x + r},${top}H${x + bw - r}Q${x + bw},${top} ${x + bw},${top + r}V${base}Z"/>`;
+        s += `<text class="v" x="${x + bw / 2}" y="${top - 5}" text-anchor="middle">${v.toFixed(1)}</text>`;
       }
       s += `<rect class="hit" data-tip="${tip.replace(/"/g, "&quot;")}" x="${x - gap / 2}" y="${T}" width="${bw + gap}" height="${ph}"/>` + mark;
     });
@@ -461,7 +484,7 @@ function chartSVG(task, box) {
 function charts() {
   $("charts").innerHTML = Object.keys(TASKS).map(t => `<div class="panel chart" id="chart-${t}">
     <h3>${TASKS[t].name}</h3><div class="sub">${TASKS[t].metric}</div>
-    <div class="legend">${seriesOf(t).map(se => `<span><i style="background:${se.color}"></i>${se.name}</span>`).join("")}
+    <div class="legend">${seriesOf(t).map((se, j) => `<span><i style="background:${j > 1 ? `repeating-linear-gradient(45deg,${se.color} 0 3px,rgba(51,58,69,.5) 3px 5px),${se.color}` : se.color}"></i>${se.name}</span>`).join("")}
       <span><i style="background:var(--ghost);height:5px"></i>Not run yet</span></div>
     <div class="plot"></div><div class="tip"></div></div>`).join("");
   for (const t of Object.keys(TASKS)) {

@@ -67,7 +67,7 @@ function ExperimentTable({ rows }) {
           return (
             <tr key={k}>
               <td>{label}</td>
-              <td className="r">{typeof score === "number" ? score.toFixed(1) : score}</td>
+              <td className={typeof score === "number" ? "r" : "r wrap"}>{typeof score === "number" ? score.toFixed(1) : score}</td>
               <td className="r muted">{typeof ref === "number" ? ref.toFixed(1) + " " : ""}{refName && <small>{refName}</small>}</td>
               <td className={"r " + tone}>{d}</td>
               <td className="r">{wl}</td>
