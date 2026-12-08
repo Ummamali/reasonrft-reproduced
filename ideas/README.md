@@ -34,6 +34,8 @@ backend/app.py          FastAPI app: the REST API and the built frontend
 backend/models.py       response models (the shape of every resource)
 backend/store.py        reads the JSON files
 backend/report.py       the Markdown reports
+backend/attention.py    the needs-attention checks
+backend/cli.py          command line for changing ideas safely (see AGENTS.md)
 backend/test_api.py     tests for the API and the data files: python ideas/backend/test_api.py
 frontend/src/           React app: App.jsx (routing, loading), components/, layout.js (node positions),
                         viewport.js (zoom and pan), styles.css
@@ -51,6 +53,9 @@ Read-only: every endpoint is GET (other methods get 405).
 | Path | Returns |
 |---|---|
 | `/api/project` | project title and interface wording (defaults filled in) |
+| `/api/attention` | what needs attention: stale plans, missing paths, outdated summaries |
+| `/api/digest.md?days=7` | the last days as Markdown, for a meeting |
+| `/api/version` | changes whenever a data file changes |
 | `/api/ideas` | every idea of every task, each with its `task` |
 | `/api/report.md` | the whole project as a Markdown report |
 | `/api/tasks/{task}/report.md` | one task as a Markdown report |
