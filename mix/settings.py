@@ -37,7 +37,7 @@ DTYPE = os.environ.get("MIX_DTYPE", "float16")
 # writes longer reasoning; a cut-off reply has no answer and does not vote.
 OTHER_SAMPLES = [f"i{k}" for k in range(8)]
 TEMPERATURE, MAX_NEW_TOKENS = 0.7, 1024
-BATCH = 16
+BATCH = int(os.environ.get("MIX_BATCH", "8"))  # 16 ran out of memory on one T4 (Colab, 2026-12-08)
 
 # ---------------------------------------------------------------- reading the result (decided in advance)
 # Reason-RFT's replies s0..s7 and InternVL's i0..i7. Votes use transcribe.report.vote (ties go to the earlier reply).
