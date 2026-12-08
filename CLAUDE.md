@@ -155,11 +155,26 @@ University GenAI course project: reproduce the results of a published paper.
   single +81 -53 (p 0.019). Ceiling 75.5, AUC 0.587. Added to the tracker (SP-ID cells) and the `prm` idea node.
   SP-7B-RFT-DS (all 800, frozen method, 2026-12-08, about 2.3 h on Kaggle, run by Claude unattended): PRM pick 57.12 vs
   vote of 8 55.62 (+61 -49, p 0.29): not confirmed; vs single answer 49.38 (+122 -60, p < 0.0001); vote vs single +103 -53.
-  Ceiling 79.5, AUC 0.607. Added to the tracker (7B rows) and the `prm` node. Next for SP: SP-7B-RFT-ID (set RUN).
+  Ceiling 79.5, AUC 0.607. Added to the tracker (7B rows) and the `prm` node.
+  SP-7B-RFT-ID (GeoMath, all 820, frozen method, 2026-12-08, about 2 h on Kaggle, run by Claude): PRM pick 59.76 vs vote
+  of 8 59.02 (+57 -51, p 0.63): not confirmed; vs single answer 58.78 (+73 -65, p 0.55); vote vs single +49 -47 (p 0.92).
+  Ceiling 80.0, AUC 0.577. Added to the tracker (7B SP-ID cells) and the `prm` node. All four SP runs done.
+- Why the PRM fails (saved scores, 2026-12-08): the judge reads only text. In 80-98% of its wrong picks the final step
+  scored > 0.9; within-question AUC 0.57-0.63 vs agreement 0.62-0.69; about half its wrong picks are wrong majority
+  answers (same diagram misreading in several replies).
+- Measure the drawing (`measure.ipynb`, `measure/`, commit 81390f8, idea node `measure`), pilot 2026-12-08 on Kaggle
+  (about 20 min, run by Claude): Qwen2.5-VL-7B reads points + labels per diagram, a program checks the 8 saved answers
+  against the drawing (Geometry3K is drawn to scale: Inter-GPS points give labelled angles within 10 deg 94%).
+  Rule formally met (score half 39 vs vote 37 vs single 35; all 200 44.5 vs 43) but only +4 -1 changes; the reader's
+  points are schematic guesses (correct answer passes 14/34 checks), only 34/200 measurable; even the hand-annotated
+  arm loses (+0 -2 on 63). Verdict Unpromising; other 600 not run. Note: Inter-GPS point positions are in a shifted
+  frame (not image pixels), so the report's point-distance number is not meaningful. Results in `measure/measure_out/`.
 - Never run CPU-heavy jobs on the laptop either (a local report dry run with math_verify froze it, 2026-12-07).
-- Next: VC-7B-RFT-ID, about 5-6 hours (set `RUN` in the Settings cell). Run each one in its own *Save Version → Save & Run All*
-  session (12 h limit). If a session stops, attach its output as an input: finished replies are restored.
-  GPU quota is 30 h a week.
+- VC-7B-RFT-ID, done 2026-12-08 (Colab Pro L4, about 1 h 50 min, run by Claude). Vote of 10: 96.1 vs majority vote 96.1
+  (+13 -13, p 1.0): no gain, as on 2B ID. Single answer 95.2 (matches the tracker). Ceiling 97.6. Results in
+  `counting/counting_out/VC-7B-RFT-ID/`. All four Reason-RFT VC runs are now done.
+- Long GPU runs: Colab Pro with an L4 holds 7B on one GPU (A100 was not available). If a Kaggle session stops, attach its
+  output as an input: finished replies are restored. Kaggle GPU quota is 30 h a week.
 - Kaggle tips:
   - Import an updated notebook with File → Import Notebook; it replaces the cells.
   - Download single output files with the "⋮" next to each file in the Output panel.

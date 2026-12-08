@@ -1,0 +1,146 @@
+{
+ "run": "SP-2B-RFT-DS",
+ "split": "pilot",
+ "questions": 200,
+ "main comparison (decided before running)": {
+  "chosen on the choose half": "Measured vote (medium)",
+  "score half (100)": {
+   "Measured vote (medium)": 39.0,
+   "Majority vote (8 answers)": 37.0,
+   "Single answer (reproduction)": 35.0
+  },
+  "against the vote of 8, score half": {
+   "wins": 3,
+   "losses": 1,
+   "p": 0.625
+  },
+  "against the single answer, score half": {
+   "wins": 17,
+   "losses": 13,
+   "p": 0.5847
+  },
+  "against the vote of 8, all 200": {
+   "wins": 4,
+   "losses": 1,
+   "p": 0.375
+  },
+  "rule": "score half: chosen method > vote of 8 and > single answer; all 200: chosen method > vote of 8",
+  "verdict": "go on: ask before running the other 600"
+ },
+ "scores, all 200 (reader)": {
+  "Single answer (reproduction)": 35.0,
+  "Majority vote (8 answers)": 43.0,
+  "Measured vote (medium)": 44.5,
+  "Measured vote (loose)": 42.5,
+  "Measured vote (tight)": 44.5,
+  "Measured nearest": 41.5,
+  "Ceiling: one of the 8 answers is right": 76.5
+ },
+ "choose half (100)": {
+  "Measured vote (medium)": 50.0,
+  "Measured vote (loose)": 49.0,
+  "Measured vote (tight)": 50.0,
+  "Measured nearest": 47.0
+ },
+ "check: single answer and vote equal the PRM pilot": {
+  "Single answer (reproduction)": {
+   "here": 35.0,
+   "PRM pilot": 35.0
+  },
+  "Majority vote (8 answers)": {
+   "here": 43.0,
+   "PRM pilot": 43.0
+  },
+  "same": true
+ },
+ "reading": {
+  "readable": "200 / 200",
+  "cut off (token limit)": 0,
+  "mean points per diagram": 4.1,
+  "mean labels per diagram": 2.8,
+  "diagrams with Inter-GPS hand annotation": 52,
+  "annotated points the reader names": "173 / 328",
+  "of those, within 3% of the image diagonal": "4 / 173",
+  "median distance (share of diagonal)": 0.146,
+  "annotated labels the reader also gives (same value, same angle or segment)": "42 / 122"
+ },
+ "validity (reader)": {
+  "questions": 200,
+  "target found in the question": 88,
+  "target kinds": {
+   "var": 45,
+   "angle": 20,
+   "length": 23
+  },
+  "measurable (some answer can be checked)": 34,
+  "correct answer checked / passes (medium)": "34 / 14",
+  "wrong vote answer checked / contradicted (medium)": "22 / 14",
+  "right vote answer checked / contradicted (medium)": "12 / 6"
+ },
+ "Inter-GPS hand annotation, 63 pilot questions": {
+  "scores": {
+   "Single answer (reproduction)": 36.51,
+   "Majority vote (8 answers)": 50.79,
+   "Measured vote (medium)": 47.62,
+   "Measured vote (loose)": 47.62,
+   "Measured vote (tight)": 49.21,
+   "Measured nearest": 47.62,
+   "Ceiling: one of the 8 answers is right": 76.19
+  },
+  "reader on the same questions": {
+   "Measured vote (medium)": 49.21,
+   "Majority vote (8 answers)": 50.79
+  },
+  "Measured vote (medium) against the vote of 8": {
+   "wins": 0,
+   "losses": 2,
+   "p": 0.5
+  },
+  "validity": {
+   "questions": 63,
+   "target found in the question": 27,
+   "target kinds": {
+    "angle": 7,
+    "length": 10,
+    "var": 10
+   },
+   "measurable (some answer can be checked)": 13,
+   "correct answer checked / passes (medium)": "13 / 6",
+   "wrong vote answer checked / contradicted (medium)": "7 / 4",
+   "right vote answer checked / contradicted (medium)": "6 / 4"
+  }
+ },
+ "Inter-GPS parser, 63 pilot questions": {
+  "scores": {
+   "Single answer (reproduction)": 36.51,
+   "Majority vote (8 answers)": 50.79,
+   "Measured vote (medium)": 49.21,
+   "Measured vote (loose)": 47.62,
+   "Measured vote (tight)": 50.79,
+   "Measured nearest": 49.21,
+   "Ceiling: one of the 8 answers is right": 76.19
+  },
+  "reader on the same questions": {
+   "Measured vote (medium)": 49.21,
+   "Majority vote (8 answers)": 50.79
+  },
+  "Measured vote (medium) against the vote of 8": {
+   "wins": 1,
+   "losses": 2,
+   "p": 1.0
+  },
+  "validity": {
+   "questions": 63,
+   "target found in the question": 27,
+   "target kinds": {
+    "angle": 7,
+    "length": 10,
+    "var": 10
+   },
+   "measurable (some answer can be checked)": 13,
+   "correct answer checked / passes (medium)": "13 / 6",
+   "wrong vote answer checked / contradicted (medium)": "7 / 4",
+   "right vote answer checked / contradicted (medium)": "6 / 4"
+  }
+ }
+}

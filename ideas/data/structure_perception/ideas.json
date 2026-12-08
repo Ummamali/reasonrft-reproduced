@@ -58,7 +58,7 @@
  {
   "id": "prm",
   "best": true,
-  "tested": 2420,
+  "tested": 3240,
   "stage": "Full run",
   "scope": "Pilot on SP-2B-RFT DS (Geometry3K): every 4th question (200). The choose half (i%8==0, 100) picks how the PRM scores are used, the score half (i%8==4, 100) scores it once. Run 2026-12-07 on Kaggle (T4 x2, about 30 min) in the same session as Theorem cards (assist.ipynb). Test: the other 600 (i%4!=0), run 2026-12-07 on Kaggle (about 1.5 h) with the method chosen on the pilot and the main comparison fixed before any test reply was generated.",
   "title": "PRM pick (process reward model)",
@@ -73,6 +73,10 @@
    ["7B DS, all 800 q: PRM pick (product, fixed)", 57.12, 49.38, "single answer", "+122 / −60", "<0.0001", null],
    ["7B DS, all 800 q: vote of 8", 55.62, 49.38, "single answer", "+103 / −53", "0.0001", null],
    ["7B DS: ceiling / AUC (lowest step)", "79.5 / 0.607", null, "", "", "", null],
+   ["7B ID (GeoMath), all 820 q: PRM pick (product, fixed)", 59.76, 59.02, "vote of 8", "+57 / −51", "0.63", null],
+   ["7B ID, all 820 q: PRM pick (product, fixed)", 59.76, 58.78, "single answer", "+73 / −65", "0.55", null],
+   ["7B ID, all 820 q: vote of 8", 59.02, 58.78, "single answer", "+49 / −47", "0.92", null],
+   ["7B ID: ceiling / AUC (lowest step)", "80.0 / 0.577", null, "", "", "", null],
    ["ID (GeoMath), all 820 q: PRM pick (product, fixed)", 52.07, 52.2, "vote of 8", "+60 / −61", "1.0", null],
    ["ID, all 820 q: PRM pick (product, fixed)", 52.07, 48.78, "single answer", "+93 / −66", "0.039", null],
    ["ID, all 820 q: vote of 8", 52.2, 48.78, "single answer", "+81 / −53", "0.019", null],
@@ -94,7 +98,7 @@
   ],
   "criterion": "The PRM pick chosen on the pilot beats the vote of 8 on the other 600 questions of 2B DS (sign test).",
   "outcome": "not met",
-  "final": "Not confirmed on the test split (2026-12-07): on the other 600 questions the PRM pick (product, chosen on the pilot) scores 40.3 vs the vote of 8 39.0 (+62 −54, p 0.52); the rule fixed in advance (higher and p < 0.05) is not met. It still beats the single answer (40.3 vs 35.8, +94 −67, p 0.040), about as much as the vote does. The pilot gain (48 vs 37 on the score half) did not repeat: the PRM separates right from wrong answers only weakly (AUC 0.59). The mean-step variant scored 42.0 on the test, but it was not the one chosen. Still the best Structure Perception number we have, but no better than voting. Pilot: score half 48.0 vs 37.0 vs 35.0; all 200 48.0 vs 43.0 vs 35.0. In-domain (SP-2B-RFT-ID, GeoMath, all 820, method fixed in advance, run 2026-12-07 on Kaggle, about 1 h): PRM pick 52.07 vs vote of 8 52.2 (+60 −61, p 1.0), not confirmed; both beat the single answer 48.8 (PRM +93 −66, p 0.039; vote +81 −53, p 0.019). 7B DS (SP-7B-RFT-DS, all 800, method fixed in advance, 2026-12-08, about 2.3 h on Kaggle): PRM pick 57.12 vs vote of 8 55.62 (+61 −49, p 0.29), not confirmed; both beat the single answer 49.4 (PRM +122 −60; vote +103 −53, p 0.0001). Results in assist/assist_out/ (report_pilot.json, report_test.json, report_SP-2B-RFT-ID_all.json, report_SP-7B-RFT-DS_all.json).",
+  "final": "Not confirmed on the test split (2026-12-07): on the other 600 questions the PRM pick (product, chosen on the pilot) scores 40.3 vs the vote of 8 39.0 (+62 −54, p 0.52); the rule fixed in advance (higher and p < 0.05) is not met. It still beats the single answer (40.3 vs 35.8, +94 −67, p 0.040), about as much as the vote does. The pilot gain (48 vs 37 on the score half) did not repeat: the PRM separates right from wrong answers only weakly (AUC 0.59). The mean-step variant scored 42.0 on the test, but it was not the one chosen. Still the best Structure Perception number we have, but no better than voting. Pilot: score half 48.0 vs 37.0 vs 35.0; all 200 48.0 vs 43.0 vs 35.0. In-domain (SP-2B-RFT-ID, GeoMath, all 820, method fixed in advance, run 2026-12-07 on Kaggle, about 1 h): PRM pick 52.07 vs vote of 8 52.2 (+60 −61, p 1.0), not confirmed; both beat the single answer 48.8 (PRM +93 −66, p 0.039; vote +81 −53, p 0.019). 7B DS (SP-7B-RFT-DS, all 800, method fixed in advance, 2026-12-08, about 2.3 h on Kaggle): PRM pick 57.12 vs vote of 8 55.62 (+61 −49, p 0.29), not confirmed; both beat the single answer 49.4 (PRM +122 −60; vote +103 −53, p 0.0001). 7B ID (SP-7B-RFT-ID, GeoMath, all 820, method fixed in advance, 2026-12-08, about 2 h on Kaggle): PRM pick 59.76 vs vote of 8 59.02 (+57 −51, p 0.63), not confirmed; neither beats the single answer 58.8 (PRM +73 −65, p 0.55; vote +49 −47, p 0.92). Results in assist/assist_out/ (report_pilot.json, report_test.json, report_SP-2B-RFT-ID_all.json, report_SP-7B-RFT-DS_all.json, report_SP-7B-RFT-ID_all.json).",
   "next": "Run SP-7B-RFT-ID with the frozen product method (assist.ipynb, set RUN).",
   "code": ["assist.ipynb", "assist/prm.py"],
   "results": ["assist/assist_out/"]
@@ -118,5 +122,31 @@
   "final": "Negative (Kaggle, 2026-12-07, about 15 min on T4 x2). Plain answer 39.7 (reproduction 39.3 on the same 214). Hand-annotated facts 32.2 (-7.5; +21 -37, p 0.048); Inter-GPS parser facts 30.8 (+21 -40, p 0.020); annotated vs parser +32 -29. Replies stay readable (205/214 vs 203). Rule fixed in advance: stop. Even perfect structure facts make Reason-RFT 2B worse, so no diagram parser (PGDPNet) can help it this way. The per-question files were lost (the Kaggle session restarted before the download); the numbers above were read from the notebook output.",
   "code": ["facts.ipynb", "facts/"],
   "results": []
+ },
+ {
+  "id": "measure",
+  "tested": 200,
+  "stage": "Cheap test",
+  "scope": "Pilot on SP-2B-RFT-DS (Geometry3K): the 200 PRM-pilot questions (i%4==0), with the 8 saved Reason-RFT replies of assist/ (no new replies). Reader Qwen2.5-VL-7B-Instruct on Kaggle (T4 x2, vLLM). Also with the Inter-GPS hand annotation and parser on the pilot questions that have them. The other 600 only after asking.",
+  "title": "Measure the drawing",
+  "verdict": "unp",
+  "parents": ["prm"],
+  "date": "2026-12-08",
+  "summary": "A separate VLM (Qwen2.5-VL-7B-Instruct, trained for grounding) reads each diagram once as JSON: the pixel position of every lettered point, and each number or expression written on an angle or segment. A program finds what the question asks (Find x / m angle ABC / AB; area, perimeter, arcs and numbered angles skipped), measures the drawing (angles from the points; lengths with a scale from the labelled lengths) and checks every distinct answer among the 8 replies (the asked angle or length, or every label containing the asked variable, evaluated at that answer). Answers the drawing contradicts are dropped from the vote; unmeasurable questions keep the vote. Variants: tolerance medium (10 deg / 25%), loose (20 / 50%), tight (5 / 15%), or nearest answer; chosen on the choose half. Ideas weighed before: a number-grounding check (every number used must be in the diagram) was dropped because the sample errors use the right numbers on the wrong parts; asking a VLM yes/no about each claim repeats the reading weakness; measuring is independent of reading relations.",
+  "experiments": [
+   ["2B DS, score half 100 q: measured vote (medium, chosen)", 39.0, 37.0, "vote of 8", "+3 -1", "0.625", null],
+   ["2B DS, score half 100 q: measured vote (medium)", 39.0, 35.0, "single answer", "+17 -13", "0.585", null],
+   ["2B DS, pilot 200 q: measured vote (medium)", 44.5, 43.0, "vote of 8", "+4 -1", "0.375", null],
+   ["2B DS, 63 q with Inter-GPS hand annotation: measured vote (medium)", 47.62, 50.79, "vote of 8", "+0 -2", "0.5", null]
+  ],
+  "final": "Pilot 2026-12-08 (Kaggle, about 20 min): the rule fixed in advance is formally met (score half 39 vs vote 37 vs single 35; all 200 44.5 vs 43), but only 5 questions change (+4 -1, p 0.375), and the checks of the parts show it is chance, not the method. The reader (Qwen2.5-VL-7B) does not locate the points: its positions are schematic guesses (round numbers), so the drawing contradicts the correct answer as often as a wrong one (correct answer passes 14 of 34 checked; wrong vote answers contradicted 14 of 22, right ones 6 of 12). Only 88 of 200 questions name a target the program understands, and only 34 can be measured. Even with the Inter-GPS hand annotation (63 pilot questions, 13 measurable) the correct answer passes only 6 of 13 and the measured vote loses to the vote (+0 -2); that part is not yet explained (the asked quantity or the label assignment may differ from what the program assumes). Drawn-to-scale holds for labelled angles, but a general VLM cannot read positions precisely enough to use it. Not run further.",
+  "code": ["measure.ipynb", "measure/settings.py", "measure/geometry.py"],
+  "results": ["measure/measure_out/"],
+  "edge": "judge never looks at the picture",
+  "edgeWhy": "The PRM reads only the text: in 80-98% of its wrong picks it scored the wrong final answer above 0.9, it separates right from wrong answers less well than plain agreement (AUC 0.57-0.63 vs 0.62-0.69), and in about half of its wrong picks the majority answer was wrong too (the same misreading of the diagram in several replies). Geometry3K diagrams are drawn to scale (Inter-GPS annotated points: labelled angles within 10 degrees of their drawn size 94% of the time, median 0.5), so the picture itself can check an answer, independently of how Reason-RFT read it.",
+  "criterion": "Pilot (200 q, SP-2B-RFT-DS): the variant chosen on the choose half (i%8==0) beats the vote of 8 and the single answer on the score half (i%8==4), and the vote of 8 on all 200 (sign tests reported). Then ask before the other 600.",
+  "outcome": "met",
+  "effort": "low",
+  "impact": "medium"
  }
 ]

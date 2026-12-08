@@ -101,9 +101,9 @@
  {
   "id": "counting",
   "best": true,
-  "tested": 3000,
+  "tested": 4000,
   "stage": "Full run",
-  "scope": "VC-2B-RFT DS: pilot on 200 questions, then all 1000 (800 held-out test questions). The method was then frozen (vote of 10, no pilot) and run unchanged on VC-2B-RFT-ID and VC-7B-RFT-DS, all 1000 questions each. VC-7B-RFT-ID (1000) is still to run.",
+  "scope": "VC-2B-RFT DS: pilot on 200 questions, then all 1000 (800 held-out test questions). The method was then frozen (vote of 10, no pilot) and run unchanged on VC-2B-RFT-ID, VC-7B-RFT-DS and VC-7B-RFT-ID, all 1000 questions each.",
   "title": "Counting + program",
   "verdict": "pro",
   "parents": ["inventory"],
@@ -119,13 +119,13 @@
    ["7B DS, 1000 q: vote of 10", 68.9, 54.1, "majority vote", "+191 −43", "<0.0001", null],
    ["…best variant (count voted over 5)", 70.9, 54.1, "majority vote", "", "", null],
    ["2B ID, 1000 q: vote of 10", 96.4, 97, "majority vote", "+14 −20", "0.39", null],
-   ["7B ID, 1000 q", "not run", null, "", "", "", null]
+   ["7B ID, 1000 q: vote of 10", 96.1, 96.1, "majority vote", "+13 −13", "1.0", null]
   ],
   "criterion": "Vote of 10 beats the majority vote of 5 on the 800 held-out test questions of 2B DS (sign test).",
   "outcome": "met",
-  "final": "Large, significant gain where the model fails at the steps (out-of-domain 2-step questions): 2B DS 67.6 vs majority vote 53.5 on the 800 test questions (+150 −37), and it carries over unchanged to 7B DS (68.9 vs 54.1, +191 −43). Best Visual Counting result so far. No gain in-domain, where the baseline is already about 96% (2B ID 96.4 vs 97.0). Next: improve the counts themselves (the off-by-one errors); 7B ID still to run.",
-  "next": "Run VC-7B-RFT-ID with the frozen vote of 10 (counting.ipynb, set RUN; about 5-6 h on Kaggle).",
+  "final": "Large, significant gain where the model fails at the steps (out-of-domain 2-step questions): 2B DS 67.6 vs majority vote 53.5 on the 800 test questions (+150 −37), and it carries over unchanged to 7B DS (68.9 vs 54.1, +191 −43). Best Visual Counting result so far. No gain in-domain, where the baseline is already about 96% (2B ID 96.4 vs 97.0, 7B ID 96.1 vs 96.1). Next: improve the counts themselves (the off-by-one errors).",
+  "next": "All four Reason-RFT Visual Counting runs are done.",
   "code": ["counting.ipynb", "counting/"],
-  "results": ["counting/counting_out/report_pilot.json", "counting/counting_out/report_test.json", "counting/counting_out/choice.json", "counting/counting_out/VC-2B-RFT-DS/", "counting/counting_out/report_VC-2B-RFT-ID_all.json", "counting/counting_out/report_VC-7B-RFT-DS_all.json", "counting/counting_out/VC-2B-RFT-ID/", "counting/counting_out/VC-7B-RFT-DS/"]
+  "results": ["counting/counting_out/report_pilot.json", "counting/counting_out/report_test.json", "counting/counting_out/choice.json", "counting/counting_out/VC-2B-RFT-DS/", "counting/counting_out/report_VC-2B-RFT-ID_all.json", "counting/counting_out/report_VC-7B-RFT-DS_all.json", "counting/counting_out/VC-2B-RFT-ID/", "counting/counting_out/VC-7B-RFT-DS/", "counting/counting_out/report_VC-7B-RFT-ID_all.json", "counting/counting_out/VC-7B-RFT-ID/"]
  }
 ]

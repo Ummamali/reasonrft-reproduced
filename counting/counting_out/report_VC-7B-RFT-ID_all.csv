@@ -1,0 +1,8 @@
+questions,method,Overall,addition,adversarial,sub-multi,subtraction,vs Single answer (baseline),vs Majority vote (5 saved answers)
+all 1000,Single answer (baseline),95.2,99.2,95.6,88.0,98.0,,+6 -15 p 0.0784
+all 1000,Majority vote (5 saved answers),96.1,98.8,96.8,90.0,98.8,+15 -6 p 0.0784,
+all 1000,"Counts + program, vote of 5",95.4,98.0,98.0,87.2,98.4,+26 -24 p 0.8877,+18 -25 p 0.3604
+all 1000,"Each count voted over 5, then program",95.4,98.0,98.0,87.2,98.4,+26 -24 p 0.8877,+18 -25 p 0.3604
+all 1000,"Program on 2-step questions, saved vote on 1-step",95.6,98.8,97.6,87.2,98.8,+23 -19 p 0.6440,+15 -20 p 0.4996
+all 1000,"Program answers + saved answers, vote of 10",96.1,99.2,98.8,87.6,98.8,+24 -15 p 0.1996,+13 -13 p 1.0000
+all 1000,Ceiling: one of the 5 program answers is right,97.6,99.6,99.6,92.0,99.2,,

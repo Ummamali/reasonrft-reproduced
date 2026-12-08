@@ -79,7 +79,7 @@
      ["2B", 33.1, 35.6, 42.25, "PRM pick (all 800)"],
      ["7B", 49.3, 49.4, 57.12, "PRM pick (all 800)"]
     ],
-    "note": "PRM pick: 40.3 on the 600 test questions (single answer 35.8, vote of 8 39.0; pilot 48.0). Not filled in as our best: it is not better than a plain vote. ID (GeoMath, all 820): PRM pick 52.1, vote of 8 52.2, single answer 48.8. 7B DS (all 800): PRM pick 57.1, vote of 8 55.6, single answer 49.4."
+    "note": "PRM pick: 40.3 on the 600 test questions (single answer 35.8, vote of 8 39.0; pilot 48.0). Not filled in as our best: it is not better than a plain vote. ID (GeoMath, all 820): PRM pick 52.1, vote of 8 52.2, single answer 48.8. 7B DS (all 800): PRM pick 57.1, vote of 8 55.6, single answer 49.4. 7B ID (all 820): PRM pick 59.8, vote of 8 59.0, single answer 58.8."
    }
   ],
   "groups": [
