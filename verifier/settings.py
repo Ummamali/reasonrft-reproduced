@@ -37,9 +37,8 @@ VOTE_PASSES = ["high0", "high1", "high2", "high3", "high4"]  # the 5 answers at 
 ALL_PASSES = [BASELINE_PASS] + VOTE_PASSES  # the MLP learns from all six
 
 # The MLP reads the model's hidden state at the last token before </answer>, i.e. at the answer itself.
-# hidden_states[0] is the embedding layer. The last layer is 28 in the 2B model and 32 in the 7B model: the same four
-# relative depths are read from both.
-LAYERS = [8, 16, 24, 32] if "-7B-" in RUN else [7, 14, 21, 28]
+# hidden_states[0] is the embedding layer, 28 is the last layer of both the 2B and the 7B model.
+LAYERS = [7, 14, 21, 28]
 CHUNK = 250  # answers per saved feature file, so a stopped session can continue
 
 # Training. Fixed before running, not tuned on the results.
