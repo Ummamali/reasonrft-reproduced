@@ -148,5 +148,32 @@
   "outcome": "met",
   "effort": "low",
   "impact": "medium"
+ },
+ {
+  "id": "mix",
+  "tested": 200,
+  "stage": "Cheap test",
+  "scope": "Pilot on SP-2B-RFT-DS: the 200 PRM-pilot questions (i%4==0). InternVL3.5-2B (HF format, transformers 4.55, own environment) writes 8 replies at T=0.7 with the authors' prompt; Reason-RFT's 8 saved replies from assist/. Kaggle T4 x2. The other 600 only after asking.",
+  "title": "Second small model (other family)",
+  "verdict": "unp",
+  "parents": ["prm", "measure"],
+  "date": "2026-12-08",
+  "summary": "InternVL3.5-2B (InternViT encoder, Qwen3-1.7B LM) answers the same questions with the same prompt and sampling, 8 replies each. Votes as in all earlier SP work (a number equal to an option counts as its letter). Main: mixed vote of 4 + 4 (interleaved) against each model's own vote of 8. Also reported: mixed 8 + 8, and on Reason-RFT's strong wrong majorities how often InternVL is right or repeats the mistake (Reason-RFT-Zero: same on 137 of 253, right on 49). Risk: if InternVL alone is much better, the result is 'use InternVL', not an improvement; the rule requires beating InternVL's own vote too.",
+  "experiments": [
+   ["2B DS, pilot 200 q: mixed vote 2 InternVL + 6 Reason-RFT (partial)", 56.0, 43.0, "Reason-RFT vote of 8", "+29 -3", "0.0001", null],
+   ["2B DS, pilot 200 q: mixed vote 2 InternVL + 2 Reason-RFT (partial)", 58.0, 43.5, "Reason-RFT vote of 4", "+39 -10", "0.0001", null],
+   ["2B DS, pilot 200 q: InternVL3.5-2B vote of 2 (no Reason-RFT)", 66.0, 33.5, "Reason-RFT vote of 2", "+79 -14", "0.0001", null],
+   ["2B DS, pilot 200 q: InternVL3.5-2B single answer (i0)", 64.5, 33.0, "Reason-RFT single answer", "", "", null]
+  ],
+  "final": "Partial pilot 2026-12-08 (Colab T4, stopped after 2 of 8 InternVL passes; about 47 min per pass of 200 at batch 8). Scored with the light regex scorer, not the authors' scorer. InternVL3.5-2B alone is far stronger than Reason-RFT 2B: single answer 64.5 and 70.0 vs 33.0; vote of 2 66.0 vs Reason-RFT vote of 8 43.0. Also on the 63 pilot questions with official Geometry3K test diagrams (InternVL 65.1 vs Reason-RFT vote 50.8), so it is not only Geometry3K training-split overlap (InternVL's training data may still include Geometry3K). On Reason-RFT's 66 strong wrong majorities, InternVL is right on 36 and repeats the wrong answer on 14, so the errors do differ by family. But mixing only dilutes InternVL: 2+2 mix 58.0, 6+2 mix 56.0, both below InternVL's own vote of 2 (66.0). The rule (mix beats both models' vote of 8) cannot be met, so the rest was not run. Verdict: unpromising as an improvement of Reason-RFT.",
+  "code": ["mix.ipynb", "mix/settings.py", "mix/generate.py", "mix/report.py"],
+  "results": [],
+  "edge": "errors come from the base model",
+  "edgeWhy": "Reweighting the 2B's own answers (vote, PRM, measuring the drawing) stops near the vote: when the vote is wrong, 253 of 480 times at least 4 of 8 replies agree on the wrong answer, and Reason-RFT-Zero 2B (same Qwen2-VL-2B base) makes the same mistake on 137 of those 253. A model of the same size from another family should misread differently.",
+  "criterion": "Pilot (200 q, SP-2B-RFT-DS): mixed vote of 4 Reason-RFT + 4 InternVL3.5-2B replies beats both Reason-RFT's vote of 8 and InternVL's vote of 8 (same number of replies), sign tests reported. Then ask before the other 600.",
+  "outcome": "not met",
+  "effort": "low",
+  "impact": "medium",
+  "next": "None. InternVL3.5-2B alone (vote of 2: 66.0) beats every mix; using it would replace Reason-RFT, not improve it."
  }
 ]
