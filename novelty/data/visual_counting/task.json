@@ -2,6 +2,7 @@
  "id": "visual_counting",
  "title": "Visual Counting",
  "total": 4000,
+ "totalByModel": {"2B": 2000, "7B": 2000},
  "size": "4 runs × 1,000 questions",
  "about": {
   "line": "Given an image and a question that adds or removes objects, say how many objects are left.",
@@ -40,6 +41,7 @@
     "answer": "8"
    }
   ],
+  "setTotals": [1000, 1000],
   "sets": [
    ["In-domain (ID)", "CLEVR-Math", "1,000 questions", "The only set with plain cubes, spheres and cylinders, the same kind of data the model was trained on."],
    ["Domain shift (DS)", "Super-CLEVR", "1,000 questions", "Unlike ID, the objects are cars, buses, bikes and airplanes, which the model did not see in training."]

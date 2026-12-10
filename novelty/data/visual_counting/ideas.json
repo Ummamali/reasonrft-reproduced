@@ -2,6 +2,8 @@
  {
   "id": "base",
   "tested": 4000,
+  "testedByModel": {"2B": 2000, "7B": 2000},
+  "testedByModelSet": {"2B": [1000, 1000], "7B": [1000, 1000]},
   "stage": "Full run",
   "scope": "All 4 Visual Counting runs (2B and 7B, DS and ID), 1000 questions each.",
   "title": "Reproduction",
@@ -21,6 +23,8 @@
  {
   "id": "vote",
   "tested": 1000,
+  "testedByModel": {"2B": 1000, "7B": 0},
+  "testedByModelSet": {"2B": [0, 1000], "7B": [0, 0]},
   "stage": "Full run",
   "scope": "All 1000 questions of VC-2B-RFT DS. The 7B and ID runs were not tried.",
   "title": "Multi-view voting",
@@ -41,6 +45,8 @@
  {
   "id": "verifier",
   "tested": 3000,
+  "testedByModel": {"2B": 2000, "7B": 1000},
+  "testedByModelSet": {"2B": [1000, 1000], "7B": [1000, 0]},
   "stage": "Full run",
   "scope": "All 1000 questions each of VC-2B-RFT DS and VC-2B-RFT-ID (2026-12-06), and VC-7B-RFT-ID (2026-12-08, settings fixed on 2B). VC-7B-RFT-DS not finished.",
   "title": "Hidden-state verifier",
@@ -64,6 +70,8 @@
  {
   "id": "combine",
   "tested": 1000,
+  "testedByModel": {"2B": 1000, "7B": 0},
+  "testedByModelSet": {"2B": [0, 1000], "7B": [0, 0]},
   "stage": "Full run",
   "scope": "All 1000 questions of VC-2B-RFT DS, on the same saved features as the verifier.",
   "title": "Combined scorer",
@@ -83,6 +91,8 @@
  {
   "id": "inventory",
   "tested": 8,
+  "testedByModel": {"2B": 8, "7B": 0},
+  "testedByModelSet": {"2B": [0, 8], "7B": [0, 0]},
   "stage": "Cheap test",
   "scope": "Smoke test only: 8 questions, to check the answer format. It failed, so the pilot (200) and full run never started.",
   "title": "Object inventory",
@@ -103,6 +113,8 @@
   "id": "counting",
   "best": true,
   "tested": 4000,
+  "testedByModel": {"2B": 2000, "7B": 2000},
+  "testedByModelSet": {"2B": [1000, 1000], "7B": [1000, 1000]},
   "stage": "Full run",
   "scope": "VC-2B-RFT DS: pilot on 200 questions, then all 1000 (800 held-out test questions). The method was then frozen (vote of 10, no pilot) and run unchanged on VC-2B-RFT-ID, VC-7B-RFT-DS and VC-7B-RFT-ID, all 1000 questions each.",
   "title": "Counting + program",

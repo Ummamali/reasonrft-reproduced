@@ -1,5 +1,5 @@
 """Response models: the shape of every resource the API returns (also shown in the OpenAPI docs at /api/docs)."""
-from typing import Any, Literal, Optional
+from typing import Annotated, Any, Literal, Optional
 
 from pydantic import BaseModel, Field
 
@@ -36,6 +36,8 @@ class About(BaseModel):
     line: str = Field(description="One-sentence description of the task")
     examples: list[Example]
     sets: list[list[str]] = Field(description="Test sets: [split, dataset, size, note]")
+    setTotals: list[Annotated[int, Field(gt=0)]] = Field(default_factory=list,
+                                                        description="Question counts per model, in test-set order")
     setExamples: list[Example] = Field(description="One question per test set, same order as sets")
     achieved: list[Achieved] = Field(description="Scores per test set, same order as sets")
     groups: list[list[QuestionType]] = Field(default_factory=list, description="Question types per test set")
@@ -54,11 +56,21 @@ class Task(BaseModel):
     total: int = Field(description="Size of the task in units (see the project's labels.unit); an idea's `tested` is out of this")
     size: Optional[str] = Field(None, description="The size as text, e.g. '4 runs × 1,000 questions'; default: total and unit")
     about: About
+    totalByModel: dict[str, Annotated[int, Field(gt=0)]] = Field(default_factory=dict)
 
 
 class Link(BaseModel):
     label: str
     url: str
+
+
+class AccuracyComparison(BaseModel):
+    run: str
+    single: float
+    vote: float
+    score: float
+    signs: str = Field("", description="Paired wins and losses against majority voting")
+    p: str
 
 
 class Idea(BaseModel):
@@ -68,11 +80,16 @@ class Idea(BaseModel):
     parents: list[str] = Field(description="Ids of the ideas this one grew out of")
     date: str
     tested: int = Field(description="Number of questions the idea has been tested on")
+    testedByModel: dict[str, Annotated[int, Field(ge=0)]] = Field(default_factory=dict)
+    testedByModelSet: dict[str, list[Annotated[int, Field(ge=0)]]] = Field(
+        default_factory=dict, description="Tested counts by model, in task test-set order")
     stage: str
     scope: str
     summary: str
     experiments: list[list[Any]] = Field(
         description="[label, score, reference score, reference name, wins-losses, p, delta override]")
+    accuracySummary: list[AccuracyComparison] = Field(
+        default_factory=list, description="Headline accuracy comparisons; p compares the idea with majority voting")
     final: str
     code: list[str]
     results: list[str]
@@ -103,7 +120,7 @@ class Labels(BaseModel):
 
 
 class Project(BaseModel):
-    title: str = Field("Idea tracker", description="Project name, shown in the browser tab")
+    title: str = Field("novelty", description="Project name, shown in the browser tab")
     description: str = ""
     labels: Labels = Field(default_factory=Labels)
     glossary: dict[str, str] = Field(default_factory=dict,

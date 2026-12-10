@@ -2,6 +2,8 @@
  {
   "id": "base",
   "tested": 3240,
+  "testedByModel": {"2B": 1620, "7B": 1620},
+  "testedByModelSet": {"2B": [820, 800], "7B": [820, 800]},
   "stage": "Full run",
   "scope": "All 4 Structure Perception runs of Reason-RFT: 2B and 7B, ID (820 questions) and DS (800 questions).",
   "title": "Reproduction",
@@ -17,6 +19,8 @@
  {
   "id": "transcribe",
   "tested": 0,
+  "testedByModel": {"2B": 0, "7B": 0},
+  "testedByModelSet": {"2B": [0, 0], "7B": [0, 0]},
   "stage": "Not run",
   "scope": "Code ready, not run yet: pilot on SP-2B-RFT DS (Geometry3K), every 4th question (200). The choose half (100) picks the way of combining, the score half (100) scores it once. The other 600 are not run without asking.",
   "title": "Transcribe, then solve",
@@ -36,6 +40,8 @@
  {
   "id": "cards",
   "tested": 200,
+  "testedByModel": {"2B": 200, "7B": 0},
+  "testedByModelSet": {"2B": [0, 200], "7B": [0, 0]},
   "stage": "Cheap test",
   "scope": "Pilot on SP-2B-RFT DS (Geometry3K): every 4th question (200), of which 106 get a card. Run 2026-12-07 on Kaggle (T4 x2, about 30 min) in the same session as the PRM pick (assist.ipynb). The other 600 are not run without asking.",
   "title": "Theorem cards",
@@ -59,6 +65,8 @@
   "id": "prm",
   "best": true,
   "tested": 3240,
+  "testedByModel": {"2B": 1620, "7B": 1620},
+  "testedByModelSet": {"2B": [820, 800], "7B": [820, 800]},
   "stage": "Full run",
   "scope": "Pilot on SP-2B-RFT DS (Geometry3K): every 4th question (200). The choose half (i%8==0, 100) picks how the PRM scores are used, the score half (i%8==4, 100) scores it once. Run 2026-12-07 on Kaggle (T4 x2, about 30 min) in the same session as Theorem cards (assist.ipynb). Test: the other 600 (i%4!=0), run 2026-12-07 on Kaggle (about 1.5 h) with the method chosen on the pilot and the main comparison fixed before any test reply was generated.",
   "title": "PRM pick (process reward model)",
@@ -96,6 +104,12 @@
    ["Ceiling: one of the 8 answers is right, 200 q", 76.5, null, "", "", "", null],
    ["PRM separation within questions (AUC, lowest step)", 0.62, null, "", "", "", null]
   ],
+  "accuracySummary": [
+   {"run": "2B DS · 600 held-out questions", "single": 35.83, "vote": 39, "score": 40.33, "signs": "+62 / −54", "p": "0.52"},
+   {"run": "2B ID · 820 questions", "single": 48.78, "vote": 52.2, "score": 52.07, "signs": "+60 / −61", "p": "1.0"},
+   {"run": "7B DS · 800 questions", "single": 49.38, "vote": 55.62, "score": 57.12, "signs": "+61 / −49", "p": "0.29"},
+   {"run": "7B ID · 820 questions", "single": 58.78, "vote": 59.02, "score": 59.76, "signs": "+57 / −51", "p": "0.63"}
+  ],
   "criterion": "The PRM pick chosen on the pilot beats the vote of 8 on the other 600 questions of 2B DS (sign test).",
   "outcome": "not met",
   "final": "Not confirmed on the test split (2026-12-07): on the other 600 questions the PRM pick (product, chosen on the pilot) scores 40.3 vs the vote of 8 39.0 (+62 −54, p 0.52); the rule fixed in advance (higher and p < 0.05) is not met. It still beats the single answer (40.3 vs 35.8, +94 −67, p 0.040), about as much as the vote does. The pilot gain (48 vs 37 on the score half) did not repeat: the PRM separates right from wrong answers only weakly (AUC 0.59). The mean-step variant scored 42.0 on the test, but it was not the one chosen. Still the best Structure Perception number we have, but no better than voting. Pilot: score half 48.0 vs 37.0 vs 35.0; all 200 48.0 vs 43.0 vs 35.0. In-domain (SP-2B-RFT-ID, GeoMath, all 820, method fixed in advance, run 2026-12-07 on Kaggle, about 1 h): PRM pick 52.07 vs vote of 8 52.2 (+60 −61, p 1.0), not confirmed; both beat the single answer 48.8 (PRM +93 −66, p 0.039; vote +81 −53, p 0.019). 7B DS (SP-7B-RFT-DS, all 800, method fixed in advance, 2026-12-08, about 2.3 h on Kaggle): PRM pick 57.12 vs vote of 8 55.62 (+61 −49, p 0.29), not confirmed; both beat the single answer 49.4 (PRM +122 −60; vote +103 −53, p 0.0001). 7B ID (SP-7B-RFT-ID, GeoMath, all 820, method fixed in advance, 2026-12-08, about 2 h on Kaggle): PRM pick 59.76 vs vote of 8 59.02 (+57 −51, p 0.63), not confirmed; neither beats the single answer 58.8 (PRM +73 −65, p 0.55; vote +49 −47, p 0.92). Results in assist/assist_out/ (report_pilot.json, report_test.json, report_SP-2B-RFT-ID_all.json, report_SP-7B-RFT-DS_all.json, report_SP-7B-RFT-ID_all.json).",
@@ -106,6 +120,8 @@
  {
   "id": "facts",
   "tested": 214,
+  "testedByModel": {"2B": 214, "7B": 0},
+  "testedByModelSet": {"2B": [0, 214], "7B": [0, 0]},
   "stage": "Done",
   "scope": "Diagnostic on SP-2B-RFT DS: the 214 questions whose diagram is in the official Geometry3K test split (108 diagrams), three passes at T=0.1.",
   "title": "Structure facts from a parser (diagnostic)",
@@ -126,6 +142,8 @@
  {
   "id": "measure",
   "tested": 200,
+  "testedByModel": {"2B": 200, "7B": 0},
+  "testedByModelSet": {"2B": [0, 200], "7B": [0, 0]},
   "stage": "Cheap test",
   "scope": "Pilot on SP-2B-RFT-DS (Geometry3K): the 200 PRM-pilot questions (i%4==0), with the 8 saved Reason-RFT replies of assist/ (no new replies). Reader Qwen2.5-VL-7B-Instruct on Kaggle (T4 x2, vLLM). Also with the Inter-GPS hand annotation and parser on the pilot questions that have them. The other 600 only after asking.",
   "title": "Measure the drawing",
@@ -152,6 +170,8 @@
  {
   "id": "mix",
   "tested": 200,
+  "testedByModel": {"2B": 200, "7B": 0},
+  "testedByModelSet": {"2B": [0, 200], "7B": [0, 0]},
   "stage": "Cheap test",
   "scope": "Pilot on SP-2B-RFT-DS: the 200 PRM-pilot questions (i%4==0). InternVL3.5-2B (HF format, transformers 4.55, own environment) writes 8 replies at T=0.7 with the authors' prompt; Reason-RFT's 8 saved replies from assist/. Kaggle T4 x2. The other 600 only after asking.",
   "title": "Second small model (other family)",

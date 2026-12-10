@@ -2,6 +2,7 @@
  "id": "spatial_transformation",
  "title": "Spatial Transformation",
  "total": 6000,
+ "totalByModel": {"2B": 3000, "7B": 3000},
  "size": "6 runs × 1,000 questions",
  "about": {
   "line": "Given a starting scene, a final scene and the list of starting objects, name the steps that turn one into the other.",
@@ -52,6 +53,7 @@
     "answer": "change_color(1, purple), change_position(2, behind_left)"
    }
   ],
+  "setTotals": [1000, 1000, 1000],
   "sets": [
    ["In-domain (ID)", "TRANCE", "1,000 questions", "The only set where the camera does not move between the two images, as in training."],
    ["Domain shift, left (DS-L)", "TRANCE", "1,000 questions", "The final scene is seen from the left, so objects seem to shift even when they did not move."],

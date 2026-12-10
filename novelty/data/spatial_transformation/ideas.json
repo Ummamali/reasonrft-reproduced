@@ -2,6 +2,8 @@
  {
   "id": "base",
   "tested": 6000,
+  "testedByModel": {"2B": 3000, "7B": 3000},
+  "testedByModelSet": {"2B": [1000, 1000, 1000], "7B": [1000, 1000, 1000]},
   "stage": "Full run",
   "scope": "All 6 Spatial Transformation runs of Reason-RFT (2B and 7B; ID, DS-L, DS-R), 1000 questions each. The analysis below uses the saved replies; no GPU needed.",
   "title": "Reproduction",
@@ -24,6 +26,8 @@
  {
   "id": "locate",
   "tested": 600,
+  "testedByModel": {"2B": 600, "7B": 0},
+  "testedByModelSet": {"2B": [200, 200, 200], "7B": [0, 0, 0]},
   "stage": "Cheap test",
   "scope": "ST-2B-RFT, every 5th question (200) of ID, DS-L and DS-R; boxes only, combined with the saved single answer. Settings chosen on one half of the pilot, scored on the other. The 800 test questions were not used. Run on Kaggle, 2026-12-06 (about 22 min).",
   "title": "Locate and align",
@@ -49,6 +53,8 @@
  {
   "id": "detect",
   "tested": 600,
+  "testedByModel": {"2B": 600, "7B": 0},
+  "testedByModelSet": {"2B": [200, 200, 200], "7B": [0, 0, 0]},
   "stage": "Cheap test",
   "scope": "ST-2B-RFT, the same 200-question pilot per test set as Locate and align; settings chosen on one half, scored on the other. The 800 test questions were not used. Run on Kaggle, 2026-12-06 (interactive session, a few minutes).",
   "title": "Moves from a detector",
@@ -74,6 +80,8 @@
  {
   "id": "known",
   "tested": 600,
+  "testedByModel": {"2B": 600, "7B": 0},
+  "testedByModelSet": {"2B": [200, 200, 200], "7B": [0, 0, 0]},
   "stage": "Cheap test",
   "scope": "Same pilot and saved detections as Moves from a detector; no new GPU run (computed on the laptop, 2026-12-06).",
   "title": "Known object count",
@@ -98,6 +106,8 @@
  {
   "id": "stronger",
   "tested": 600,
+  "testedByModel": {"2B": 600, "7B": 0},
+  "testedByModelSet": {"2B": [200, 200, 200], "7B": [0, 0, 0]},
   "stage": "Cheap test",
   "scope": "ST-2B-RFT, the same 200-question pilot per test set; four detectors on the same 800 images. Move threshold and direction vectors chosen on one half, scored on the other. Run on Kaggle, 2026-12-06 (pilot detections about 1 h; OWLv2 large 3.5 s per image). The 800 test questions were not used: the test run was started and stopped.",
   "title": "Stronger detector, detector floor map",
@@ -125,6 +135,8 @@
  {
   "id": "mark",
   "tested": 600,
+  "testedByModel": {"2B": 600, "7B": 0},
+  "testedByModelSet": {"2B": [200, 200, 200], "7B": [0, 0, 0]},
   "stage": "Cheap test",
   "scope": "ST-2B-RFT, the same 200-question pilot per test set; 2 arms x 600 answers, one arm per GPU. Run on Kaggle, 2026-12-06 (about 23 min). Numbers from the OWLv2 large boxes of detect/ (threshold 0.2): 3279 of 3744 listed objects numbered in the starting image, 3199 in the final one.",
   "title": "Numbered objects (Set-of-Mark)",
@@ -151,6 +163,8 @@
  {
   "id": "colour",
   "tested": 600,
+  "testedByModel": {"2B": 600, "7B": 0},
+  "testedByModelSet": {"2B": [200, 200, 200], "7B": [0, 0, 0]},
   "stage": "Cheap test",
   "scope": "ST-2B-RFT, the same 200-question pilot per test set; the saved OWLv2 large boxes of detect/ scored again (no model, Kaggle CPU session, 2026-12-06, about 2 min). Move threshold and direction vectors chosen on one half, scored on the other. Variant and go-on rule fixed before any score was seen; Stronger detector recomputed as the reference (72.3, matches).",
   "title": "Colour-matched objects",
@@ -179,6 +193,8 @@
  {
   "id": "check",
   "tested": 600,
+  "testedByModel": {"2B": 600, "7B": 0},
+  "testedByModelSet": {"2B": [200, 200, 200], "7B": [0, 0, 0]},
   "stage": "Cheap test",
   "scope": "ST-2B-RFT, the same 200-question pilot per test set, on top of Colour-matched objects (same moves): the saved OWLv2 large boxes and the test images, no model. Kaggle CPU session, 2026-12-06, about 2 min. Rules fixed before any score was seen; for the check, objects are paired by floor position only (the claimed colours would bias it).",
   "title": "Check attribute steps",
@@ -205,6 +221,8 @@
  {
   "id": "align",
   "tested": 600,
+  "testedByModel": {"2B": 600, "7B": 0},
+  "testedByModelSet": {"2B": [200, 200, 200], "7B": [0, 0, 0]},
   "stage": "Cheap test",
   "scope": "ST-2B-RFT, the same 200-question pilot per test set, same pairs as Colour-matched objects: the saved OWLv2 large boxes and the test images, no model. Kaggle CPU session, 2026-12-06, about 2 min. Rule fixed before any score was seen.",
   "title": "Per-scene alignment",
@@ -230,6 +248,8 @@
  {
   "id": "robust",
   "tested": 600,
+  "testedByModel": {"2B": 600, "7B": 0},
+  "testedByModelSet": {"2B": [200, 200, 200], "7B": [0, 0, 0]},
   "stage": "Cheap test",
   "scope": "ST-2B-RFT, the same 200-question pilot per test set, same pairs as Colour-matched objects: the saved OWLv2 large boxes and the test images, no model. Kaggle CPU session, 2026-12-06, about 2 min. Rule fixed before any score was seen.",
   "title": "Robust per-scene alignment",
@@ -256,6 +276,8 @@
   "id": "learned",
   "best": true,
   "tested": 6000,
+  "testedByModel": {"2B": 3000, "7B": 3000},
+  "testedByModelSet": {"2B": [1000, 1000, 1000], "7B": [1000, 1000, 1000]},
   "stage": "Full run",
   "scope": "ST-2B-RFT and ST-7B-RFT, all 6000 questions; on each model the main comparison (learned vs Colour-matched) was fixed in advance. 2B: pilot of 200 questions per test set (Kaggle T4 x2, 2026-12-06, about 1.5 h, rule fixed before any score was seen), then the other 800 per set (2400) with the classifier, detector, move threshold and directions frozen from the pilot (Kaggle T4 x2, 2026-12-07, about 1.8 h). 7B: the same frozen method on the 7B model's saved answers, all 3000 questions as test questions, nothing chosen or tuned (Google Colab CPU, 2026-12-07, about 25 min; checks before scoring passed: 2B scores and thresholds reproduced exactly, 7B single answer equals the tracker). Training: the first 1500 questions of Reason-RFT's own TRANCE training file (centre view only), OWLv2 large boxes on them, ResNet-18 trained 8 epochs.",
   "title": "Learned attribute checker",
@@ -299,6 +321,8 @@
  {
   "id": "views",
   "tested": 600,
+  "testedByModel": {"2B": 600, "7B": 0},
+  "testedByModelSet": {"2B": [200, 200, 200], "7B": [0, 0, 0]},
   "stage": "Cheap test",
   "scope": "ST-2B-RFT, the same 200-question pilot per test set. Training: learned/'s 7234 centre crops plus the left and right final images of 1500 samples of the original TRANCE dataset (Kaggle silverhugh/trance, train split only; every 300th of the first 500k, scenes in any Reason-RFT ST file skipped). Kaggle GPU T4 x2, interactive session, 2026-12-07, about 1.6 h (mostly detection). Rule fixed before any score was seen.",
   "title": "Learned checker, all views",
@@ -326,6 +350,8 @@
  {
   "id": "vote",
   "tested": 0,
+  "testedByModel": {"2B": 0, "7B": 0},
+  "testedByModelSet": {"2B": [0, 0, 0], "7B": [0, 0, 0]},
   "stage": "Planned",
   "scope": "Not run yet. Needs 5 answers at T=0.7 per question.",
   "title": "Vote on steps",
@@ -345,6 +371,8 @@
  {
   "id": "lav",
   "tested": 0,
+  "testedByModel": {"2B": 0, "7B": 0},
+  "testedByModelSet": {"2B": [0, 0, 0], "7B": [0, 0, 0]},
   "stage": "Planned",
   "scope": "Not run. Its move half (Locate and align) failed the cheap test, so it is on hold.",
   "title": "Locate, Align, Vote",

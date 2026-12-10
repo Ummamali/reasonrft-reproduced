@@ -12,7 +12,13 @@ export function IdeaDetails({ idea, task, ideas }) {
   const L = useLabels();
   const [other, setOther] = useState(null);  // the idea compared with this one
   if (other) return <Compare a={idea} b={other} task={task} ideas={ideas} onBack={() => setOther(null)} />;
-  const v = idea.verdict, total = totalOf(task), share = 100 * idea.tested / total;
+  const v = idea.verdict;
+  const modelTotals = Object.entries(task.totalByModel || {});
+  const hasModelCounts = Object.keys(idea.testedByModel || {}).length > 0;
+  const coverage = modelTotals.length && (hasModelCounts || !idea.tested)
+    ? modelTotals.map(([model, total]) => ({ model, total, tested: idea.testedByModel?.[model] ?? 0 }))
+    : [{ model: "", total: totalOf(task), tested: idea.tested }];
+  const { sets, setTotals } = task.about;
   return (
     <>
       <h3>{idea.title}{" "}
@@ -22,7 +28,6 @@ export function IdeaDetails({ idea, task, ideas }) {
       <div className="meta">
         {idea.date} · {idea.stage}
         {(idea.tags || []).map(t => <span key={t} className="tag">{t}</span>)}
-        <CopyLink />
         {ideas?.length > 1 && (
           <select className="cmp" aria-label="Compare with another idea" value=""
             onChange={e => setOther(ideas.find(i => i.id === e.target.value))}>
@@ -40,14 +45,32 @@ export function IdeaDetails({ idea, task, ideas }) {
         </div>
       )}
       <b>Tested so far</b>
-      <div className="pbar">
-        <div className="pfill" style={{ width: Math.max(idea.tested > 0 ? 1 : 0, share) + "%", background: `var(--${v})` }} />
-      </div>
-      <p>{idea.stage}: {idea.tested.toLocaleString()} of {total.toLocaleString()} {L.unit} ({share.toFixed(1)}%). <Gloss>{idea.scope}</Gloss></p>
+      {coverage.map(({ model, total, tested }) => {
+        const setCounts = idea.testedByModelSet?.[model];
+        const hasSetCounts = setTotals?.length > 0 && (setCounts || tested === 0);
+        const rows = hasSetCounts
+          ? sets.map(([label], index) => ({ label, total: setTotals[index], tested: setCounts?.[index] ?? 0 }))
+          : [{ label: "", total, tested }];
+        return <div key={model} className="coverage-model">
+          {model && <strong>{model}</strong>}
+          {rows.map(row => <CoverageBar key={row.label} {...row} unit={L.unit} />)}
+        </div>;
+      })}
+      <p><Gloss>{idea.scope}</Gloss></p>
       <b>The idea</b>
       <p><Gloss>{idea.summary}</Gloss></p>
       {v === "base" && <PaperTable about={task.about} />}
-      {idea.experiments.length > 0 && <><b>Experiments</b><ExperimentTable rows={idea.experiments} /></>}
+      {idea.experiments.length > 0 && <>
+        <b>Experiments</b>
+        {idea.accuracySummary?.length ? <>
+          <ExperimentTable rows={idea.accuracySummary.map(({ run, single, vote, score, signs, p }) =>
+            [run, score, vote, "Vote of 8", signs, p, null, single])} />
+          <details className="experiment-details">
+            <summary>All experiment results</summary>
+            <ExperimentTable rows={idea.experiments} />
+          </details>
+        </> : <ExperimentTable rows={idea.experiments} />}
+      </>}
       <b>Final verdict</b>
       <p><Gloss>{idea.final}</Gloss></p>
       {idea.next && <><b>Next step</b><p className="next"><Gloss>{idea.next}</Gloss></p></>}
@@ -58,6 +81,16 @@ export function IdeaDetails({ idea, task, ideas }) {
       <PathList heading="Saved results" paths={idea.results} none="No results saved in the project." />
     </>
   );
+}
+
+function CoverageBar({ label, tested, total, unit }) {
+  const share = total ? 100 * tested / total : 0;
+  return <>
+    <div>{label && label + " · "}{tested.toLocaleString()} of {total.toLocaleString()} {unit} ({share.toFixed(1)}%)</div>
+    <div className="pbar" aria-hidden="true">
+      <div className="pfill" style={{ width: Math.min(100, Math.max(tested > 0 ? 1 : 0, share)) + "%" }} />
+    </div>
+  </>;
 }
 
 // two ideas side by side
@@ -81,7 +114,7 @@ function Compare({ a, b, task, ideas, onBack }) {
   ];
   return (
     <div className="compare">
-      <button className="link back" onClick={onBack}>← Back to {a.title}</button>
+      <button type="button" className="btn back" onClick={onBack}>← Back to {a.title}</button>
       <table>
         <thead><tr><th></th><th>{a.title}</th><th>{b.title}</th></tr></thead>
         <tbody>{rows.map(([name, f]) => <tr key={name}><th>{name}</th><td>{f(a)}</td><td>{f(b)}</td></tr>)}</tbody>
@@ -100,13 +133,6 @@ function IdeaFindings({ task, idea }) {
   }, [task, idea]);
   if (!list.length) return null;
   return <ul className="findings">{list.map((f, k) => <li key={k} className={f.level}>{f.message}</li>)}</ul>;
-}
-
-// copies the address of the open idea (#idea=<id>), so it can be shared or put in notes
-function CopyLink() {
-  const [done, setDone] = useState(false);
-  const copy = () => navigator.clipboard?.writeText(location.href).then(() => { setDone(true); setTimeout(() => setDone(false), 1500); });
-  return <button className="link" onClick={copy} title="Copy a link that opens this idea">{done ? "Copied" : "Copy link"}</button>;
 }
 
 // the baseline: every row's published score and our own
@@ -135,31 +161,36 @@ function PaperTable({ about }) {
   );
 }
 
-// row: [label, score, reference score, reference name, wins-losses, p, delta override]
+// The optional eighth cell is the single-answer score for an accuracy summary.
 function ExperimentTable({ rows }) {
   return (
-    <table className="exp">
+    <table className="exp experiment-table">
       <thead><tr>
-        <th title="What was run, on which model and data">Experiment</th>
-        <th title="The idea's score">Score</th>
-        <th title="The score it is compared with, and what that is">vs</th>
-        <th title="Score minus the reference: green is better, red is worse">Δ</th>
-        <th title="Paired comparison: questions only this idea got right (+) and only the reference got right (−)">+ / −</th>
-        <th title="Sign test p-value: the chance of a split at least this uneven if both were equally good. Below 0.05 is usually called significant">p</th>
+        <th scope="col">Experiment</th>
+        <th scope="col">Score</th>
+        <th scope="col" title="The comparison used for the change, wins and losses, and p-value">Reference</th>
+        <th scope="col" title="Score minus the reference score">Change</th>
+        <th scope="col" title="Questions only the experiment got right (+) and questions only the reference got right (−)">+ / −</th>
+        <th scope="col" title="Paired sign test against the reference">p-value</th>
       </tr></thead>
       <tbody>
-        {rows.map(([label, score, ref, refName, wl, p, delta], k) => {
+        {rows.map(([label, score, ref, refName, wl, p, delta, single], k) => {
           const both = typeof score === "number" && typeof ref === "number";
           const d = delta != null ? delta : both ? (score - ref >= 0 ? "+" : "−") + Math.abs(score - ref).toFixed(1) : "";
           const tone = /^\+[0-9.]*[1-9]/.test(d) ? "up" : /^[−-]/.test(d) ? "down" : "";
+          const suffix = single == null ? "" : "%";
           return (
             <tr key={k}>
-              <td><Gloss>{label}</Gloss></td>
-              <td className={typeof score === "number" ? "r" : "r wrap"}>{typeof score === "number" ? score.toFixed(1) : score}</td>
-              <td className="r muted">{typeof ref === "number" ? ref.toFixed(1) + " " : ""}{refName && <small>{refName}</small>}</td>
-              <td className={"r " + tone}>{d}</td>
-              <td className="r">{wl}</td>
-              <td className="r">{p}</td>
+              <th scope="row"><Gloss>{label}</Gloss></th>
+              <td className={typeof score === "number" ? "r" : "r wrap"}>{typeof score === "number" ? score.toFixed(1) + suffix : score ?? "—"}</td>
+              <td className="r muted">
+                {typeof ref === "number" ? ref.toFixed(1) + suffix : refName ? "" : "—"}
+                {refName && <small>{refName}</small>}
+                {single != null && <small>Single answer · {single.toFixed(1)}%</small>}
+              </td>
+              <td className={"r " + tone}>{d || "—"}</td>
+              <td className="r">{wl || "—"}</td>
+              <td className="r">{p || "—"}</td>
             </tr>
           );
         })}
