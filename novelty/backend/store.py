@@ -2,6 +2,7 @@
 
 Layout of the data directory:
     project.json          optional: project title and the interface's wording (labels)
+    literature.json       optional: papers and their impact rings
     tasks.json            ordered list of task ids (the order of the navigation tabs)
     <task>/task.json      the task: title, size of the benchmark, and `about` (examples, test sets, scores)
     <task>/ideas.json     the ideas tried on the task, in drawing order
@@ -28,6 +29,10 @@ class Store:
     def project(self):
         path = self.root / "project.json"
         return self._read(path) if path.is_file() else {}
+
+    def literature(self):
+        path = self.root / "literature.json"
+        return self._read(path) if path.is_file() else []
 
     def version(self):
         """Changes whenever any data file changes: the newest modification time and the number of files."""

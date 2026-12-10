@@ -1,9 +1,10 @@
-"""Idea tracker backend: a read-only REST API over ../data, and the built React frontend (../frontend/dist).
+"""novelty backend: a read-only REST API over ../data, and the built React frontend (../frontend/dist).
 
-Run:   python ideas/backend/app.py            then open http://127.0.0.1:8000   (API docs: /api/docs)
+Run:   python novelty/backend/app.py            then open http://127.0.0.1:8000   (API docs: /api/docs)
 Every endpoint is GET; nothing can be changed through the web app. The data folder is ../data, or IDEAS_DATA.
 
     GET /api/project                     project title and the interface's wording
+    GET /api/literature                  papers and their impact rings
     GET /api/tasks                       tasks in tab order
     GET /api/tasks/{task}                one task: title, size, about (examples, sets, scores)
     GET /api/tasks/{task}/ideas          the task's ideas, in drawing order
@@ -24,7 +25,7 @@ from fastapi import APIRouter, FastAPI, HTTPException
 from fastapi.responses import FileResponse, PlainTextResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 
-from models import Error, Finding, Idea, IdeaInTask, Project, Task, TaskSummary
+from models import Error, Finding, Idea, IdeaInTask, Paper, Project, Task, TaskSummary
 from report import digest, project_report, task_report
 import attention
 from store import NotFound, Store
@@ -54,6 +55,12 @@ api = APIRouter(prefix="/api", tags=["ideas"], responses={404: {"model": Error}}
 @api.get("/project", response_model=Project, summary="Get the project title and interface wording")
 def get_project():
     return Project.model_validate(store.project())
+
+
+@api.get("/literature", response_model=list[Paper], response_model_exclude_none=True,
+         summary="List the project's research papers")
+def list_literature():
+    return store.literature()
 
 
 def project_dict():
@@ -124,7 +131,7 @@ def get_idea(task_id: str, idea_id: str):
     return found(store.idea, task_id, idea_id)
 
 
-app = FastAPI(title="Idea tracker", version="2.0", description="Read-only API over a research project's tasks, ideas and results.",
+app = FastAPI(title="novelty", version="2.0", description="Read-only API over a research project's tasks, ideas and results.",
               docs_url="/api/docs", redoc_url=None, openapi_url="/api/openapi.json")
 app.include_router(api)
 
@@ -141,7 +148,7 @@ if (DIST / "assets").is_dir():
 
 def index():
     if not (DIST / "index.html").is_file():
-        return PlainTextResponse("The frontend is not built. Run: cd ideas/frontend && npm install && npm run build",
+        return PlainTextResponse("The frontend is not built. Run: cd novelty/frontend && npm install && npm run build",
                                  status_code=503)
     return FileResponse(DIST / "index.html", headers={"Cache-Control": "no-cache"})
 
@@ -159,7 +166,7 @@ def page(page: str):
     tasks = store.task_ids()
     if page.endswith(".html") and page[:-5] in tasks:  # addresses of the old static pages
         return RedirectResponse("/" + page[:-5], status_code=301)
-    if page in tasks or page == OVERVIEW:
+    if page in tasks or page in {OVERVIEW, "literature"}:
         return index()
     file = (DIST / page).resolve()  # top-level files of the build, e.g. favicon.svg
     if file.parent == DIST.resolve() and file.is_file():
@@ -167,14 +174,19 @@ def page(page: str):
     raise HTTPException(404, "Not found")
 
 
+@app.get("/literature/timeline", include_in_schema=False)
+def literature_timeline():
+    return index()
+
+
 if __name__ == "__main__":
     import uvicorn
 
-    ap = argparse.ArgumentParser(description="Idea tracker: read-only REST API and the React frontend.")
+    ap = argparse.ArgumentParser(description="novelty: read-only REST API and the React frontend.")
     ap.add_argument("--host", default="127.0.0.1", help="address to listen on (default: this computer only)")
     ap.add_argument("--port", type=int, default=8000)
     ap.add_argument("--reload", action="store_true", help="restart when the backend code changes")
     args = ap.parse_args()
     os.chdir(HERE)  # so "app:app" imports from here
-    print(f"Idea tracker on http://{args.host}:{args.port}  (API docs: /api/docs)  Ctrl+C to stop")
+    print(f"novelty on http://{args.host}:{args.port}  (API docs: /api/docs)  Ctrl+C to stop")
     uvicorn.run("app:app", host=args.host, port=args.port, reload=args.reload)

@@ -1,0 +1,229 @@
+[
+  {
+    "title": "Reason-RFT: Reinforcement Fine-Tuning for Visual Reasoning of Vision Language Models",
+    "authors": "Huajie Tan, Yuheng Ji, Xiaoshuai Hao, Xiansheng Chen, Pengwei Wang, Zhongyuan Wang, and Shanghang Zhang",
+    "venue": "NeurIPS 2025",
+    "pdf": "https://arxiv.org/pdf/2503.20752v3",
+    "github": "https://github.com/tanhuajie/Reason-RFT",
+    "cover": "/assets/papers/reason-rft.png",
+    "classification": "core",
+    "first_published": "2025-03-26",
+    "tasks": [
+      "Visual counting",
+      "Structure perception",
+      "Spatial transformation"
+    ],
+    "task_datasets": {
+      "Visual counting": {
+        "training": [
+          "CLEVR-Math (filtered)"
+        ],
+        "evaluation": [
+          "CLEVR-Math (in-domain)",
+          "Super-CLEVR-Math (domain shift)"
+        ]
+      },
+      "Structure perception": {
+        "training": [
+          "GeoMath-4K5 (derived from Math360K and Geo170K)"
+        ],
+        "evaluation": [
+          "GeoMath-4K5 (in-domain test split)",
+          "Geometry3K (domain shift)"
+        ]
+      },
+      "Spatial transformation": {
+        "training": [
+          "Trans-Center-60K"
+        ],
+        "evaluation": [
+          "Trans-Center-6K",
+          "Trans-Left-6K",
+          "Trans-Right-6K"
+        ]
+      }
+    }
+  },
+  {
+    "title": "Visual-RFT: Visual Reinforcement Fine-Tuning",
+    "authors": "Ziyu Liu, Zeyi Sun, Yuhang Zang, Xiaoyi Dong, Yuhang Cao, Haodong Duan, Dahua Lin, and Jiaqi Wang",
+    "venue": "ICCV 2025",
+    "pdf": "https://arxiv.org/pdf/2503.01785v1",
+    "github": "https://github.com/Liuziyu77/Visual-RFT",
+    "cover": "/assets/papers/visual-rft.png",
+    "classification": "related",
+    "first_published": "2025-03-03",
+    "tasks": [
+      "Few-shot fine-grained image classification",
+      "Few-shot object detection",
+      "Open-vocabulary object detection",
+      "Reasoning-based visual grounding"
+    ],
+    "task_datasets": {
+      "Few-shot fine-grained image classification": {
+        "training": [
+          "Flowers102",
+          "Oxford-IIIT Pets (Pets37)",
+          "FGVC-Aircraft",
+          "Stanford Cars (Cars196)"
+        ],
+        "evaluation": [
+          "Flowers102",
+          "Oxford-IIIT Pets (Pets37)",
+          "FGVC-Aircraft",
+          "Stanford Cars (Cars196)"
+        ]
+      },
+      "Few-shot object detection": {
+        "training": [
+          "COCO (eight categories)",
+          "LVIS (six rare categories)",
+          "Monster Girls"
+        ],
+        "evaluation": [
+          "COCO",
+          "LVIS",
+          "Monster Girls (out of domain)"
+        ]
+      },
+      "Open-vocabulary object detection": {
+        "training": [
+          "COCO (65 base classes)"
+        ],
+        "evaluation": [
+          "COCO (15 novel classes)",
+          "LVIS (13 rare classes)"
+        ]
+      },
+      "Reasoning-based visual grounding": {
+        "training": [
+          "LISA / ReasonSeg (training split)"
+        ],
+        "evaluation": [
+          "LISA / ReasonSeg (test split)"
+        ]
+      }
+    }
+  },
+  {
+    "title": "DeepEyes: Incentivizing \"Thinking with Images\" via Reinforcement Learning",
+    "authors": "Ziwei Zheng, Michael Yang, Jack Hong, Chenxiao Zhao, Guohai Xu, Le Yang, Chao Shen, and Xing Yu",
+    "venue": "ICLR 2026",
+    "pdf": "https://arxiv.org/pdf/2505.14362v3",
+    "github": "https://github.com/Visual-Agent/DeepEyes",
+    "cover": "/assets/papers/deepeyes.png",
+    "classification": "related",
+    "first_published": "2025-05-20",
+    "tasks": [
+      "Fine-grained perception in high-resolution images",
+      "Real-world visual question answering and reasoning",
+      "Visual grounding from referring expressions and reasoning",
+      "Object presence verification to reduce hallucinations",
+      "Visual mathematical and logical reasoning"
+    ],
+    "task_datasets": {
+      "Fine-grained perception in high-resolution images": {
+        "training": [
+          "Visual Search (COCO 2017-derived)"
+        ],
+        "evaluation": [
+          "V* Bench",
+          "HR-Bench 4K",
+          "HR-Bench 8K"
+        ]
+      },
+      "Real-world visual question answering and reasoning": {
+        "training": [
+          "ArxivQA",
+          "ThinkLite-VL"
+        ],
+        "evaluation": [
+          "MME-RealWorld-Lite"
+        ]
+      },
+      "Visual grounding from referring expressions and reasoning": {
+        "training": [
+          "Visual Search (COCO 2017-derived)"
+        ],
+        "evaluation": [
+          "refCOCO",
+          "refCOCO+",
+          "refCOCOg",
+          "ReasonSeg"
+        ]
+      },
+      "Object presence verification to reduce hallucinations": {
+        "evaluation": [
+          "POPE"
+        ]
+      },
+      "Visual mathematical and logical reasoning": {
+        "training": [
+          "ThinkLite-VL"
+        ],
+        "evaluation": [
+          "MathVista",
+          "MathVerse",
+          "MathVision",
+          "WeMath",
+          "DynaMath",
+          "LogicVista"
+        ]
+      }
+    }
+  },
+  {
+    "title": "Improving Vision-language Models with Perception-centric Process Reward Models",
+    "authors": "Yingqian Min, Kun Zhou, Yifan Li, Yuhuan Wu, Han Peng, Yifan Du, Wayne Xin Zhao, Min Yang, and Ji-Rong Wen",
+    "venue": "CVPR 2026",
+    "pdf": "https://arxiv.org/pdf/2604.24583v1",
+    "github": "https://github.com/RUCAIBox/Perceval",
+    "cover": "/assets/papers/perceval.png",
+    "classification": "related",
+    "first_published": "2026-04-27",
+    "tasks": [
+      "Detecting and localizing perceptual errors in visual reasoning",
+      "Visual search and spatial reasoning",
+      "Perception-intensive visual question answering",
+      "Visual mathematical reasoning",
+      "Chart understanding and reasoning"
+    ],
+    "task_datasets": {
+      "Detecting and localizing perceptual errors in visual reasoning": {
+        "training": [
+          "Perceval annotated rollouts (queries from V*, DeepEyes, and SophiaVL-R1)"
+        ]
+      },
+      "Visual search and spatial reasoning": {
+        "training": [
+          "DeepEyes visual-search data"
+        ],
+        "evaluation": [
+          "V* Bench"
+        ]
+      },
+      "Perception-intensive visual question answering": {
+        "training": [
+          "DeepEyes and SophiaVL-R1 (supervised fine-tuning)"
+        ],
+        "evaluation": [
+          "BLINK",
+          "MMStar",
+          "MME-RealWorld-Lite",
+          "RealWorldQA"
+        ]
+      },
+      "Visual mathematical reasoning": {
+        "evaluation": [
+          "MathVision",
+          "MathVista"
+        ]
+      },
+      "Chart understanding and reasoning": {
+        "evaluation": [
+          "ChartQA"
+        ]
+      }
+    }
+  }
+]

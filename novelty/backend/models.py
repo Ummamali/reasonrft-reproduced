@@ -1,6 +1,8 @@
 """Response models: the shape of every resource the API returns (also shown in the OpenAPI docs at /api/docs)."""
 from typing import Annotated, Any, Literal, Optional
 
+from datetime import date
+
 from pydantic import BaseModel, Field
 
 Verdict = Literal["pro", "neu", "unp", "idea", "base"]
@@ -131,6 +133,25 @@ class Project(BaseModel):
 
 class IdeaInTask(Idea):
     task: str = Field(description="Id of the task the idea belongs to")
+
+
+class PaperTaskDatasets(BaseModel):
+    training: list[str] | None = None
+    evaluation: list[str] | None = None
+
+
+class Paper(BaseModel):
+    title: str
+    authors: str
+    venue: str
+    pdf: str
+    cover: str
+    classification: Literal["core", "related", "background"] | None = None
+    ring: int | None = Field(default=None, ge=0, description="Legacy impact ring")
+    first_published: date | None = Field(default=None, description="Release date of the first public version")
+    tasks: list[str] | None = Field(default=None, description="Research tasks targeted by the paper")
+    task_datasets: dict[str, PaperTaskDatasets] | None = Field(default=None, description="Datasets keyed by target task")
+    github: str | None = Field(default=None, description="Official GitHub repository")
 
 
 class Finding(BaseModel):

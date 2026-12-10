@@ -1,4 +1,4 @@
-"""Tests for the API and for the data files (run after editing them by hand):  python ideas/backend/test_api.py"""
+"""Tests for the API and for the data files (run after editing them by hand):  python novelty/backend/test_api.py"""
 import json
 import unittest
 
@@ -51,7 +51,7 @@ class DataFiles(unittest.TestCase):
 
     def test_task_ids(self):
         for tid in TASKS:
-            self.assertNotEqual(tid, "overview", "'overview' is the address of the overview page")
+            self.assertNotIn(tid, {"overview", "literature"}, f"'{tid}' is reserved for a main page")
             self.assertRegex(tid, r"^[A-Za-z0-9_-]+$")
 
     def test_graph_is_consistent(self):
@@ -146,13 +146,21 @@ class Api(unittest.TestCase):
 
     def test_read_only(self):
         for method in ("post", "put", "patch", "delete"):
-            for url in ("/api/project", "/api/tasks", f"/api/tasks/{FIRST}/ideas"):
+            for url in ("/api/project", "/api/literature", "/api/tasks", f"/api/tasks/{FIRST}/ideas"):
                 self.assertEqual(getattr(client, method)(url).status_code, 405, f"{method} {url}")
+
+    def test_literature(self):
+        response = client.get("/api/literature")
+        self.assertEqual(response.status_code, 200)
+        path = DATA / "literature.json"
+        self.assertEqual(response.json(), json.loads(path.read_text("utf-8")) if path.is_file() else [])
 
     def test_pages(self):
         r = client.get("/")
         self.assertEqual((r.status_code, r.headers["location"]), (302, "/overview"))
         self.assertIn(client.get("/overview").status_code, (200, 503))
+        self.assertIn(client.get("/literature").status_code, (200, 503))
+        self.assertIn(client.get("/literature/timeline").status_code, (200, 503))
         r = client.get(f"/{FIRST}.html")
         self.assertEqual((r.status_code, r.headers["location"]), (301, f"/{FIRST}"))
         self.assertIn(client.get(f"/{FIRST}").status_code, (200, 503))  # 503 until the frontend is built
