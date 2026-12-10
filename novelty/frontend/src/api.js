@@ -8,6 +8,7 @@ async function get(path) {
 
 const enc = encodeURIComponent;
 export const getProject = () => get("/api/project");
+export const getLiterature = () => get("/api/literature");
 export const getTasks = () => get("/api/tasks");
 export const getTask = id => get(`/api/tasks/${enc(id)}`);
 export const getIdeas = id => get(`/api/tasks/${enc(id)}/ideas`);

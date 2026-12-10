@@ -3,7 +3,7 @@ import { LABEL } from "../constants.js";
 import { H, W } from "../layout.js";
 
 // The svg: scroll to zoom, drag to pan. The viewBox is set by the Viewport, never by React.
-export default function Canvas({ svgRef, vp, focus, hidden, label, onBackground, onPanStart, children }) {
+export default function Canvas({ svgRef, vp, focus, hidden, label, role = "img", onBackground, onPanStart, children }) {
   const panStart = useRef(onPanStart);
   panStart.current = onPanStart;
   useEffect(() => {
@@ -31,8 +31,8 @@ export default function Canvas({ svgRef, vp, focus, hidden, label, onBackground,
   }, [svgRef, vp]);
 
   return (
-    <svg ref={svgRef} id="g" role="img" aria-label={label} className={[focus && "focus", hidden && "hidden"].filter(Boolean).join(" ")}
-      onClick={e => { if (!vp.moved && !e.target.closest(".node")) onBackground(); }}>
+    <svg ref={svgRef} id="g" role={role} aria-label={label} className={[focus && "focus", hidden && "hidden"].filter(Boolean).join(" ")}
+      onClick={e => { if (!vp.moved && !e.target.closest(".node")) onBackground?.(); }}>
       <defs>
         <marker id="ar" viewBox="0 0 10 10" refX={9} refY={5} markerWidth={8} markerHeight={8} orient="auto-start-reverse">
           <path d="M0 0L10 5L0 10z" fill="var(--muted)" />

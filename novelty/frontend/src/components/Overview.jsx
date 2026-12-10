@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import { getAllIdeas, getAttention, getTask } from "../api.js";
 import { LABEL, LEGEND, signed, totalOf } from "../constants.js";
 import { useLabels } from "../labels.js";
-import Nav, { OVERVIEW } from "./Nav.jsx";
 import { chain } from "../lineage.js";
 import { Gloss } from "../Gloss.jsx";
 import Changes from "./Changes.jsx";
@@ -34,7 +33,6 @@ export default function Overview({ project, tasks, onNavigate }) {
   return (
     <div id="overview">
       <header className="ov-head">
-        <Nav tasks={tasks} current={OVERVIEW} onNavigate={onNavigate} />
         <div className="row">
           <div>
             <h1>{project.title}</h1>
