@@ -1,11 +1,11 @@
 """Command line for AI agents and people who keep the tracker's data: safer than editing the JSON by hand.
 
-    python ideas/backend/cli.py check                         validate all data, then list what needs attention
-    python ideas/backend/cli.py show <task> [<idea>]          print a task's ideas, or one idea, as JSON
-    python ideas/backend/cli.py new-idea <task> <id> --title T --parent P [--summary S] [--criterion C] [--edge E] [--why W]
-    python ideas/backend/cli.py set <task> <idea> <field>=<value> [...]      e.g. stage="Full run" tested=1000 outcome=met
-    python ideas/backend/cli.py add-result <task> <idea> <label> <score> [--ref R] [--ref-name N] [--wl "+5 -2"] [--p 0.03]
-    python ideas/backend/cli.py best <task> <idea>            mark the best idea of a task (and unmark the previous one)
+    python novelty/backend/cli.py check                         validate all data, then list what needs attention
+    python novelty/backend/cli.py show <task> [<idea>]          print a task's ideas, or one idea, as JSON
+    python novelty/backend/cli.py new-idea <task> <id> --title T --parent P [--summary S] [--criterion C] [--edge E] [--why W]
+    python novelty/backend/cli.py set <task> <idea> <field>=<value> [...]      e.g. stage="Full run" tested=1000 outcome=met
+    python novelty/backend/cli.py add-result <task> <idea> <label> <score> [--ref R] [--ref-name N] [--wl "+5 -2"] [--p 0.03]
+    python novelty/backend/cli.py best <task> <idea>            mark the best idea of a task (and unmark the previous one)
 
 Every change is validated before it is written; an invalid change writes nothing. The files keep their layout: one
 field per line, short lists on one line, one experiment per line. Values given to `set` are read as JSON when they

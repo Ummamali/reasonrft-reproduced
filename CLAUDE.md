@@ -194,11 +194,11 @@ University GenAI course project: reproduce the results of a published paper.
   - Import an updated notebook with File → Import Notebook; it replaces the cells.
   - Download single output files with the "⋮" next to each file in the Output panel.
   - Open only one editor tab per notebook. A second tab disrupted the user's session.
-- Idea tracker (`ideas/`, 2026-12-07): read-only web app, FastAPI REST backend (GET only) + React (Vite) frontend.
-  The user decided: no editing through the web app (for now). Run `python ideas/backend/app.py`, open
-  http://127.0.0.1:8000 (after `npm install && npm run build` in `ideas/frontend`). Data in
-  `ideas/data/<task>/task.json` and `ideas.json`, edited by hand; check with `python ideas/backend/test_api.py`.
-  The old `ideas/<task>.html` pages and `ideas/data/*.js` files are gone; see `ideas/README.md`.
+- novelty (`novelty/`, 2026-12-07): read-only web app, FastAPI REST backend (GET only) + React (Vite) frontend.
+  The user decided: no editing through the web app (for now). Run `python novelty/backend/app.py`, open
+  http://127.0.0.1:8000 (after `npm install && npm run build` in `novelty/frontend`). Data in
+  `novelty/data/<task>/task.json` and `ideas.json`, edited by hand; check with `python novelty/backend/test_api.py`.
+  The old `ideas/<task>.html` pages and `ideas/data/*.js` files are gone; see `novelty/README.md`.
   Rule (user, 2026-12-07): one node = one idea, for all models and runs. Results of the same method on another
   model or run (e.g. 7B) go into that idea's node, not a new node. The 7B node `learned7b` was merged into `learned`
   and `ext` (Counting on other runs) into `counting`.
