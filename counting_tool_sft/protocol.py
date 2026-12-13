@@ -6,6 +6,7 @@ import re
 from counting.program import answer, plan, query_text
 
 ARMS = ("vanilla", "prompt_only", "answer_only", "fixed_route", "policy")
+PRIMARY_ARMS = ("vanilla", "policy")
 
 
 def terms(question):

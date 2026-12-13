@@ -6,6 +6,7 @@ import json
 import os
 import time
 from contextlib import nullcontext
+from itertools import zip_longest
 from pathlib import Path
 
 import torch
@@ -16,7 +17,7 @@ from counting.settings import in_split
 from reason_rft.config import DATA
 from reason_rft.questions import author_prompts, core_rows, image_names, question_type
 from .model import MAX_PIXELS, REVISION, chat, load
-from .protocol import ARMS, resolve, terms, tool_prompt
+from .protocol import ARMS, PRIMARY_ARMS, resolve, terms, tool_prompt
 
 
 def read_progress(path):
@@ -62,12 +63,24 @@ def adapter_manifest(root, arm):
             "sha256": hashlib.sha256((folder / "adapter_model.safetensors").read_bytes()).hexdigest()}
 
 
+def pending_batches(todo, arm, size):
+    # Forced prefixes share exactly the same tokenization used during teacher forcing.
+    groups = [("", todo)] if arm != "fixed_route" else [
+        ("<tool>", [(i, row) for i, row in todo if len(terms(row["problem"])) >= 2]),
+        ("<answer>", [(i, row) for i, row in todo if len(terms(row["problem"])) < 2]),
+    ]
+    for prefix, group in groups:
+        for start in range(0, len(group), size):
+            yield arm, prefix, group[start:start + size]
+
+
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--output", type=Path, required=True)
     cli.add_argument("--batch", type=int, default=4)
     cli.add_argument("--max-new", type=int, default=768)
     cli.add_argument("--hours", type=float, default=8)
+    cli.add_argument("--primary-only", action="store_true", help="Evaluate only vanilla and the tool-use adapter.")
     args = cli.parse_args()
     if min(args.batch, args.max_new, args.hours) <= 0:
         cli.error("batch, max-new and hours must be positive")
@@ -77,10 +90,13 @@ def main():
     deadline = time.monotonic() + args.hours * 3600
     saved = args.output / "evaluation"
     saved.mkdir(parents=True, exist_ok=True)
+    arms = PRIMARY_ARMS if args.primary_only else ARMS
     manifest = {"max_new": args.max_new, "batch": args.batch, "max_pixels": MAX_PIXELS,
                 "model_revision": REVISION, "decoder": "greedy", "quantization": "NF4/double/FP16",
                 "benchmark": json.loads((args.output / "data" / "data_config.json").read_text()),
-                "adapters": {arm: adapter_manifest(args.output, arm) for arm in ("policy", "answer_only")}}
+                "arms": list(arms),
+                "adapters": {arm: adapter_manifest(args.output, arm)
+                             for arm in ("policy", "answer_only") if arm in arms}}
     manifest_path = saved / f"config-{rank}.json"
     if manifest_path.exists() and json.loads(manifest_path.read_text()) != manifest:
         raise ValueError("Evaluation settings or adapters changed. Use a fresh evaluation directory.")
@@ -89,47 +105,54 @@ def main():
     held_out = [(i, row) for i, row in enumerate(rows) if in_split(i, "test")]
     if len(held_out) != 800:
         raise ValueError("Expected 800 held-out questions.")
-    author = author_prompts()["COT_CLEVR_MATH_QUESTION_PROMPT"]
-    base, processor = load(rank)
-    model = PeftModel.from_pretrained(base, args.output / "policy" / "adapter", adapter_name="policy")
-    model.load_adapter(args.output / "answer_only" / "adapter", adapter_name="answer_only")
-    model.eval()
-    device = torch.device(f"cuda:{rank}")
-    for arm in ARMS:
-        if arm not in ("vanilla", "prompt_only"):
-            model.set_adapter("answer_only" if arm == "answer_only" else "policy")
+    queues, paths, progress = [], {}, {}
+    for arm in arms:
         path = saved / f"{arm}-{rank}.jsonl"
         done = read_progress(path)
         todo = [(i, row) for i, row in held_out[rank::2] if i not in done]
         print(f"GPU {rank}: {arm}, {len(todo)} remaining", flush=True)
-        # Forced prefixes share exactly the same tokenization used during teacher forcing.
-        groups = [("", todo)] if arm != "fixed_route" else [
-            ("<tool>", [(i, row) for i, row in todo if len(terms(row["problem"])) >= 2]),
-            ("<answer>", [(i, row) for i, row in todo if len(terms(row["problem"])) < 2]),
-        ]
-        context = model.disable_adapter() if arm in ("vanilla", "prompt_only") else nullcontext()
-        with context, path.open("a", encoding="utf-8") as stream:
-            for prefix, group in groups:
-                for start in range(0, len(group), args.batch):
-                    if time.monotonic() >= deadline:
-                        print(f"GPU {rank}: evaluation time limit reached. Relaunch to resume.", flush=True)
-                        return
-                    batch = group[start:start + args.batch]
-                    prompts, images = [], []
-                    for _, row in batch:
-                        question = row["problem"]
-                        prompts.append(author.format(Question=question) if arm == "vanilla" else tool_prompt(question))
-                        with Image.open(DATA / "test_images" / image_names(row)[0]) as image:
-                            images.append(image.convert("RGB"))
-                    replies = generate(model, processor, prompts, images, prefix, device, args.max_new)
-                    for (i, row), (raw, tokens) in zip(batch, replies):
-                        pred, route, tool_ok = (raw, "direct", False) if arm == "vanilla" else resolve(row["problem"], raw)
-                        record = {"i": i, "id": row["id"], "group": question_type("VC-DS", row),
-                                  "raw": raw, "pred": pred, "route": route, "tool_executed": tool_ok,
-                                  "tool_attempt": arm != "vanilla" and raw.lstrip().startswith("<tool"),
-                                  "gold": row["answer"], "generated_tokens": tokens}
-                        stream.write(json.dumps(record) + "\n")
-                    stream.flush()
+        paths[arm] = path
+        progress[arm] = len(done)
+        if todo:
+            queues.append(pending_batches(todo, arm, args.batch))
+    if not queues:
+        return
+    author = author_prompts()["COT_CLEVR_MATH_QUESTION_PROMPT"]
+    base, processor = load(rank)
+    model = PeftModel.from_pretrained(base, args.output / "policy" / "adapter", adapter_name="policy")
+    if "answer_only" in arms:
+        model.load_adapter(args.output / "answer_only" / "adapter", adapter_name="answer_only")
+    model.eval()
+    device = torch.device(f"cuda:{rank}")
+    # Interleave methods so a timeout preserves comparable coverage.
+    for round_batches in zip_longest(*queues):
+        for item in filter(None, round_batches):
+            if time.monotonic() >= deadline:
+                print(f"GPU {rank}: evaluation time limit reached. Relaunch to resume.", flush=True)
+                return
+            arm, prefix, batch = item
+            if arm not in ("vanilla", "prompt_only"):
+                model.set_adapter("answer_only" if arm == "answer_only" else "policy")
+            prompts, images = [], []
+            for _, row in batch:
+                question = row["problem"]
+                prompts.append(author.format(Question=question) if arm == "vanilla" else tool_prompt(question))
+                with Image.open(DATA / "test_images" / image_names(row)[0]) as image:
+                    images.append(image.convert("RGB"))
+            context = model.disable_adapter() if arm in ("vanilla", "prompt_only") else nullcontext()
+            with context:
+                replies = generate(model, processor, prompts, images, prefix, device, args.max_new)
+            with paths[arm].open("a", encoding="utf-8") as stream:
+                for (i, row), (raw, tokens) in zip(batch, replies):
+                    pred, route, tool_ok = (raw, "direct", False) if arm == "vanilla" else resolve(row["problem"], raw)
+                    record = {"i": i, "id": row["id"], "group": question_type("VC-DS", row),
+                              "raw": raw, "pred": pred, "route": route, "tool_executed": tool_ok,
+                              "tool_attempt": arm != "vanilla" and raw.lstrip().startswith("<tool"),
+                              "gold": row["answer"], "generated_tokens": tokens}
+                    stream.write(json.dumps(record) + "\n")
+            progress[arm] += len(batch)
+            if progress[arm] % 100 == 0:
+                print(f"GPU {rank}: {arm}, {progress[arm]}/400 complete", flush=True)
 
 
 if __name__ == "__main__":

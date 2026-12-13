@@ -13,9 +13,9 @@ GitHub hosts the code and notebook. Keep the training ZIP and recipe JSONL local
    ```
 
 2. Create a **private Kaggle Dataset** and upload `counting_tool_sft_data.zip` as-is. It contains the rendered training images, traces, recipes, and a data manifest. Kaggle can present it as either a ZIP or an unpacked folder.
-3. Import the [training notebook](../counting_tool_sft.ipynb), attach the Dataset via **Add Input**, select **GPU T4 x2**, and enable Internet. The notebook clones the project's GitHub repository. Set `CODE_REF` to the published commit SHA containing this package. If left blank, a fresh run uses the remote `main`. The exact commit is saved and reused on resume.
-4. Select **Save & Run All**. The notebook trains one tool-use adapter for up to 192 optimizer steps or 2.5 hours of training, plus setup and export. It saves every 24 steps and at a time-limit stop.
-5. Find `counting_tool_sft_training.zip` in Output. It contains the adapter, checkpoints, training data, and code revision. To continue a time-limited run, attach that ZIP and set `RESUME_ZIP`.
+3. Import the [Kaggle notebook](../counting_tool_sft.ipynb), attach the Dataset via **Add Input**, select **GPU T4 x2**, and enable Internet. The notebook clones the published GitHub revision pinned by `CODE_REF`.
+4. Select **Save & Run All**. The notebook trains the tool-use adapter for up to 192 optimizer steps or 2.5 hours, then evaluates vanilla Reason-RFT and learned tool use. It aims to stop evaluation after 11 hours and stops the evaluation workers at 11 hours 15 minutes if needed, with time reserved for scoring and export.
+5. Find `counting_tool_sft_results.zip` in Output. It contains the adapter, checkpoints, training data, code revision and saved predictions. A complete comparison produces `evaluation/summary.json` and `evaluation/scores.csv`. An interrupted comparison records progress and keeps completed batches. Attach the ZIP and set `RESUME_ZIP` to continue with the same revision and adapter.
 
 Use the [run tracker](counting_tool_sft_progress.html) to record completed chunks and scores. Run `python -m counting_tool_sft.pack` from the repository root if you need a local source snapshot alongside the dataset ZIP.
 
@@ -27,7 +27,7 @@ The prompt shows the subcounts required by the existing planner, in their canoni
 
 ## Evaluation
 
-Evaluation runs separately from the training notebook. Benchmark preparation checks for exact pixel duplicates against the training data.
+The notebook runs only the primary comparison, vanilla versus learned routing. The other methods below are available for separate experiments. Benchmark preparation checks for exact pixel duplicates against the training data.
 
 The primary split is the existing **800 held-out VC-2B-RFT-DS questions**, with indices `i % 5 != 0`. All arms use the same base revision, NF4 with double quantization, FP16 inference compute, image limits, greedy decoding, and generation cap. The report uses the authors' scorer. The historical FP16 and ten-sample program-vote results remain context.
 

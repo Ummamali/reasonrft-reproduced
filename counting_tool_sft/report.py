@@ -10,7 +10,7 @@ from statistics import mean
 from counting.settings import in_split
 from reason_rft.questions import core_rows
 from reason_rft.scoring import author_scorer
-from .protocol import ARMS
+from .protocol import ARMS, PRIMARY_ARMS
 
 
 def paired(policy, baseline):
@@ -21,12 +21,13 @@ def paired(policy, baseline):
     return {"delta_pp": 100 * (mean(policy) - mean(baseline)), "wins": wins, "losses": losses, "p": p}
 
 
-def report(output):
+def report(output, arms=ARMS):
     evaluation = output / "evaluation"
+    evaluation.mkdir(parents=True, exist_ok=True)
     benchmark = core_rows("VC-DS")
     indices = [i for i in range(len(benchmark)) if in_split(i, "test")]
     found = {}
-    for arm in ARMS:
+    for arm in arms:
         found[arm] = {}
         for rank in range(2):
             path = evaluation / f"{arm}-{rank}.jsonl"
@@ -48,6 +49,8 @@ def report(output):
     manifests = [json.loads((evaluation / f"config-{rank}.json").read_text()) for rank in range(2)]
     if manifests[0] != manifests[1]:
         raise ValueError("Evaluation shards used different configurations.")
+    if manifests[0].get("arms", list(ARMS)) != list(arms):
+        raise ValueError("Requested report does not match the methods used for evaluation.")
     scorer = author_scorer("VC-DS")
     graded = {arm: [scorer(cases[i]["pred"], benchmark[i]["answer"]) for i in indices]
               for arm, cases in found.items()}
@@ -68,24 +71,29 @@ def report(output):
             "avg_generated_tokens": mean(cases[i]["generated_tokens"] for i in indices),
             "one_model_completion_per_question": True,
         }
-    comparisons = {arm: paired(graded["policy"], graded[arm]) for arm in ARMS if arm != "policy"}
+    comparisons = {arm: paired(graded["policy"], graded[arm]) for arm in arms if arm != "policy"}
     steps = [meta["steps"] for meta in manifests[0]["adapters"].values()]
     summary = {
         "split": "VC-2B-RFT-DS historical test (i % 5 != 0)", "n": len(indices), "config": manifests[0],
-        "scores": stats, "policy_vs": comparisons, "sft_steps_matched": len(set(steps)) == 1,
-        "primary_success": comparisons["vanilla"]["delta_pp"] >= 3 and comparisons["vanilla"]["p"] < 0.05,
+        "scores": stats, "policy_vs": comparisons,
+        "primary_success": comparisons["vanilla"]["delta_pp"] >= 3 - 1e-9 and comparisons["vanilla"]["p"] < 0.05,
     }
+    if len(steps) > 1:
+        summary["sft_steps_matched"] = len(set(steps)) == 1
+    (evaluation / "progress.json").unlink(missing_ok=True)
     (evaluation / "summary.json").write_text(json.dumps(summary, indent=2))
     with (evaluation / "scores.csv").open("w", newline="", encoding="utf-8") as target:
         writer = csv.writer(target)
-        writer.writerow(["i", "id", "group", "gold", *ARMS])
+        writer.writerow(["i", "id", "group", "gold", *arms])
         for offset, i in enumerate(indices):
             writer.writerow([i, benchmark[i]["id"], groups[i], benchmark[i]["answer"],
-                             *[graded[arm][offset] for arm in ARMS]])
+                             *[graded[arm][offset] for arm in arms]])
     print(json.dumps(summary, indent=2))
 
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("output", type=Path)
-    report(cli.parse_args().output)
+    cli.add_argument("--primary-only", action="store_true")
+    args = cli.parse_args()
+    report(args.output, PRIMARY_ARMS if args.primary_only else ARMS)
