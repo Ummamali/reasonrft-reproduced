@@ -1,0 +1,201 @@
+id,i,split,group,gold,vote,prm,direct,geometry,direct_value,geometry_value,direct_action,geometry_action,single_correct,vote_correct,prm_correct,direct_correct,geometry_correct,pool_oracle_correct
+test-Geometry3K-edcb8666-659b-4652-8e97-241adfe1f224,0,choose,choice,A,C,C,C,C,25/2,20,insufficient support,insufficient support,False,False,False,False,False,True
+test-Geometry3K-57ee8b70-2152-4746-b834-9a907107d149,8,choose,choice,B,B,B,B,B,6,6,agrees with vote,agrees with vote,False,True,True,True,True,True
+test-Geometry3K-654b856a-dd5d-4eea-8b17-d59b7ef5bed1,16,choose,choice,B,B,B,B,B,21/50,65/6,agrees with vote,no unique numeric option,True,True,True,True,True,True
+test-Geometry3K-ad272776-75d5-4747-b9c0-a78df8073447,24,choose,choice,D,D,D,D,D,40,5,agrees with vote,insufficient support,False,True,True,True,True,True
+test-Geometry3K-371a1eb3-6c30-482b-823a-7497f5c65f87,32,choose,choice,C,B,C,B,B,,,abstain,abstain,True,False,True,False,False,True
+test-Geometry3K-781787e4-ccbe-4393-905c-1f00ab0ee067,40,choose,choice,B,B,A,B,B,,18/5,abstain,no unique numeric option,True,True,False,True,True,True
+test-Geometry3K-715b3a8c-5e3a-4af2-8211-fed892d90d45,48,choose,choice,D,A,B,A,A,,,abstain,abstain,False,False,False,False,False,True
+test-Geometry3K-a88fd889-1f07-4b02-8b3f-95ec0277782d,56,choose,choice,C,C,C,C,C,12,2,agrees with vote,no unique numeric option,True,True,True,True,True,True
+test-Geometry3K-89320268-3d42-47fe-8620-703d23b93bde,64,choose,choice,C,B,C,B,B,15,,insufficient support,abstain,False,False,True,False,False,True
+test-Geometry3K-59e025ea-9ccd-4e6b-b4be-ce271b493b74,72,choose,choice,B,B,D,B,B,,,abstain,abstain,False,True,False,True,True,True
+test-Geometry3K-ee5d0445-5742-4e84-b9b5-ee7985236fef,80,choose,choice,B,A,C,B,A,1057/10,29/5,override,no unique numeric option,False,False,False,True,False,True
+test-Geometry3K-13ca9a4f-7379-4296-ae1f-c071c887e342,88,choose,choice,C,A,D,A,A,,,abstain,abstain,False,False,False,False,False,False
+test-Geometry3K-026ffc7c-dc7a-43cc-82cb-9dc298f050c3,96,choose,choice,B,C,C,C,C,,9/2,abstain,no unique numeric option,False,False,False,False,False,False
+test-Geometry3K-d48e39f4-2bc6-4178-9bb6-94202a27b50f,104,choose,choice,B,C,C,C,C,,,abstain,abstain,True,False,False,False,False,True
+test-Geometry3K-29a6122b-d20d-492f-bdf4-2684e59e7e55,112,choose,choice,D,C,C,C,C,127,,insufficient support,abstain,False,False,False,False,False,False
+test-Geometry3K-c09ca883-fcfb-4681-8c39-ca7f78945146,120,choose,choice,D,B,B,B,B,,13,abstain,no unique numeric option,False,False,False,False,False,True
+test-Geometry3K-188735cb-c5c2-45b3-ba91-eecb2d5bca35,128,choose,choice,D,A,A,A,A,20,5,insufficient support,no unique numeric option,True,False,False,False,False,True
+test-Geometry3K-de7e2a6f-63e8-4f68-bf8f-29dc5a220490,136,choose,choice,B,B,B,B,B,,3,abstain,agrees with vote,False,True,True,True,True,True
+test-Geometry3K-b9b364be-2c8b-487e-b019-f9a6a4d7984b,144,choose,choice,B,B,B,B,B,111/5,,agrees with vote,abstain,True,True,True,True,True,True
+test-Geometry3K-3a1c331c-9317-4229-9884-93cd0427599e,152,choose,choice,C,C,C,C,C,12,5,agrees with vote,no unique numeric option,True,True,True,True,True,True
+test-Geometry3K-c131d314-1051-463c-877f-52d3471f2325,160,choose,choice,A,A,C,A,A,421/10,7,agrees with vote,no unique numeric option,True,True,False,True,True,True
+test-Geometry3K-375bdf01-ce5f-4d54-acc2-c572bf4eb750,168,choose,choice,D,B,C,B,B,150,184/7,insufficient support,no unique numeric option,False,False,False,False,False,True
+test-Geometry3K-6ca7283c-7199-44cd-860a-8d096d8bc84c,176,choose,choice,C,A,C,C,C,8,8,override,override,False,False,True,True,True,True
+test-Geometry3K-2ed612c7-a253-4b54-9008-641baaf46994,184,choose,choice,D,D,D,D,D,,,abstain,abstain,True,True,True,True,True,True
+test-Geometry3K-608e217c-13aa-49aa-9767-58e7bead907f,192,choose,choice,B,B,D,B,B,,,abstain,abstain,False,True,False,True,True,True
+test-Geometry3K-167450ec-e30d-4bde-a39a-ab7abd15bebf,200,choose,choice,D,B,D,B,B,,,abstain,abstain,False,False,True,False,False,True
+test-Geometry3K-b4168995-2b07-4e99-ad13-75c9f51582c7,208,choose,choice,C,A,A,C,A,4/5,,override,abstain,False,False,False,True,False,True
+test-Geometry3K-ef87c178-6ffb-4e66-9503-27a69fb784da,216,choose,choice,D,B,B,B,B,,,abstain,abstain,False,False,False,False,False,False
+test-Geometry3K-68fe789e-5652-4fb9-bdad-99cb19a5c518,224,choose,choice,A,A,B,A,B,3,4,agrees with vote,override,False,True,False,True,False,True
+test-Geometry3K-461f97f7-5139-458f-813f-19837db723e7,232,choose,choice,B,C,B,C,C,16,,insufficient support,abstain,False,False,True,False,False,True
+test-Geometry3K-3b92f33b-3c39-4704-bfd3-912c85876899,240,choose,choice,D,D,D,D,D,123,,agrees with vote,abstain,False,True,True,True,True,True
+test-Geometry3K-cade485f-4713-41b3-958e-913587c7cfe5,248,choose,choice,D,B,A,B,B,,2,abstain,insufficient support,False,False,False,False,False,False
+test-Geometry3K-7a500314-7ced-443e-a319-4218c5890069,256,choose,choice,C,B,C,B,B,1552/7,91/2,no unique numeric option,no unique numeric option,True,False,True,False,False,True
+test-Geometry3K-971ce92e-af3e-4eb8-ac73-a42953d8acd1,264,choose,choice,D,B,A,A,B,90,140,override,insufficient support,False,False,False,False,False,False
+test-Geometry3K-ce66e558-3698-4a83-9685-5bb007c34d40,272,choose,choice,B,B,D,B,B,45,,agrees with vote,abstain,True,True,False,True,True,True
+test-Geometry3K-a4e29952-edd3-4f84-b8d5-fd2ef4c1bee3,280,choose,choice,A,B,A,A,A,6,6,override,override,False,False,True,True,True,True
+test-Geometry3K-b8aee859-ec92-464d-a592-0aa9d2bda74e,288,choose,choice,A,A,A,A,A,1,1,agrees with vote,agrees with vote,True,True,True,True,True,True
+test-Geometry3K-33a3682a-f423-4d18-ad80-d565fd8af3dd,296,choose,choice,A,A,A,A,A,12,4,agrees with vote,no unique numeric option,True,True,True,True,True,True
+test-Geometry3K-aa375ba9-b6f7-4bd9-8cb5-812b0bfd0906,304,choose,choice,C,C,C,C,C,90,90,agrees with vote,agrees with vote,True,True,True,True,True,True
+test-Geometry3K-a7e4e3c5-db3e-40ab-bca1-185ed77f486f,312,choose,choice,D,D,D,D,D,44/9,16,no unique numeric option,agrees with vote,True,True,True,True,True,True
+test-Geometry3K-f68984f2-047e-4823-b471-dd7d513b40fd,320,choose,choice,A,A,D,A,A,,,abstain,abstain,False,True,False,True,True,True
+test-Geometry3K-645c403f-5831-4a88-a885-2a9f10943703,328,choose,choice,D,A,D,A,D,3/2,6,no unique numeric option,override,False,False,True,False,True,True
+test-Geometry3K-4332a507-147a-4a51-82cf-ea6a8ed957d5,336,choose,choice,A,A,A,A,A,5/2,2,agrees with vote,no unique numeric option,True,True,True,True,True,True
+test-Geometry3K-2fa8fa13-065e-4726-8023-1a493c859ebc,344,choose,choice,B,B,C,B,B,5/3,4,no unique numeric option,no unique numeric option,False,True,False,True,True,True
+test-Geometry3K-ec755911-4ffc-418f-aaef-c6a3e0342114,352,choose,choice,A,A,C,A,A,,,abstain,abstain,True,True,False,True,True,True
+test-Geometry3K-d5c6ca0f-5202-4edd-a76d-5572f85f80d9,360,choose,choice,A,C,D,C,C,,29/12,abstain,no unique numeric option,False,False,False,False,False,True
+test-Geometry3K-6802edf4-06a8-4eca-8f03-e28521426452,368,choose,choice,B,A,B,A,A,8,,no unique numeric option,abstain,False,False,True,False,False,True
+test-Geometry3K-4c98339a-72c9-4921-b305-753073949418,376,choose,choice,C,B,B,B,B,,4,abstain,no unique numeric option,False,False,False,False,False,False
+test-Geometry3K-bb2f6bb7-ef39-4e36-aa25-99a5194df1d3,384,choose,choice,C,A,A,A,A,,52,abstain,insufficient support,False,False,False,False,False,False
+test-Geometry3K-6b7d5787-4051-47a5-a25f-2e74385788b2,392,choose,choice,B,A,A,A,A,98,98,no unique numeric option,no unique numeric option,True,False,False,False,False,True
+test-Geometry3K-e2b4c163-9f14-4d55-b3a8-d421c2c59404,400,choose,non-choice,62,62,100,62,62,62,118,agrees with vote,insufficient support,False,True,False,True,True,True
+test-Geometry3K-05047342-0f53-4cfa-b521-7a909d22fb40,408,choose,non-choice,40,40,40,40,40,40,10,agrees with vote,insufficient support,True,True,True,True,True,True
+test-Geometry3K-b0fc8a13-f829-401b-9774-e56542fd2e75,416,choose,non-choice,6,1,22 / 3,1,1,6,,insufficient support,abstain,False,False,False,False,False,False
+test-Geometry3K-94dd70b9-354d-42f3-a5d7-834dfaee967e,424,choose,non-choice,75,75,75,75,75,75,,agrees with vote,abstain,True,True,True,True,True,True
+test-Geometry3K-20e445ad-c77a-4c49-87fb-8e73a0cbb203,432,choose,non-choice,30,60,90,30,30,30,30,override,override,False,False,False,True,True,True
+test-Geometry3K-16270f2f-8d1c-4140-b248-477084cbd463,440,choose,non-choice,76,2,90,2,2,36,40,insufficient support,insufficient support,False,False,False,False,False,False
+test-Geometry3K-c71f6d2e-fe22-4cf9-80e3-37449eaa55ee,448,choose,non-choice,32,32,32,32,32,,,abstain,abstain,True,True,True,True,True,True
+test-Geometry3K-26e572b0-10bd-4919-a90b-9ca0d080b865,456,choose,non-choice,180,22,44,22,22,,22,abstain,agrees with vote,False,False,False,False,False,False
+test-Geometry3K-d6c24447-9883-40fb-b695-c6934517d320,464,choose,non-choice,60,60,60,60,60,60,,agrees with vote,abstain,True,True,True,True,True,True
+test-Geometry3K-066165c6-f366-4f85-b8e2-667506675f64,472,choose,non-choice,44,18,18,18,18,44,,insufficient support,abstain,False,False,False,False,False,False
+test-Geometry3K-72827c14-8875-4ffd-87e6-0b66aae07b36,480,choose,non-choice,330,330,465,330,330,795/2,15,insufficient support,insufficient support,False,True,False,True,True,True
+test-Geometry3K-0428ffa9-b0ba-43e7-be21-6d94b971a226,488,choose,non-choice,360,360,360,360,360,360,70,agrees with vote,insufficient support,False,True,True,True,True,True
+test-Geometry3K-127f765b-f294-46e6-92b2-1776882234f9,496,choose,non-choice,117,141,141,141,141,117,,insufficient support,abstain,False,False,False,False,False,False
+test-Geometry3K-3ff8f340-efc6-4036-961a-dd3a60780ba6,504,choose,non-choice,14,14,12,14,14,14,2,agrees with vote,insufficient support,True,True,False,True,True,True
+test-Geometry3K-8a32c230-06dc-4a8a-a8e5-c6eaa8959c7c,512,choose,non-choice,3,45,45:60:75,45,45,,15,abstain,insufficient support,False,False,False,False,False,True
+test-Geometry3K-7f32b386-28f4-434f-8304-0e5bf299bbd2,520,choose,non-choice,139.9,32,90,32,32,,148,abstain,insufficient support,False,False,False,False,False,False
+test-Geometry3K-a3ab6179-0be2-4eae-a426-42f5bb7e943b,528,choose,non-choice,43,43,43,43,43,43,,agrees with vote,abstain,True,True,True,True,True,True
+test-Geometry3K-d66524ab-794a-4f8d-902c-55a3b15b0662,536,choose,non-choice,37,143,18,143,143,,,abstain,abstain,False,False,False,False,False,False
+test-Geometry3K-f46f0779-f4d2-4b12-8b6e-925f5b0289bf,544,choose,non-choice,90,90,90,90,90,,,abstain,abstain,True,True,True,True,True,True
+test-Geometry3K-7ff0d2f4-d032-42fe-ac6a-f6b2b97c5ca0,552,choose,non-choice,35.2,44,44,44,44,,47,abstain,insufficient support,True,False,False,False,False,True
+test-Geometry3K-d13e3094-8f00-4525-8b28-c1293708e2f9,560,choose,non-choice,90,108,72,84,108,84,6,override,insufficient support,False,False,False,False,False,False
+test-Geometry3K-d3a0b5ce-308a-4617-90a4-331ff52d8894,568,choose,non-choice,10,2,2,2,2,,,abstain,abstain,False,False,False,False,False,False
+test-Geometry3K-a2c077bb-9ef7-49f3-b2f3-839daf65d435,576,choose,non-choice,12,12,12,12,12,12,5,agrees with vote,insufficient support,False,True,True,True,True,True
+test-Geometry3K-43ba4a47-675d-4da9-af51-3349b9a75dd3,584,choose,non-choice,36,3,18,3,3,36,,insufficient support,abstain,False,False,False,False,False,False
+test-Geometry3K-57cfcfc1-7960-484f-8fa9-ae367a9bba2e,592,choose,non-choice,5.4,2.7,2.7,2.7,2.7,,,abstain,abstain,False,False,False,False,False,False
+test-Geometry3K-e72b9a7e-11cb-4a67-b2b6-24fe21f3a31c,600,choose,non-choice,14,14,14,14,14,14,2,agrees with vote,insufficient support,False,True,True,True,True,True
+test-Geometry3K-3393c0b6-1032-40ee-bd48-a30e21166a2c,608,choose,non-choice,107,112,101,112,112,107,66,insufficient support,insufficient support,False,False,False,False,False,False
+test-Geometry3K-a50e3ed2-d29c-4ad1-a59b-2b3aeaa6fb16,616,choose,non-choice,1.5,3,3/2,$\frac{3}{2}$,3,3/2,,override,abstain,False,False,True,True,False,True
+test-Geometry3K-f7ce0866-3804-454d-b981-728a15338655,624,choose,non-choice,2,2,6,2,2,2,,agrees with vote,abstain,False,True,False,True,True,True
+test-Geometry3K-1b7a08ab-21e7-4f26-9acd-c6361711ad00,632,choose,non-choice,38.5,90,90,90,90,,,abstain,abstain,False,False,False,False,False,False
+test-Geometry3K-7ba0479c-6e71-4cef-ac6a-cf8b200ec25f,640,choose,non-choice,114,114,114,114,114,114,114,agrees with vote,agrees with vote,True,True,True,True,True,True
+test-Geometry3K-f11fee8f-8365-49df-a5c5-e11182800289,648,choose,non-choice,12,12,12,12,12,,,abstain,abstain,True,True,True,True,True,True
+test-Geometry3K-ca24ab0b-de49-4c5c-bf84-724840035901,656,choose,non-choice,2,2,2,2,2,2,,agrees with vote,abstain,False,True,True,True,True,True
+test-Geometry3K-98a676af-0396-4fd2-90b3-0b2e77348ef8,664,choose,non-choice,5,5,5,5,5,5,1,agrees with vote,insufficient support,True,True,True,True,True,True
+test-Geometry3K-ad308479-9942-47cc-8aff-0fe6cea3d45b,672,choose,non-choice,6,6,6,6,6,6,,agrees with vote,abstain,True,True,True,True,True,True
+test-Geometry3K-a63ec776-4e8e-47ed-9c8c-d2a18a608310,680,choose,non-choice,9,9,6x + 3,9,9,9,1,insufficient support,insufficient support,True,True,False,True,True,True
+test-Geometry3K-85c4a5bc-ba4e-43c1-b836-738738effd89,688,choose,non-choice,6.25,3,6.25,3,3,,,abstain,abstain,False,False,True,False,False,True
+test-Geometry3K-0ce685f3-b310-4292-b23f-af2efc66d5c8,696,choose,non-choice,45,45,45,45,45,45,,agrees with vote,abstain,False,True,True,True,True,True
+test-Geometry3K-b43c36a7-ef09-4b5e-8b06-d3b637c06b1b,704,choose,non-choice,148,148,148,148,148,58,58,insufficient support,insufficient support,True,True,True,True,True,True
+test-Geometry3K-faae3c9c-4fd5-4d45-8423-9be553512ab9,712,choose,non-choice,7,7,7,7,7,,,abstain,abstain,False,True,True,True,True,True
+test-Geometry3K-6813a51b-44fd-40e9-8260-b44f41c4744f,720,choose,non-choice,12,12π,12π,12π,12π,,,abstain,abstain,True,True,True,True,True,True
+test-Geometry3K-fa7846ed-5d15-45be-94eb-9c584fb50e0a,728,choose,non-choice,24,30,24,30,30,24,6,insufficient support,insufficient support,False,False,True,False,False,True
+test-Geometry3K-e9c455b9-ec65-4ede-9a9f-6c2fa809938b,736,choose,non-choice,56.5,14.13,54π,14.13,14.13,,,abstain,abstain,False,False,False,False,False,False
+test-Geometry3K-1c5e15b5-9b30-40d1-91b9-27ef5d2ac1ed,744,choose,non-choice,90,90,90,90,90,90,,agrees with vote,abstain,False,True,True,True,True,True
+test-Geometry3K-1604f5f0-5317-44fa-a232-1d03058eae34,752,choose,non-choice,22,22,22,22,22,22,22,agrees with vote,agrees with vote,True,True,True,True,True,True
+test-Geometry3K-eb5acbe9-af2e-4648-a591-e4877540ec7b,760,choose,non-choice,8,40,40,40,40,8,320,insufficient support,insufficient support,False,False,False,False,False,False
+test-Geometry3K-342fa629-42aa-4798-b52c-a41aecadba0f,768,choose,non-choice,16,50.24,16π,50.24,50.24,,,abstain,abstain,False,False,True,False,False,True
+test-Geometry3K-55a6ca82-7427-4cd5-8d68-6764021ab104,776,choose,non-choice,126,27,118,27,27,126,,insufficient support,abstain,False,False,False,False,False,False
+test-Geometry3K-5c0bb27c-894e-41c7-a2a5-3a70956947eb,784,choose,non-choice,90,90,90,90,90,,,abstain,abstain,False,True,True,True,True,True
+test-Geometry3K-5f32a618-918c-4a3e-90e7-194e8970af23,792,choose,non-choice,10.00,0.1,0.6,0.1,0.1,10,,insufficient support,abstain,False,False,False,False,False,False
+test-Geometry3K-3f658394-00e0-47f4-876f-e858f416b8f0,4,score,choice,B,B,B,B,B,,7,abstain,no unique numeric option,True,True,True,True,True,True
+test-Geometry3K-692b5fb5-b685-43ce-beca-f0e58b6a9cc5,12,score,choice,B,B,B,B,B,,,abstain,abstain,True,True,True,True,True,True
+test-Geometry3K-589d77d5-e47b-4705-8ff6-8b8e9bac702e,20,score,choice,B,C,C,C,C,5/2,,insufficient support,abstain,True,False,False,False,False,False
+test-Geometry3K-48dcd1d7-256c-47e2-b6c2-b4ee0325d5f8,28,score,choice,C,B,B,B,B,,,abstain,abstain,False,False,False,False,False,True
+test-Geometry3K-5d46069a-8499-4f5d-8ec1-487f1331e1ac,36,score,choice,D,B,B,B,B,,,abstain,abstain,False,False,False,False,False,True
+test-Geometry3K-aa23ba9e-4684-45f6-b0b5-186b18877cef,44,score,choice,A,B,A,B,B,,,abstain,abstain,False,False,True,False,False,True
+test-Geometry3K-b93c44d3-7486-4326-9fe3-cba3afb766a8,52,score,choice,B,B,B,B,B,94/5,3,agrees with vote,no unique numeric option,True,True,True,True,True,True
+test-Geometry3K-114c88d1-bd6c-473f-ad4e-d408c7f5e8be,60,score,choice,B,B,B,B,B,,,abstain,abstain,False,True,True,True,True,True
+test-Geometry3K-157a792c-8301-4a60-b68e-9cd54fb8ed70,68,score,choice,D,C,B,C,C,,,abstain,abstain,False,False,False,False,False,False
+test-Geometry3K-b0f9f4dc-6d1f-4b27-86bf-10ad55b7c8e3,76,score,choice,B,B,B,B,B,,,abstain,abstain,False,True,True,True,True,True
+test-Geometry3K-7331699b-0e02-48d6-9813-1f9a783a9e8c,84,score,choice,A,B,B,B,B,61,61,insufficient support,insufficient support,False,False,False,False,False,False
+test-Geometry3K-d7bc16ff-9524-49da-8119-94b06afda59b,92,score,choice,A,A,A,A,A,3/4,,agrees with vote,abstain,True,True,True,True,True,True
+test-Geometry3K-a5c558b6-31e9-488e-aae8-0351b9f1e873,100,score,choice,C,C,C,C,C,18,18,agrees with vote,agrees with vote,False,True,True,True,True,True
+test-Geometry3K-7c29ca8e-ce6e-4e1a-a10e-7445c5e2a6f6,108,score,choice,C,A,C,A,A,24,6,insufficient support,agrees with vote,False,False,True,False,False,True
+test-Geometry3K-97688bf2-db7a-4944-80e1-7ccecaf3f7f1,116,score,choice,A,A,B,A,A,,6,abstain,no unique numeric option,True,True,False,True,True,True
+test-Geometry3K-c0cda88d-822d-4f68-8f0d-5cb3fa5070f0,124,score,choice,B,A,A,A,B,,5,abstain,override,True,False,False,False,True,True
+test-Geometry3K-56c43bbb-cfaa-4ea2-bc95-cc9c8a1a6023,132,score,choice,A,A,A,A,A,,,abstain,abstain,False,True,True,True,True,True
+test-Geometry3K-db3bef57-1a45-4a88-802e-80f77f48df82,140,score,choice,C,C,C,C,C,50,50,agrees with vote,agrees with vote,True,True,True,True,True,True
+test-Geometry3K-a34123c5-89ef-4ae6-9c57-5f7ab228b4ee,148,score,choice,B,A,B,A,A,,,abstain,abstain,False,False,True,False,False,True
+test-Geometry3K-0abae754-37b0-40d7-94f8-e8cf9a3de3ce,156,score,choice,B,C,B,C,C,48,84,no unique numeric option,no unique numeric option,False,False,True,False,False,True
+test-Geometry3K-623be05b-c82d-41dc-b765-6cd25b9cf815,164,score,choice,C,A,A,A,A,16,,insufficient support,abstain,False,False,False,False,False,True
+test-Geometry3K-ef61d1ce-43aa-4c20-bbd5-872c12d4f7b9,172,score,choice,C,C,C,C,C,115,50/3,agrees with vote,no unique numeric option,True,True,True,True,True,True
+test-Geometry3K-1f4b9914-b926-4321-b069-6ab84cd36f48,180,score,choice,C,A,C,A,A,27/2,1679/45,no unique numeric option,no unique numeric option,False,False,True,False,False,True
+test-Geometry3K-d8afcbac-1377-4a84-9898-ad47bdc91397,188,score,choice,C,B,B,B,B,10,,insufficient support,abstain,False,False,False,False,False,False
+test-Geometry3K-34950e73-1b1f-4b0c-b870-c190ac9ddef0,196,score,choice,B,C,C,C,C,543/8,91/2,no unique numeric option,no unique numeric option,False,False,False,False,False,True
+test-Geometry3K-8f9aa5da-e55a-4289-949a-82571e55b8cf,204,score,choice,B,C,C,C,C,,8,abstain,no unique numeric option,False,False,False,False,False,True
+test-Geometry3K-2a104d21-64fe-4b1d-a935-a69891ae71e7,212,score,choice,B,B,B,B,B,,2,abstain,no unique numeric option,True,True,True,True,True,True
+test-Geometry3K-b084b985-fd96-4fe1-9fa0-0a9007fe5979,220,score,choice,A,C,D,A,C,6,24,override,no unique numeric option,False,False,False,True,False,True
+test-Geometry3K-92e22a3f-824a-468f-94bd-e24629b912d2,228,score,choice,B,B,D,B,B,52,,agrees with vote,abstain,True,True,False,True,True,True
+test-Geometry3K-942d2ca3-1f73-4427-bfda-80b5317c891e,236,score,choice,B,D,B,D,D,50,50,insufficient support,insufficient support,False,False,True,False,False,True
+test-Geometry3K-efef19ff-d587-494a-90e1-39213acfcb38,244,score,choice,B,A,C,A,A,,,abstain,abstain,False,False,False,False,False,True
+test-Geometry3K-d7072f8f-feab-4615-95fe-67307d5f8796,252,score,choice,A,B,A,B,B,,,abstain,abstain,False,False,True,False,False,True
+test-Geometry3K-c21fac1d-93c9-4a6b-9b61-559ce444ae98,260,score,choice,C,C,A,C,C,125/2,125,no unique numeric option,no unique numeric option,False,True,False,True,True,True
+test-Geometry3K-3e0b13ef-6235-4038-81c7-97eb4c285244,268,score,choice,A,B,D,B,B,,,abstain,abstain,True,False,False,False,False,True
+test-Geometry3K-72b0675a-4c1b-442e-9418-0ee724febe68,276,score,choice,C,B,B,B,B,,56,abstain,agrees with vote,False,False,False,False,False,True
+test-Geometry3K-ea4d13ba-d2ff-4f6a-aa70-3393ca900923,284,score,choice,A,A,A,A,A,11,11,agrees with vote,agrees with vote,True,True,True,True,True,True
+test-Geometry3K-b27b1e48-33af-4d1a-802c-b1dddc5e64d5,292,score,choice,A,B,B,B,B,3/2,,insufficient support,abstain,False,False,False,False,False,True
+test-Geometry3K-98e6407d-235f-45bf-94dc-4802a8644e40,300,score,choice,B,B,B,B,B,3,,agrees with vote,abstain,False,True,True,True,True,True
+test-Geometry3K-120091c1-0673-4f8d-9234-274b44b9186f,308,score,choice,C,B,B,B,B,,,abstain,abstain,False,False,False,False,False,True
+test-Geometry3K-c26f5056-adc7-4b50-956d-172e7faaf0b3,316,score,choice,A,B,A,A,A,6,6,override,override,True,False,True,True,True,True
+test-Geometry3K-a1457773-eac1-4764-b8b6-40ab0f4fbf55,324,score,choice,D,D,D,D,D,13,13,agrees with vote,agrees with vote,False,True,True,True,True,True
+test-Geometry3K-e75416df-4638-4368-86e2-85f199e85590,332,score,choice,C,B,B,B,B,60,60,no unique numeric option,no unique numeric option,False,False,False,False,False,True
+test-Geometry3K-07ae616b-fbc5-4850-9446-a5b86678697d,340,score,choice,D,B,D,B,B,,,abstain,abstain,False,False,True,False,False,True
+test-Geometry3K-ad1fb20d-1797-4100-8bf9-94e0798a52e5,348,score,choice,B,B,B,B,B,,,abstain,abstain,True,True,True,True,True,True
+test-Geometry3K-2e6b02d1-8bc1-4811-b677-f99fb1131f5d,356,score,choice,C,B,C,B,B,,,abstain,abstain,False,False,True,False,False,True
+test-Geometry3K-bdb5331c-e9b3-4507-8444-753c5a7bc535,364,score,choice,C,B,C,B,B,,,abstain,abstain,False,False,True,False,False,True
+test-Geometry3K-b57f6041-a2d8-4bfc-aa1b-8d87898804a0,372,score,choice,A,A,A,A,A,,,abstain,abstain,True,True,True,True,True,True
+test-Geometry3K-27d7811e-959e-4bd4-8a3f-6482257fef37,380,score,choice,B,B,D,B,B,10,,agrees with vote,abstain,False,True,False,True,True,True
+test-Geometry3K-f10bc025-47c7-4c98-b03b-bbbb12e8add7,388,score,choice,A,A,A,A,A,,27/2,abstain,no unique numeric option,True,True,True,True,True,True
+test-Geometry3K-66ec2d97-f220-4055-859f-edf65b45f2c0,396,score,choice,C,C,C,C,C,45,135,agrees with vote,no unique numeric option,True,True,True,True,True,True
+test-Geometry3K-2fa3c74b-fd74-4bbd-9e01-e3a172f2244b,404,score,non-choice,6,6,6,6,6,6,,agrees with vote,abstain,True,True,True,True,True,True
+test-Geometry3K-c7b5bdf4-4f5c-40c9-9086-885102590732,412,score,non-choice,50,60,60,60,60,50,130,insufficient support,insufficient support,False,False,False,False,False,False
+test-Geometry3K-22047eb8-dd06-4b9e-8450-9c181720ac24,420,score,non-choice,16,63,63,63,63,,64,abstain,insufficient support,False,False,False,False,False,False
+test-Geometry3K-a907abeb-9665-487e-9c01-fa400b1ca746,428,score,non-choice,112,90,90,90,90,,68,abstain,insufficient support,True,False,False,False,False,False
+test-Geometry3K-d69031c4-0c8e-414d-afcd-d27e5a185dfa,436,score,non-choice,-3,-3,-3,-3,-3,-3,,agrees with vote,abstain,True,True,True,True,True,True
+test-Geometry3K-92af0bdb-f62e-4a92-9519-3ab1f21ec1b5,444,score,non-choice,4,9,11,9,9,,,abstain,abstain,True,False,False,False,False,True
+test-Geometry3K-8fa051e7-701e-4386-ad0c-329d727e4ea3,452,score,non-choice,35,55,55,55,55,35,70,insufficient support,insufficient support,False,False,False,False,False,False
+test-Geometry3K-77ea8ee4-3148-4eb6-b8f5-e36e22956200,460,score,non-choice,72,60,72,72,60,72,,override,abstain,False,False,True,True,False,True
+test-Geometry3K-0fc49224-317e-42b8-9225-e22937019013,468,score,non-choice,32,91,91,32,91,32,91,override,agrees with vote,False,False,False,True,False,True
+test-Geometry3K-2e0c19ba-9a60-469b-8458-e1ed2ddb389a,476,score,non-choice,57,57,57,57,57,123,,insufficient support,abstain,True,True,True,True,True,True
+test-Geometry3K-a61bb533-0fd8-468a-9856-a4c5a9b252b7,484,score,non-choice,127,2,2,2,2,127,127,insufficient support,insufficient support,True,False,False,False,False,False
+test-Geometry3K-23eabad0-5465-4c2a-8ae6-79172b0a61f0,492,score,non-choice,127,53,53,53,53,53,,agrees with vote,abstain,True,False,False,False,False,True
+test-Geometry3K-6823413b-471a-4a67-817b-cd3e266f800d,500,score,non-choice,15,0.5,0.5,0.5,0.5,,,abstain,abstain,False,False,False,False,False,False
+test-Geometry3K-649e17fd-7c78-4ac1-8e86-8dc5552b3d64,508,score,non-choice,98,131,3,131,131,,28,abstain,insufficient support,False,False,False,False,False,False
+test-Geometry3K-053e29d0-3ec9-42b8-a425-86b87442b6f5,516,score,non-choice,24,12,6,12,12,,,abstain,abstain,False,False,False,False,False,False
+test-Geometry3K-8774207c-1c10-43d2-b2ac-66b8d846c873,524,score,non-choice,90,90,90,90,90,,87,abstain,insufficient support,True,True,True,True,True,True
+test-Geometry3K-c5f3d6c8-ba36-473d-a237-1cae5f158b5c,532,score,non-choice,108,180,180,180,180,108,36,insufficient support,insufficient support,False,False,False,False,False,False
+test-Geometry3K-1d021e17-f0c1-42e2-92f0-960c6cee9959,540,score,non-choice,8,8,8,8,8,8,2,agrees with vote,insufficient support,True,True,True,True,True,True
+test-Geometry3K-4e1641b3-cfed-42b0-af30-5b2b5f1f6808,548,score,non-choice,90,90,90,90,26,,26,abstain,override,True,True,True,True,False,True
+test-Geometry3K-fd86507e-7ea7-4e40-a228-8efc09a01cf6,556,score,non-choice,8,7.3,7.9,7.3,7.3,8,,insufficient support,abstain,False,False,False,False,False,True
+test-Geometry3K-a6c0899c-cd9f-4dd5-b5e4-1fb59b50b123,564,score,non-choice,98,90,82,90,90,,,abstain,abstain,False,False,False,False,False,False
+test-Geometry3K-3750ebf7-3800-45c4-b0e5-42ffe30717fe,572,score,non-choice,6,12,6,12,12,,,abstain,abstain,False,False,True,False,False,True
+test-Geometry3K-07b4fec1-e286-4b2c-9f1b-f322446ea4c7,580,score,non-choice,90,90,90,90,90,90,,agrees with vote,abstain,False,True,True,True,True,True
+test-Geometry3K-84f28354-3988-409c-904c-5e1b42e7a3e0,588,score,non-choice,11.5,14,14,14,14,23/2,,insufficient support,abstain,False,False,False,False,False,True
+test-Geometry3K-61a29f3c-cd19-4a6a-bacd-4e4e7b7bd20b,596,score,non-choice,10,20,10,20,10,,10,abstain,override,True,False,True,False,True,True
+test-Geometry3K-c346c8cf-ee14-46a3-bc3e-ba7c34a72f35,604,score,non-choice,90,90,90,90,90,45/2,90,insufficient support,agrees with vote,True,True,True,True,True,True
+test-Geometry3K-c8bbffc7-0b36-46d7-878c-15f5d7bc0bee,612,score,non-choice,127,2,2,2,2,,,abstain,abstain,False,False,False,False,False,False
+test-Geometry3K-4417e877-44bd-43b1-9f21-144a90e03926,620,score,non-choice,10,10,10,10,10,,,abstain,abstain,False,True,True,True,True,True
+test-Geometry3K-9d88e89b-9cdb-402e-816b-ae8975843c4f,628,score,non-choice,35.2,44,44,44,44,,47,abstain,insufficient support,True,False,False,False,False,True
+test-Geometry3K-c8f2b177-c0c4-4a50-95fc-5f6d0f24b3f3,636,score,non-choice,12,12,12,12,12,12,173,agrees with vote,insufficient support,False,True,True,True,True,True
+test-Geometry3K-9b6f22a1-db2f-4132-b52f-eee2c6992f67,644,score,non-choice,72,103,103,103,103,72,,insufficient support,abstain,False,False,False,False,False,False
+test-Geometry3K-9584ed45-13cb-4e55-98ee-86815dcb4e7e,652,score,non-choice,118,100,62,100,100,,118,abstain,insufficient support,False,False,False,False,False,True
+test-Geometry3K-48ec1c0a-e76a-4a2c-80c1-666595341f45,660,score,non-choice,10,30,5,30,30,,,abstain,abstain,False,False,False,False,False,True
+test-Geometry3K-4263c166-5972-4013-812d-4874c37671ea,668,score,non-choice,9,9,9,9,1,9,1,agrees with vote,override,False,True,True,True,False,True
+test-Geometry3K-75985e8d-15c1-4ec0-b2b7-ed80cce3c530,676,score,non-choice,10,20,10,20,20,,,abstain,abstain,False,False,True,False,False,True
+test-Geometry3K-a178b6b3-8207-4699-a765-93262f215b6e,684,score,non-choice,102,186,24,186,186,128,52,insufficient support,insufficient support,False,False,False,False,False,True
+test-Geometry3K-a66142a3-9da8-4d89-9770-d763cf465485,692,score,non-choice,53,90,5,90,90,,,abstain,abstain,False,False,False,False,False,False
+test-Geometry3K-f1f73842-f7db-4093-92c6-d55f2499fbcc,700,score,non-choice,180,360,360,360,360,,90,abstain,insufficient support,True,False,False,False,False,True
+test-Geometry3K-7a21ef48-2118-4d28-89df-3052076bfc7f,708,score,non-choice,28,1,1,1,1,70,70,insufficient support,insufficient support,False,False,False,False,False,False
+test-Geometry3K-e92e4b07-4b2b-4f85-b528-5017585fcaa1,716,score,non-choice,6,6,12,6,6,,,abstain,abstain,False,True,False,True,True,True
+test-Geometry3K-5c3533c5-1c29-4419-bfc2-e40b0e07e80c,724,score,non-choice,5,5,2,5,5,5,4,agrees with vote,insufficient support,True,True,False,True,True,True
+test-Geometry3K-228aadeb-bb34-4c65-83a1-5f41de7edd58,732,score,non-choice,16.97,12,12√2,12,12,,,abstain,abstain,False,False,False,False,False,False
+test-Geometry3K-2b2fab2f-89cb-4c12-a300-73e283f090a4,740,score,non-choice,16,48,10.39,48,48,16,8,insufficient support,insufficient support,False,False,False,False,False,False
+test-Geometry3K-4cef2030-b2ef-4947-83d3-41a2abc435d6,748,score,non-choice,4.5,9,4.5,9,9,,,abstain,abstain,False,False,True,False,False,True
+test-Geometry3K-fdd29980-4781-424d-a429-c8db0d824496,756,score,non-choice,360,360,360,360,360,360,58,agrees with vote,insufficient support,True,True,True,True,True,True
+test-Geometry3K-4589d100-7e9c-4977-9c5f-dc0fb0281017,764,score,non-choice,5,12,5,12,12,,5/2,abstain,insufficient support,False,False,True,False,False,True
+test-Geometry3K-9ee86eff-7453-463f-8c2a-fa860b462701,772,score,non-choice,55,55,55,55,55,,125,abstain,insufficient support,False,True,True,True,True,True
+test-Geometry3K-e54b6594-edf0-4fda-ae15-e2398779213b,780,score,non-choice,13.4,12,18 + x,12,12,12,,agrees with vote,abstain,False,False,False,False,False,False
+test-Geometry3K-483a1435-34b2-4fe6-a64d-da5d4bc2e3c2,788,score,non-choice,180,101,79,101,101,202,,insufficient support,abstain,True,False,False,False,False,True
+test-Geometry3K-bcf5b68f-6f23-420e-abf3-2b3cf9f8478b,796,score,non-choice,86,90,90,90,90,,,abstain,abstain,False,False,False,False,False,False

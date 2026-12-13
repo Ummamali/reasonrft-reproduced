@@ -1,0 +1,4 @@
+# Recreate or restore these from the pilot's output bundle.
+/cases.jsonl
+/diagrams/
+/*.zip
