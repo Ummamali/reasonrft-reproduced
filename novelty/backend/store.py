@@ -40,7 +40,8 @@ class Store:
         return f"{max((f.stat().st_mtime_ns for f in files), default=0)}-{len(files)}"
 
     def task_ids(self):
-        return self._read(self.root / "tasks.json")
+        path = self.root / "tasks.json"
+        return self._read(path) if path.is_file() else []
 
     def _dir(self, task_id):
         if task_id not in self.task_ids():

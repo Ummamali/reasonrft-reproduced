@@ -2,7 +2,7 @@
 
 A read-only web app for any research project: an overview page (results, pipeline board, next steps, activity) and, for each task, an idea graph (what grew out of what, verdicts,
 experiments) and a task tree (sets, their types, examples, scores). Python (FastAPI) REST backend, React (Vite) frontend.
-The project's data is in `data/` (or the folder named by the `IDEAS_DATA` environment variable).
+The project's local data is in `data/` (or the folder named by the `IDEAS_DATA` environment variable). Git ignores the JSON records, example images, and paper previews. A fresh checkout opens with an empty dashboard. To see existing experiments, restore your local data and copy any example images and paper previews back before building the frontend.
 
 Literature displays the first page of each paper listed in `data/literature.json`. Set its `classification` to `core`, `related`, or `background` to determine its size and position. Store first-page previews in `frontend/public/assets/papers/` and rebuild the frontend when adding a preview.
 Set `first_published` to the first public version's release date in `YYYY-MM-DD` format to place a paper on the Literature timeline.
@@ -74,10 +74,10 @@ One node is one idea, for every model and run under study. Running an idea on an
 2B) is not a new idea: add its rows to the idea's experiments (labels start with the model or run, e.g. "7B DS-L, 1000 q"),
 and update `tested`, `scope`, `final`, `code` and `results`. A new node is only for a changed method.
 
-Edit the JSON files. An idea has `id, title, verdict (pro|neu|unp|idea|base), parents, date, tested, stage, scope,
+Edit the local JSON files. To start a tracker from scratch, create `data/tasks.json` with an empty array. An idea has `id, title, verdict (pro|neu|unp|idea|base), parents, date, tested, stage, scope,
 summary, experiments, final, code, results` and optionally `best, edge, edgeWhy`. Each experiment is
 `[label, score, reference score, reference name, wins-losses, p, delta or null]`. Then run
-`python novelty/backend/test_api.py`: it checks every file against the models, and that parents exist and form no cycle.
+`python novelty/backend/test_api.py` with at least one local task: it checks every file against the models, and that parents exist and form no cycle.
 
 To add a task, add its id to `data/tasks.json` and create `data/<id>/task.json` and `data/<id>/ideas.json` (copy an
 existing task).
