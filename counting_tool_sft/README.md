@@ -4,18 +4,11 @@ This pilot adapts the released Reason-RFT Visual Counting 2B checkpoint using SF
 
 ## Run on Kaggle
 
-GitHub hosts the code and notebook. Keep the training ZIP and recipe JSONL local or in the private Kaggle Dataset.
+1. Import the [Kaggle notebook](../counting_tool_sft.ipynb), select **GPU T4 x2**, and enable Internet. The notebook clones the GitHub revision pinned by `CODE_REF`.
+2. Select **Save & Run All**. With no attached dataset, the notebook generates all 960 synthetic training examples in its working directory. It trains the tool-use adapter for up to 192 optimizer steps or 2.5 hours, then evaluates vanilla Reason-RFT and learned tool use. It aims to stop evaluation after 11 hours and stops the evaluation workers at 11 hours 15 minutes if needed, with time reserved for scoring and export.
+3. Find `counting_tool_sft_results.zip` in Output. It contains the adapter, checkpoints, training data, code revision and saved predictions. A complete comparison produces `evaluation/summary.json` and `evaluation/scores.csv`. An interrupted comparison records progress and keeps completed batches. Attach the ZIP and set `RESUME_ZIP` to continue with the same revision and adapter.
 
-1. Use the local `counting_tool_sft/counting_tool_sft_data.zip` or rebuild it from the local `counting_tool_sft/recipes.jsonl`. From the repository root, with Pillow installed:
-
-   ```sh
-   python -m counting_tool_sft.dataset build counting_tool_sft/recipes.jsonl counting_tool_sft/counting_tool_sft_data.zip
-   ```
-
-2. Create a **private Kaggle Dataset** and upload `counting_tool_sft_data.zip` as-is. It contains the rendered training images, traces, recipes, and a data manifest. Kaggle can present it as either a ZIP or an unpacked folder.
-3. Import the [Kaggle notebook](../counting_tool_sft.ipynb), attach the Dataset via **Add Input**, select **GPU T4 x2**, and enable Internet. The notebook clones the published GitHub revision pinned by `CODE_REF`.
-4. Select **Save & Run All**. The notebook trains the tool-use adapter for up to 192 optimizer steps or 2.5 hours, then evaluates vanilla Reason-RFT and learned tool use. It aims to stop evaluation after 11 hours and stops the evaluation workers at 11 hours 15 minutes if needed, with time reserved for scoring and export.
-5. Find `counting_tool_sft_results.zip` in Output. It contains the adapter, checkpoints, training data, code revision and saved predictions. A complete comparison produces `evaluation/summary.json` and `evaluation/scores.csv`. An interrupted comparison records progress and keeps completed batches. Attach the ZIP and set `RESUME_ZIP` to continue with the same revision and adapter.
+An attached private training ZIP or unpacked dataset is optional. Use `DATA_INPUT` to pick a specific mounted path. GitHub hosts the generation code and notebook. The generated dataset, recipes, and rendered images stay local to the machine that builds them.
 
 Use the [run tracker](counting_tool_sft_progress.html) to record completed chunks and scores. Run `python -m counting_tool_sft.pack` from the repository root if you need a local source snapshot alongside the dataset ZIP.
 

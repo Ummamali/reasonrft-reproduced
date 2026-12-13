@@ -3,7 +3,6 @@
 import argparse
 import hashlib
 import json
-import shutil
 from contextlib import nullcontext
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -11,6 +10,7 @@ from zipfile import ZIP_DEFLATED, ZipFile
 
 from PIL import Image
 
+from .recipes import default_recipes
 from .synthetic import image_hash, make_dataset
 
 ARCHIVE_NAME = "counting_tool_sft_data.zip"
@@ -24,16 +24,20 @@ def sha256(raw):
     return hashlib.sha256(raw).hexdigest()
 
 
+def render_dataset(recipes, data, scenes, seed):
+    (data / RECIPE_NAME).write_bytes(recipes)
+    make_dataset(data / RECIPE_NAME, data, scenes, seed)
+    manifest = {"schema": 1, "seed": seed, "scenes_per_recipe": scenes,
+                "recipes_sha256": sha256(recipes),
+                "traces_sha256": sha256((data / TRACES_NAME).read_bytes())}
+    (data / CONFIG_NAME).write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+
+
 def build(recipes, archive, scenes, seed):
     archive.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=archive.parent) as tmp:
         data = Path(tmp)
-        make_dataset(recipes, data, scenes, seed)
-        shutil.copyfile(recipes, data / RECIPE_NAME)
-        manifest = {"schema": 1, "seed": seed, "scenes_per_recipe": scenes,
-                    "recipes_sha256": sha256((data / RECIPE_NAME).read_bytes()),
-                    "traces_sha256": sha256((data / TRACES_NAME).read_bytes())}
-        (data / CONFIG_NAME).write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+        render_dataset(recipes.read_bytes(), data, scenes, seed)
         temporary_zip = data / ARCHIVE_NAME
         with ZipFile(temporary_zip, "w", compression=ZIP_DEFLATED) as bundle:
             for filename in (CONFIG_NAME, RECIPE_NAME, TRACES_NAME):
@@ -42,6 +46,15 @@ def build(recipes, archive, scenes, seed):
                 bundle.write(image, image.relative_to(data).as_posix())
         temporary_zip.replace(archive)
     print(f"Kaggle Dataset upload file: {archive.resolve()}", flush=True)
+
+
+def generate(output):
+    output.parent.mkdir(parents=True, exist_ok=True)
+    recipes = "".join(json.dumps({"question": question}) + "\n" for question in default_recipes())
+    with TemporaryDirectory(dir=output.parent) as tmp:
+        data = Path(tmp)
+        render_dataset(recipes.encode("utf-8"), data, scenes=12, seed=31)
+        stage(data, output)
 
 
 def training_rows(data):
@@ -103,13 +116,17 @@ def main():
     stage_cli = commands.add_parser("stage")
     stage_cli.add_argument("source", type=Path)
     stage_cli.add_argument("output", type=Path)
+    generate_cli = commands.add_parser("generate")
+    generate_cli.add_argument("output", type=Path)
     args = cli.parse_args()
     if args.mode == "build":
         if args.scenes < 1:
             cli.error("--scenes must be positive")
         build(args.recipes, args.archive, args.scenes, args.seed)
-    else:
+    elif args.mode == "stage":
         stage(args.source, args.output)
+    else:
+        generate(args.output)
 
 
 if __name__ == "__main__":
