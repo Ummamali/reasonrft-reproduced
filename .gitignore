@@ -6,6 +6,9 @@ __pycache__/
 # Built from the code (see README.md and improvement/build_zip.py)
 *.zip
 
+# Local research papers
+/papers/
+
 # Large run logs. Answers, settings and scores are kept
 reason_rft_out/logs/
 improvement/improvement_out/logs/
