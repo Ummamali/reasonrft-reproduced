@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reason-RFT 2B · Run tracker</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --background: #111722;
+      --panel: #192231;
+      --line: #34425a;
+      --text: #edf2fa;
+      --muted: #aab9ce;
+      --accent: #bfc5ff;
+      --ready: #91e0bc;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--background);
+      color: var(--text);
+      font: 15px/1.5 system-ui, sans-serif;
+    }
+    main { width: min(55rem, calc(100% - 2rem)); margin: 2.5rem auto; }
+    h1, h2, p { margin: 0; }
+    h1 { font-size: clamp(1.6rem, 5vw, 2.25rem); letter-spacing: -.035em; }
+    h2 { font-size: 1.15rem; }
+    .subtitle, small, .note { color: var(--muted); }
+    section {
+      margin-top: 1rem;
+      padding: 1rem 1.2rem;
+      border: 1px solid var(--line);
+      border-radius: .8rem;
+      background: var(--panel);
+    }
+    ol { padding: 0; margin: .4rem 0 0; list-style-position: inside; }
+    li { padding: .55rem 0; }
+    li + li { border-top: 1px solid var(--line); }
+    li::marker { color: var(--muted); }
+    li label { display: inline; }
+    li select { float: right; margin-left: .6rem; }
+    li small { display: block; margin-left: 1.2rem; }
+    .table-wrap { overflow-x: auto; margin-top: .45rem; }
+    table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+    th, td { padding: .53rem .4rem; border-bottom: 1px solid var(--line); text-align: left; }
+    thead th { color: var(--muted); font-size: .85rem; white-space: nowrap; }
+    tbody th { font-weight: 500; min-width: 8.5rem; }
+    tr.primary th { color: var(--accent); font-weight: 700; }
+    input, select {
+      font: inherit;
+      color: inherit;
+      background: var(--background);
+      border: 1px solid var(--line);
+      border-radius: .35rem;
+      padding: .22rem .35rem;
+    }
+    input { width: 5.2rem; }
+    select[data-state="done"] { color: var(--ready); }
+    input:focus-visible, select:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    a { color: var(--accent); }
+    .delta { white-space: nowrap; }
+    .note { font-size: .85rem; margin-top: .65rem; }
+    #paired-p { margin-left: .35rem; }
+    @media (max-width: 500px) {
+      main { width: calc(100% - 1rem); margin: 1rem auto; }
+      section { padding: .8rem; }
+      input { width: 4.2rem; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Reason-RFT 2B run tracker</h1>
+      <p class="subtitle">Visual Counting · 4-bit · 800 held-out domain-shift questions</p>
+    </header>
+
+    <section aria-labelledby="steps-title">
+      <h2 id="steps-title">Run chunks</h2>
+      <ol>
+        <li><label for="data">Prepare training data</label> <select id="data" data-initial="done"></select>
+          <small><a href="counting_tool_sft_data.zip">Dataset ZIP</a> · 960 examples</small></li>
+        <li><label for="setup">Set up Kaggle training</label> <select id="setup"></select>
+          <small>Push code and attach the private dataset</small></li>
+        <li><label for="train">Train the tool-use adapter</label> <select id="train"></select>
+          <small>Save &amp; Run All · export adapter and checkpoints</small></li>
+        <li><label for="primary">Score vanilla and learned routing</label> <select id="primary"></select>
+          <small>Main hypothesis</small></li>
+        <li><label for="fixed">Score fixed routing</label> <select id="fixed"></select>
+          <small>Same adapter and tool, rule decides when to call</small></li>
+        <li><label for="controls">Run remaining controls</label> <select id="controls"></select>
+          <small>Optional · prompt only and answer-only SFT</small></li>
+      </ol>
+    </section>
+
+    <section aria-labelledby="results-title">
+      <h2 id="results-title">Results</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Method</th><th scope="col">Scored / 800</th><th scope="col">Accuracy %</th><th scope="col">Δ vs. vanilla</th></tr></thead>
+          <tbody id="results"></tbody>
+        </table>
+      </div>
+      <p class="note">
+        <label for="paired-p">Paired p (learned vs. vanilla)</label>
+        <input id="paired-p" type="number" min="0" max="1" step="any" placeholder="—">
+      </p>
+      <p class="note" id="criterion" aria-live="polite">Pilot target ≥3 pp over vanilla and p &lt; .05.</p>
+      <p class="note" id="storage-note">Edits save in this browser.</p>
+    </section>
+  </main>
+  <script>
+    const storageKey = "counting-tool-sft-progress-v1";
+    const methods = [
+      ["vanilla", "Vanilla Reason-RFT"],
+      ["policy", "Learned routing"],
+      ["fixed_route", "Fixed routing"],
+      ["prompt_only", "Prompt only"],
+      ["answer_only", "Answer-only SFT"]
+    ];
+    const statuses = [["pending", "Pending"], ["running", "Running"], ["done", "Done"]];
+    const storageNote = document.getElementById("storage-note");
+    let state = {};
+    try {
+      const stored = JSON.parse(localStorage.getItem(storageKey));
+      if (stored && typeof stored === "object") state = stored;
+    } catch {
+      storageNote.textContent = "Browser storage unavailable. Edits last for this session.";
+    }
+
+    document.querySelectorAll("select").forEach(select => {
+      for (const [value, label] of statuses) select.add(new Option(label, value));
+      select.value = statuses.some(([value]) => value === state[select.id])
+        ? state[select.id] : select.dataset.initial || "pending";
+      select.dataset.state = select.value;
+    });
+
+    const results = document.getElementById("results");
+    for (const [key, label] of methods) {
+      const row = results.insertRow();
+      if (key === "policy") row.className = "primary";
+      const heading = document.createElement("th");
+      heading.scope = "row";
+      heading.textContent = label;
+      row.append(heading);
+      for (const [field, name, max, step] of [
+        ["scored", "questions scored", "800", "1"],
+        ["accuracy", "accuracy percent", "100", "any"]
+      ]) {
+        const input = document.createElement("input");
+        input.id = key + "-" + field;
+        input.type = "number";
+        input.min = "0";
+        input.max = max;
+        input.step = step;
+        input.placeholder = "—";
+        input.setAttribute("aria-label", label + " " + name);
+        row.insertCell().append(input);
+      }
+      const delta = row.insertCell();
+      delta.id = key + "-delta";
+      delta.className = "delta";
+    }
+
+    document.querySelectorAll("input").forEach(input => { input.value = state[input.id] ?? ""; });
+    const number = id => {
+      const input = document.getElementById(id);
+      return input.validity.valid ? input.valueAsNumber : NaN;
+    };
+    function renderResults() {
+      const vanilla = number("vanilla-scored") === 800 ? number("vanilla-accuracy") : NaN;
+      for (const [key] of methods) {
+        const score = number(key + "-scored") === 800 ? number(key + "-accuracy") : NaN;
+        const delta = score - vanilla;
+        document.getElementById(key + "-delta").textContent = key !== "vanilla" && Number.isFinite(delta)
+          ? (delta > 0 ? "+" : "") + delta.toFixed(2) + " pp" : "—";
+      }
+      const policy = number("policy-scored") === 800 ? number("policy-accuracy") : NaN;
+      const p = number("paired-p");
+      const verdict = Number.isFinite(policy - vanilla) && Number.isFinite(p)
+        ? (policy - vanilla >= 3 - 1e-9 && p < .05 ? " Met." : " Missed.")
+        : "";
+      document.getElementById("criterion").textContent = "Pilot target ≥3 pp over vanilla and p < .05." + verdict;
+    }
+
+    document.addEventListener("input", event => {
+      const field = event.target;
+      if (!field.matches("input, select")) return;
+      state[field.id] = field.value;
+      if (field.matches("select")) field.dataset.state = field.value;
+      try {
+        localStorage.setItem(storageKey, JSON.stringify(state));
+      } catch {
+        storageNote.textContent = "Browser storage unavailable. Edits last for this session.";
+      }
+      renderResults();
+    });
+    renderResults();
+  </script>
+</body>
+</html>

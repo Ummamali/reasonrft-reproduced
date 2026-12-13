@@ -6,6 +6,9 @@ __pycache__/
 # Built from the code (see README.md and improvement/build_zip.py)
 *.zip
 
+# Local SFT dataset inputs
+/counting_tool_sft/recipes.jsonl
+
 # Local research papers
 /papers/
 
