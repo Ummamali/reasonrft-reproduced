@@ -32,4 +32,4 @@ Across both halves on a Tesla T4, equation-arm generation took 1,045 seconds and
 
 The repository includes the [summary](summary.json) and [per-question scores](scores.csv). The local `geometry_equation_pilot.zip` bundle also contains `cases.jsonl` and all 200 diagrams. Extract those into this directory to replay or audit the raw outputs.
 
-The [failure analysis](failure_analysis.md) and [independent Gemini audit](failure_analysis_gemini.md) review the original pilot. The [direct answer with PRM fallback follow-up](../direct_prm_out/README.md) reports the cross-check against the saved traces and sets the next pilot's success rule.
+The [failure analysis](failure_analysis.md) and [independent Gemini audit](failure_analysis_gemini.md) review the original pilot. The [direct answer with PRM fallback follow-up](../direct_prm/direct_prm_out/README.md) reports the cross-check against the saved traces and sets the next pilot's success rule.
